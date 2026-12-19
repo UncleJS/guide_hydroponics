@@ -40,9 +40,6 @@
   - [Weekly Summary Entry](#weekly-summary-entry)
 - [8. Early Warning Signs Checklist](#8-early-warning-signs-checklist)
 
-
-[↑ Back to TOC](#table-of-contents)
-
 ## 1. Why Maintenance Discipline Matters
 
 An Ebb & Flow system has a fundamentally different maintenance profile from a continuous-flow system like NFT. Every flood cycle is an intervention: the table fills, roots are bathed, and the solution drains away. If any part of that cycle misfires — the pump sticks on, the overflow fitting blocks, the drain is too slow — the consequences are swift and serious.
@@ -81,10 +78,11 @@ Check the system first thing, before the first scheduled flood of the day. This 
   [ ] Confirm last flood completed a full DRAIN: look at table surface —
       no standing water should remain from overnight flood
   [ ] If water is still standing in the table (deeper than ¼ in / 6 mm) → IMMEDIATE ACTION:
-      check the 1 in (25 mm) drain, check the 1½ in (40 mm) overflow, switch the pump off manually
+      switch the pump off manually, then check the 1 in (25 mm) fill/drain line and the 1½ in (40 mm) overflow
 
   SYSTEM HEALTH
-  [ ] Check reservoir water level — note if more than 10% low (top-up needed)
+  [ ] Check reservoir water level against the 40 US gal (151 L) minimum line
+      (tables drained). Top up before the first flood if it is at or below the line
   [ ] Visually check bulkhead fittings, table edges, and liner for drips or puddles
   [ ] Check table is level — no solution pooling in one corner
   [ ] Inspect around table base for evidence of slow leak (damp ground, staining)
@@ -113,7 +111,7 @@ Check the system first thing, before the first scheduled flood of the day. This 
 
 ### Evening Top-Up (~5–10 min, as needed)
 
-On hot days, combined plant transpiration and evaporation from the open table surface (E&F tables are more exposed than NFT channels) can drop the 45 US gal (170 L) reservoir by 1–3 US gal (4–11 L) per day.
+On hot days, combined plant transpiration and evaporation from the open table surface (E&F tables are more exposed than NFT channels) can drop the 45 US gal (170 L) reservoir by 2–5 US gal (8–19 L) per day in June–August (SA: December–February). Top up daily in a heatwave. With all three tables drained, keep the tank at or above the **40 US gal (151 L)** line marked on the tank; below it the pump can draw air mid-flood.
 
 > **Realistic daily total:** In peak summer with all 3 zones active, expect 20–30 minutes total daily (morning check + evening top-up + any adjustments). In cool weather or with fewer plants, 10–15 minutes is typical. The times listed here are per-task minimums — add extra time when you spot issues.
 
@@ -175,12 +173,17 @@ Accurate EC and pH measurement is critical at least every 2–3 days. In an E&F 
   5. Rinse EC meter probe with clean water
   6. Measure pH
   7. Record pH reading
-  8. Compare to targets for your current crop mix:
-     - Lettuce/leafy greens: EC 1.0–1.6 mS/cm, pH 5.8–6.2
-     - Herbs: EC 1.0–1.6 mS/cm, pH 5.8–6.2
-     - Tomatoes (fruiting): EC 2.5–3.5 mS/cm, pH 5.8–6.2
-     - Peppers (fruiting): EC 2.0–3.0 mS/cm, pH 5.8–6.2
-     - Strawberries: EC 1.2–1.8 mS/cm, pH 5.8–6.2
+  8. Compare to the ONE tank target for what is planted together
+     (one reservoir feeds all three tables, so the tank runs one EC):
+     - Tomato with pepper and/or eggplant:        EC 2.5–3.0 mS/cm
+     - Pepper and/or eggplant, no tomato:         EC 2.0–2.5 mS/cm
+     - Cucumber and/or zucchini:                  EC 2.0–2.4 mS/cm
+     - Tomato with cucumber or zucchini:          EC 2.2–2.5 mS/cm (compromise)
+     - Leafy crop on Table 3 with a fruiting crop: only with the tank at or
+       below 2.0 mS/cm (lettuce at or below 1.8)
+     - All leafy (lettuce, herbs, pak choi):      EC 1.2–1.8 mS/cm
+     pH 5.8–6.2 for every combination. Full table: design-constants.md,
+     "Tank EC by crop combination". Tomato 2.5–3.5 is the NFT CH4 tank only.
   9. Adjust as needed (see below)
   10. Rinse and dry meters; store pH meter in KCl storage solution
 
@@ -192,9 +195,13 @@ Accurate EC and pH measurement is critical at least every 2–3 days. In an E&F 
 
 ```
   pH ACTIONS:
-  pH < 5.5: Add pH Up (potassium hydroxide) — 1 ml at a time, stir, retest
+  pH < 5.5: Add pH Up (potassium hydroxide) — small doses, stir, wait 5 min, retest
   pH 5.5–6.5: No action needed
-  pH > 6.5: Add pH Down (phosphoric acid) — 1 ml at a time, stir, retest
+  pH > 6.5: Add pH Down (75–85% phosphoric acid) — start at 0.1–0.25 ml
+            per US gal (about 5–10 ml for 45 US gal), or pre-dilute 1:10 in
+            water. Stir, wait 5 min, measure, repeat
+  Gloves and eye protection for both. Never let pH Down touch a tank or
+  media that still smells of bleach.
 
   EC ACTIONS:
   EC < target: Add small amount of nutrients (mix stock concentrate and add)
@@ -236,7 +243,10 @@ This is a uniquely important E&F maintenance task. Manually observe one complete
 
   Step 2 — Flood rising:
   □ Once pump activates, watch solution rise in table
-  □ Time to reach overflow fitting: typically 5–10 min
+  □ Time from pump-on until all three overflows run: expect 9–12 min
+    (compare with the fill time you measured at commissioning, Guide 11)
+  □ Count the 15–30 min flood from when the overflow starts running,
+    not from pump-on
   □ Solution should reach overflow height and STOP rising
   □ If still rising above overflow: overflow fitting is BLOCKED → clear it
   □ Maximum flood level: solution at the overflow standpipe — about ¾ in (2 cm)
@@ -247,10 +257,13 @@ This is a uniquely important E&F maintenance task. Manually observe one complete
   □ Listen — pump should maintain a steady hum (not labored)
 
   Step 4 — Drain phase:
-  □ When pump stops, time the drain
-  □ Table should drain completely to dry within 20–30 min
-  □ If still wet after 30 min: check drain fitting, check for debris blockage
-  □ If still wet after 60 min: CRITICAL — see Guide 09, Section C2
+  □ When pump stops, time the drain. The bed drains back down the same
+    1 in (25 mm) fill/drain line and through the pump
+  □ Tables should be empty within 20 min of pump-off
+  □ If still wet after 20 min: check the fill/drain line, pump intake, and
+    pump filter for debris or roots
+  □ Float still up 45 min after pump-off: ALARM (stuck-ON or blocked
+    drain) — pump off, see Guide 09, Section C2
 
   Step 5 — Post-drain:
   □ Confirm reservoir level is back to the pre-flood level (within about ½ US gal / 2 L for evaporation)
@@ -274,7 +287,7 @@ This is a uniquely important E&F maintenance task. Manually observe one complete
   Replace net pots immediately after inspection.
 
   Method 2 — Drain area peek:
-  After a drain cycle, look through the drain fitting port into the
+  After a drain cycle, look down beside the fill/drain bulkhead into the
   table basin. You should see dry or barely damp LECA and white root
   threads. Any black slime or matted brown roots = root rot issue.
 ```
@@ -324,7 +337,7 @@ Salt buildup in LECA is a defining maintenance issue for Ebb & Flow — it does 
 
 ### Overflow Fitting Inspection
 
-The overflow fitting is unique to E&F and is the single most critical fitting to keep clear. A blocked overflow prevents draining and causes permanent flooding.
+The overflow fitting is unique to E&F and is the single most critical fitting to keep clear. The overflow sets the flood height and returns excess solution; it does not empty the bed. A blocked overflow lets the flood rise over the LECA surface and over the table sides while the pump runs. Draining happens down the 1 in (25 mm) fill/drain line.
 
 ```
   OVERFLOW FITTING WEEKLY CHECK:
@@ -336,7 +349,8 @@ The overflow fitting is unique to E&F and is the single most critical fitting to
   [ ] Re-insert standpipe and confirm it seats correctly
   [ ] During the next flood, observe the 1½ in (40 mm) overflow returning
       correctly when solution reaches the standpipe top
-  [ ] Confirm the separate 1 in (25 mm) drain empties the table after the pump stops
+  [ ] Confirm the table empties back down the 1 in (25 mm) fill/drain line
+      within 20 min of pump-off (no check valve in that line)
 ```
 
 ### Weatherproof Timer and GFCI Test
@@ -414,14 +428,20 @@ Even with good water management, nutrient salts accumulate, organic matter build
 
   2. Drain all nutrient solution from reservoir:
      - Use pump or siphon hose to a bucket/drain
-     - This solution can be diluted and used to water garden or lawn
+     - Spent nutrient (no bleach in it) can be diluted and used to water
+       garden or lawn
 
-  3. Clean reservoir interior:
+  3. Clean reservoir interior (gloves and eye protection):
      a. Wipe interior walls with clean cloth to remove sediment and biofilm
-     b. Mix 10% bleach solution (100 ml bleach per 900 ml water)
+     b. Mix the bleach at the dilution on the product label (about 10%
+        household bleach, 100 ml bleach per 900 ml water)
      c. Coat all interior surfaces — let sit 10 minutes
-     d. Drain bleach solution
-     e. TRIPLE RINSE with clean water — no residual bleach
+     d. Drain the bleach to the sanitary sewer (house drain), not to soil
+        or a storm drain
+     e. TRIPLE RINSE with clean water until there is no bleach smell
+     ⚠ NEVER mix bleach with pH Down (acid), hydrogen peroxide, vinegar,
+       or ammonia cleaners. Bleach plus acid releases chlorine gas. No pH
+       Down goes into this tank until the bleach smell is gone.
 
   4. Clean pump:
      a. Remove pump from reservoir
@@ -430,8 +450,8 @@ Even with good water management, nutrient salts accumulate, organic matter build
      c. Run pump briefly in a bucket of clean water to flush impeller
      d. Inspect impeller for calcium deposits — scrub with an old toothbrush
 
-  5. Flush fill/return inlet line:
-     a. Pour several liters of clean water into the fill line to clear debris
+  5. Flush the 1 in (25 mm) fill/drain line:
+     a. Pour several liters of clean water down the line to clear debris
      b. Check the line for algae or biofilm inside
 
   6. Inspect all fittings:
@@ -443,7 +463,9 @@ Even with good water management, nutrient salts accumulate, organic matter build
      b. Mix the vegetative Masterblend base: 2.4 g Masterblend + 2.4 g calcium nitrate + 1.2 g Epsom salt per US gal (0.63 / 0.63 / 0.32 g/L). For 45 US gal (170 L) that is 108 g + 108 g + 54 g. Scale the whole recipe to the crop EC. Do not change the ratio.
      c. Check and adjust EC to target
      d. Check and adjust pH to 5.8–6.0
-     e. Restart pump — run one manual test flood before re-setting timer
+     e. With tables drained, confirm the tank is at or above the 40 US gal
+        (151 L) line
+     f. Restart pump — run one manual test flood before re-setting timer
 
   8. Log date, volume, EC, pH, and any observations
 ```
@@ -453,25 +475,27 @@ Even with good water management, nutrient salts accumulate, organic matter build
 Unlike NFT, E&F LECA accumulates salts with each flood/drain cycle. Monthly flushing is essential to clear these deposits and restore nutrient availability.
 
 ```
-  MONTHLY MEDIA FLUSH (one table at a time):
+  MONTHLY MEDIA FLUSH (all three tables share one pump, so do it on
+  reservoir-change day):
 
-  1. Run the table's last flood cycle of the day before starting
-  2. When drain is complete, remove all net pots from the table
-     (place in a tray of dilute nutrient solution so roots stay wet)
-  3. Set pump timer to manual ON or run a series of 3–5 rapid flood cycles
-     using plain pH-adjusted water (no nutrients):
-     - Fill table to overflow
-     - Allow to drain fully
-     - Repeat 3–5× until runoff water is clear and EC reading of the
-       runoff is close to zero (0.1–0.2 mS/cm)
+  1. Run the last flood cycle of the day and let the tables drain
+  2. Drain the nutrient tank and refill it with plain pH-adjusted water
+     (no nutrients) to above the 40 US gal (151 L) line
+  3. Plants stay in place. Run short floods to the overflow — pump on
+     until the overflow runs, then off — every 45–60 minutes, 3–5 times.
+     Never hold the pump on continuously. (Or top-water each bed by hand
+     with plain pH-adjusted water until it runs out the drain.)
+     - Check the drain-back water after each flood (take it from the
+       reservoir return, not by pushing a pH probe into the LECA)
+     - Stop when drain-back EC is close to the source-water EC
   4. On the final cycle, let the table drain and then check the LECA:
      - White crust should be visibly reduced or gone
      - LECA should feel loose again (not clumped by salt)
-  5. Refill reservoir with fresh nutrient solution (reservoir will have
-     been diluted significantly by the flush water — refill from scratch)
-  6. Replace net pots and resume normal flood schedule
+  5. Drain the flush water and mix a fresh nutrient tank from scratch
+  6. Resume the normal flood schedule
   7. If heavy crust remains after flush: consider removing all LECA from
-     that table, soaking in a 5% citric acid solution overnight, rinsing
+     that table, soaking in an about 2% citric acid solution (about 75 g
+     per 1 US gal / 20 g per L) overnight, rinsing
      thoroughly, and replacing (citric acid dissolves calcium carbonate)
 
   MONTHLY FLUSH FREQUENCY GUIDE:
@@ -511,15 +535,15 @@ For DIY timber tables lined with pond liner, the liner requires periodic close i
 ### Meter Calibration
 
 ```
-  MONTHLY METER CALIBRATION:
+  METER CALIBRATION:
 
-  pH Meter:
+  pH Meter (WEEKLY during the growing season, monthly off-season):
   [ ] pH 4.0 buffer solution (check expiry)
   [ ] pH 7.0 buffer solution (check expiry)
-  [ ] Two-point calibration (see guide/03 Section 7)
+  [ ] Two-point calibration (see Guide 03, Section 7, Calibrating a pH Meter)
   [ ] Record calibration date
 
-  EC Meter:
+  EC Meter (monthly):
   [ ] 1.413 mS/cm calibration solution
   [ ] Single-point calibration per meter instructions
   [ ] Record calibration date
@@ -574,10 +598,13 @@ For DIY timber tables lined with pond liner, the liner requires periodic close i
   [ ] Remove all net pots from tables — sterilize and dry, store in sealed bag
   [ ] Remove all LECA from tables:
       → Rinse under running water until water runs clear
-      → Soak in 10% bleach solution for 30 min
-      → Triple rinse — no bleach residue
+      → Soak in bleach at the label dilution (about 10%) for 30 min
+        (gloves, eye protection; never with pH Down or peroxide in the same tub)
+      → Triple rinse until there is no bleach smell; rinse water to the
+        sanitary sewer, not to soil or a storm drain
       → Spread on mesh or tarpaulin to dry in sun (1–2 days)
-      → Store dry in sealed bags or bins
+      → Store only when fully dry, in sealed bags or bins, before freezing
+        weather (wet LECA in a closed bag grows mold and can crack in frost)
   [ ] Inspect pond liner in each table thoroughly now that it is exposed
   [ ] Clean table interior: brush out debris, wipe with dilute bleach solution,
       triple rinse, allow to dry
@@ -589,7 +616,7 @@ For DIY timber tables lined with pond liner, the liner requires periodic close i
   [ ] Remove bulkhead fittings if possible (or cap with bung) to prevent
       freezing/cracking around the seals
   [ ] Check all rubber gaskets and O-rings — replace any that are cracked
-  [ ] Drain fill/return hose completely — coil and store indoors
+  [ ] Drain the fill/drain and overflow return hoses completely — coil and store indoors
       (PVC hose becomes brittle if left outdoors over winter)
   [ ] Check thread tape on all joints — re-tape any that are starting to peel
 
@@ -735,8 +762,9 @@ Catch problems before they become crises. Add these to your daily and weekly sca
   EARLY WARNING SYSTEM — ACT IMMEDIATELY ON ANY OF THESE:
 
   FLOOD CYCLE SIGNALS:
-  ⚠ Table still wet 30+ minutes after drain should have completed
-    → drain fitting blocked, overflow too low, pump not off — CHECK TIMER AND DRAIN
+  ⚠ Table not empty 20 minutes after pump-off (float alarm at 45 minutes)
+    → pump not off, or fill/drain line / pump intake blocked — CHECK TIMER,
+      PUMP, AND FILL/DRAIN LINE
   ⚠ Table not reaching expected flood depth → pump weak, or fill port partially blocked
   ⚠ Pump running but reservoir level dropping faster than normal
     → liner leak (solution is going into the ground, not draining back)

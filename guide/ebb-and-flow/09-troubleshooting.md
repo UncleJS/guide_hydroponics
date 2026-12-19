@@ -19,30 +19,27 @@
   - [A6: SOLUTION TURNS BROWN, GREEN, OR SLIMY](#a6-solution-turns-brown-green-or-slimy)
 - [SECTION B: Plant Problems](#section-b-plant-problems)
   - [B1: ROOT ROT (BROWN SLIMY ROOTS)](#b1-root-rot-brown-slimy-roots)
-  - [B2: WILTING — ROOTS LOOK HEALTHY](#b2-wilting-roots-look-healthy)
+  - [B2: WILTING — ROOTS LOOK HEALTHY](#b2-wilting--roots-look-healthy)
   - [B3: YELLOWING LEAVES](#b3-yellowing-leaves)
   - [B4: TIP BURN AND BROWN LEAF EDGES](#b4-tip-burn-and-brown-leaf-edges)
   - [B5: STUNTED GROWTH](#b5-stunted-growth)
   - [B6: NUTRIENT DEFICIENCY FROM SALT LOCKOUT IN MEDIA](#b6-nutrient-deficiency-from-salt-lockout-in-media)
-  - [B7: BLOSSOM DROP (TOMATOES / PEPPERS)](#b7-blossom-drop-tomatoes-peppers)
+  - [B7: BLOSSOM DROP (TOMATOES / PEPPERS)](#b7-blossom-drop-tomatoes--peppers)
 - [SECTION C: System and Equipment Problems](#section-c-system-and-equipment-problems)
-  - [C1: TIMER FAILURE — PUMP STUCK ON](#c1-timer-failure-pump-stuck-on)
-  - [C2: TIMER FAILURE — PUMP STUCK OFF](#c2-timer-failure-pump-stuck-off)
+  - [C1: TIMER FAILURE — PUMP STUCK ON](#c1-timer-failure--pump-stuck-on)
+  - [C2: TIMER FAILURE — PUMP STUCK OFF](#c2-timer-failure--pump-stuck-off)
   - [C3: OVERFLOW FITTING BLOCKED](#c3-overflow-fitting-blocked)
   - [C4: TABLE LINER LEAK](#c4-table-liner-leak)
   - [C5: PUMP CAVITATION OR NOISE](#c5-pump-cavitation-or-noise)
   - [C6: FILL PORT PARTIAL BLOCKAGE](#c6-fill-port-partial-blockage)
 - [SECTION D: Multiple Simultaneous Symptoms](#section-d-multiple-simultaneous-symptoms)
   - [Key Principle](#key-principle)
-  - [D1: Wilting + Table Wet (Not Draining)](#d1-wilting-table-wet-not-draining)
-  - [D2: Wilting + Table Dry (No Recent Flood)](#d2-wilting-table-dry-no-recent-flood)
-  - [D3: Yellowing + Stunted Growth + Salt Crust](#d3-yellowing-stunted-growth-salt-crust)
-  - [D4: EC Rising + Reservoir Dropping Fast](#d4-ec-rising-reservoir-dropping-fast)
+  - [D1: Wilting + Table Wet (Not Draining)](#d1-wilting--table-wet-not-draining)
+  - [D2: Wilting + Table Dry (No Recent Flood)](#d2-wilting--table-dry-no-recent-flood)
+  - [D3: Yellowing + Stunted Growth + Salt Crust](#d3-yellowing--stunted-growth--salt-crust)
+  - [D4: EC Rising + Reservoir Dropping Fast](#d4-ec-rising--reservoir-dropping-fast)
   - [D5: Multiple Plants Affected vs. One Plant](#d5-multiple-plants-affected-vs-one-plant)
 - [SECTION E: Master Decision Flowchart](#section-e-master-decision-flowchart)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## How to Use This Guide
 
@@ -82,21 +79,25 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
      Fix: Top up the reservoir immediately. Each table is 4 ft × 2 ft
           (1.22 m × 0.61 m) with 5 in (13 cm) of LECA. Flooding to the
           standpipe, about ¾ in (2 cm) below the LECA surface, draws roughly
-          8–10 US gal (30–38 L) of free water per table. Three tables need
-          about 25–30 US gal (95–114 L) above the pump. Keep the reservoir
-          at its 45 US gal (170 L) operating level (range 40–50 US gal /
-          151–189 L).
+          8.5–10.6 US gal (32–40 L) of free water per table. Three tables
+          hold about 26–32 US gal (98–121 L) while flooded. With all three
+          tables drained, keep the tank at or above the 40 US gal (151 L)
+          line marked on it (45 US gal / 170 L recommended). Below the line
+          the pump can draw air mid-flood.
 
   2. PUMP TOO WEAK / IMPELLER PARTIALLY BLOCKED
      Sign: Pump sounds strained; flood rises slowly and levels off below target.
      Fix: Remove pump, inspect impeller for calcium or debris.
           Scrub with toothbrush in clean water. Retest flow rate.
           Target pump: 250 US gph (950 L/h), range 200–300 US gph (760–1,140 L/h),
-          about 35 W. It should fill all three tables within 5–10 minutes.
+          about 35 W. At 3–4 ft (0.9–1.2 m) of head it delivers about
+          150–180 US gph (570–680 L/h), so expect 9–12 minutes to fill all
+          three tables. Compare with the fill time you measured at
+          commissioning (Guide 11). Much slower than that = a fault.
 
   3. FILL PORT PARTIALLY CLOGGED
      Sign: Pump runs fine when tested in a bucket, but table fills slowly.
-     Fix: Remove fill/return inlet tube from table port. Inspect for root
+     Fix: Remove the hose from the 1 in (25 mm) fill/drain bulkhead. Inspect for root
           debris or algae growth narrowing the opening. Clear with a thin brush.
           Check the barbed fitting is fully seated (not partially pulled out).
 
@@ -106,7 +107,8 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
           kinking. Replace hose if kink has created a permanent crease.
 
   5. OVERFLOW STANDPIPE TOO SHORT (set too low)
-     Sign: Table drains out at a height LOWER than expected, before fully flooding.
+     Sign: Water starts running out of the overflow at a height LOWER than
+           expected, before the bed is fully flooded.
      This is not really "not reaching depth" — the overflow is set incorrectly.
      Fix: Fit a taller 1½ in (40 mm) overflow standpipe so the waterline sits
           about ¾ in (2 cm) below the LECA surface.
@@ -119,34 +121,42 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 ### A2: SLOW DRAIN OR TABLE NOT DRAINING FULLY
 
 ```
-  SYMPTOM: After pump stops, water remains in table for >30 minutes.
+  SYMPTOM: After the pump stops, water remains in the table for more than
+  20 minutes. A float still up 45 minutes after pump-off is the alarm point.
   Or: significant standing water (deeper than ¼ in / 6 mm) is still present at the next flood cycle.
+
+  HOW THE BED DRAINS: the pump fills the table UP the 1 in (25 mm)
+  fill/drain line. When the pump stops, the bed drains back DOWN the same
+  line and out through the pump. There is no check valve and no separate
+  open drain. The 1½ in (40 mm) overflow only sets flood height.
 
   ⚠ THIS IS A HIGH-PRIORITY PROBLEM: roots sitting in stagnant solution
     rapidly become anaerobic. Pythium onset can begin within 2–4 hours.
 
   MOST COMMON CAUSES:
 
-  1. DRAIN FITTING CLOGGED (most common cause)
-     Sign: Standing water in table; drain fitting looks blocked with root debris
-           or LECA pieces.
-     Fix: Remove pump from timer (stop flooding). Manually clear drain fitting.
-          Push a thin rod or flexible brush through the drain standpipe to dislodge
-          blockage. Flush with clean water. Install a drain screen if not present.
-          A small piece of fine mesh (window screen material) over the drain
-          inlet prevents LECA entering the drain pipe.
+  1. FILL/DRAIN BULKHEAD OR PUMP INTAKE CLOGGED (most common cause)
+     Sign: Standing water in table; the screen over the 1 in (25 mm)
+           fill/drain bulkhead is matted with roots or LECA pieces, or the
+           pump's intake sponge is packed with debris.
+     Fix: Unplug the pump (stop flooding). Clear the bulkhead screen by hand.
+          Push a thin rod or flexible brush down the fill/drain line. Rinse
+          the pump's intake sponge. Install a screen if not present: a small
+          piece of fine mesh (window screen material) over the bulkhead
+          keeps LECA out of the line.
 
-  2. OVERFLOW STANDPIPE NOT FULLY SEATED IN FITTING
-     Sign: The standpipe has risen up or tilted; the overflow opening is now
-           ABOVE the normal overflow height, not below the flood surface.
-     Fix: Press overflow standpipe firmly down into the bulkhead fitting socket.
-          Ensure it seats in the rubber grommet. Test with water.
+  2. CHECK VALVE IN THE FILL/DRAIN LINE
+     Sign: Table floods normally but barely drains after the pump stops.
+     Cause: Many pumps ship with a check valve, or one was added "to stop
+           backflow". It holds the flood in the bed.
+     Fix: Remove it. This design drains back through the pump. A ball
+          valve used to balance tables must not throttle drain-back so far
+          that a table takes longer than 20 minutes to empty.
 
-  3. DRAIN PIPE SLOPE INSUFFICIENT
-     Sign: Water drains slowly but never fully clears; possible pool in drain pipe.
-     Fix: The gravity drain pipe from table to reservoir must slope downhill
-          continuously. Add shims or re-route pipe to ensure no flat or
-          uphill sections. Minimum slope: 1:40 (about 1 in drop per 40 in, or 2.5 cm per 1 m).
+  3. FILL/DRAIN HOSE LOOPS UP OR SAGS INTO A TRAP
+     Sign: Water drains slowly but never fully clears.
+     Fix: Run the hose from the bulkhead down to the pump without any
+          section rising above the table floor. Re-route or shorten it.
 
   4. TABLE NOT LEVEL — POOLING IN LOW CORNER
      Sign: After drain, one corner of table retains water but rest is dry.
@@ -154,12 +164,13 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
           level it. Unlike NFT, E&F tables must be perfectly LEVEL to ensure
           even flood distribution and complete drain.
 
-  5. DRAIN PIPE DIAMETER TOO SMALL
-     Sign: Drain empties very slowly (water level drops but takes >45 minutes).
-     Fix: Each table already uses a 1 in (25 mm) drain. If that line is
-          necked down, restore 1 in (25 mm) all the way to the reservoir.
-          The overflow is the separate 1½ in (40 mm) standpipe. It sets flood
-          height. It is not a substitute for the drain.
+  5. FILL/DRAIN LINE NECKED DOWN
+     Sign: The table drains, but takes longer than 20 minutes.
+     Fix: Each table uses a 1 in (25 mm) fill/drain line. If it is necked
+          down (a ½ in barb or reducer), restore 1 in (25 mm) to the pump
+          manifold. The 1½ in (40 mm) overflow sets flood height and returns
+          excess. It does not empty the bed and is not a substitute for the
+          fill/drain line.
 ```
 
 ---
@@ -188,7 +199,8 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
   → Flush immediately. Plants may show deficiency symptoms (see B6).
   → Orange tinge: iron precipitate (pH too high — check and lower to 5.8–6.0)
   → Yellow: sulfur accumulation — check nutrient formula
-  → Run 3–5 plain water flush cycles (see Guide 08 Section 5)
+  → Flush with plain pH-adjusted water: short floods to the overflow every
+    45–60 minutes, 3–5 times (see Guide 08, Section 5, Media Flush)
 
   ROOT CAUSE INVESTIGATION:
   □ Test source water hardness: EC above 0.4 mS/cm = high mineral load
@@ -225,15 +237,16 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
      Fix: Add windbreak (see Guide 10). Consider a loose shade cloth cover
           over tables during hottest part of day. Increase top-up frequency.
 
-  3. RAIN COLLECTING IN TABLES MASKING ACTUAL SOLUTION LOSS
-     Sign: Reservoir drops by about 2½ US gal (10 L) overnight after rain, but you attribute
-           it to evaporation. Actually: solution in tables was diluted by
-           rain and extra water volume kept the reservoir appearing correct
-           until the next flood flushed it.
-     Counter-intuitive effect: rain can cause reservoir DROPS if the tables
-     collect rainwater and dilute the solution being returned.
-     Fix: Monitor EC closely after rain. Install a simple lid or slope cover
-          over tables to prevent rain collection if this is recurring.
+  3. RAIN MASKING THE REAL LOSS
+     Sign: After rain the tank looks full, then drops fast for a few days.
+           2 in (5 cm) of rain on three open tables adds about 30 US gal
+           (114 L). If the tank has a 1 in (25 mm) overflow to ground, that
+           excess (and some nutrient) left by the overflow; if it has none,
+           the tank may have spilled over its rim.
+     Fix: Check EC after every rain and re-dose. Fit a 1 in (25 mm) tank
+          overflow to ground, or put a rain cover over the tables. Read the
+          daily level only on dry days to judge true loss (2–5 US gal /
+          8–19 L a day in summer).
 
   4. PUMP RUNNING LONGER THAN EXPECTED (timer fault)
      Sign: Reservoir drops during what should be an off period.
@@ -269,13 +282,16 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
     → Check weather history. Rain falling into open flood tables dilutes the
       solution being returned to the reservoir significantly.
     → If EC has dropped below 0.8 mS/cm: add nutrients to restore target.
-    → Prevention: cover tables during rain events or fit sloped covers.
+    → Prevention: a rain cover over the tables. Fit a 1 in (25 mm) tank
+      overflow to ground so heavy rain cannot overfill the tank
+      (2 in / 5 cm of rain ≈ +30 US gal / 114 L).
 
   Also possible: Large plain-water top-up was added recently.
     → Normal dilution effect. Re-dose nutrients to target.
 
   Also possible: Reservoir change was done and the concentration was set too low.
-    → Recheck against target EC for your current crop. Increase nutrient dose.
+    → Recheck against the tank EC for your crop combination (Guide 02).
+      Increase nutrient dose.
 ```
 
 ---
@@ -305,7 +321,9 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
   SLIMY / THICK CONSISTENCY:
     Sign: Solution feels viscous when handling; coating on reservoir walls
     Cause: Bacterial biofilm in reservoir — solution is overdue for a change
-    Fix: Full drain, sterilize reservoir (10% bleach, triple rinse), refill fresh.
+    Fix: Full drain, sterilize reservoir (bleach at the label dilution, about
+         10%; rinse until no bleach smell; bleach water to the sanitary sewer;
+         no pH Down until the smell is gone), refill fresh.
          Increase reservoir change frequency. Consider adding beneficial bacteria
          (e.g., Hydroguard/Bacillus amyloliquefaciens) to colonize the biofilm sites.
 ```
@@ -328,19 +346,21 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 
   ⚠ E&F ROOT ROT IS ALMOST ALWAYS FLOOD-CYCLE-RELATED.
     Before assuming Pythium, verify the drain cycle is working correctly.
+```
 
-  DIAGNOSIS DECISION TREE:
+**Diagnosis decision tree:**
 
-  Is table draining completely between floods?
-  └─ NO: Fix the drain first (see A2). Root rot is secondary to the drainage failure.
-         A pump stuck ON rots roots in 2–4 hours. If Guide 13 float × 3
-         is still up after the pump should be off, open the pump relay.
-  └─ YES: Drainage is correct. Root rot is likely from:
-         (a) Solution temperature above 77°F (25°C) — that is the pythium action line.
-             The target band is 64–72°F (18–22°C).
-         (b) A fifth flood, or floods that never finish draining
-         (c) Pythium already established — the environmental trigger was earlier
+```mermaid
+flowchart TD
+    Q{"Is the table draining completely<br/>between floods (empty within 20 min)?"}
+    Q -->|NO| N["Fix the drain first (A2).<br/>Root rot is secondary to the drainage failure.<br/>A pump stuck ON rots roots in 2–4 hours.<br/>Guide 13: float × 3 still up after pump-off → open the pump relay"]
+    Q -->|YES| Y["Drainage is correct. Root rot is likely from:"]
+    Y --> Ya["(a) Solution above 77°F (25°C), the pythium action line.<br/>Target band 64–72°F (18–22°C)"]
+    Y --> Yb["(b) A fifth flood, or floods that never finish draining"]
+    Y --> Yc["(c) Pythium already established;<br/>the trigger was earlier"]
+```
 
+```
   TREATMENT — EARLY STAGE (brown tips, musty smell, some white roots remain):
   1. Keep floods at 3 per day and shorten them. Do not add a fifth. Do not use
      a drop to 2 floods as the heat plan — heat gets 40% shade and shorter floods.
@@ -352,14 +372,21 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
   5. Run a half-strength nutrient solution for 1 week to reduce stress
 
   TREATMENT — SEVERE STAGE (most roots brown/black, wilting plants):
-  1. Remove affected plants. Trim all dead root material with sterilized scissors.
-  2. Rinse roots in a 0.3% hydrogen-peroxide solution (about 2 tsp / 10 ml of 3%
-     peroxide per 1 US qt / 0.95 L) for 30 seconds, then rinse in water.
-  3. Replace table media: remove all LECA, sterilize (see Guide 08 Section 5).
-  4. Full reservoir drain and sterilization.
-  5. Replant on the vegetative schedule of 3 floods a day, shortened, until roots
-     are white again. Fruiting returns to 4. Never 5.
-  6. Remaining plants in the same table: monitor closely for spread.
+  1. Lift EVERY plant out of the affected table — the media is about to be
+     replaced. Discard plants with mostly black roots. Keep survivors
+     hand-watered on a tray. Trim all dead root material with sterilized scissors.
+  2. Rinse the survivors' roots in a 0.3% hydrogen-peroxide solution for
+     30 seconds, then rinse in water. Mix it as about 95 ml (⅓ cup + 1 tbsp)
+     of 3% peroxide made up to 1 US qt (0.95 L) with water — a 1:10 dilution.
+     (2 tsp / 10 ml of 3% per quart is only about 0.03%.)
+  3. With the table now empty of plants, replace its media: remove all LECA
+     and sterilize it (see Guide 05, Section 12, Full Sterilization Protocol).
+  4. Full reservoir drain and sterilization (bleach at label dilution; rinse
+     until no smell before any pH Down goes in).
+  5. Replant the survivors on the vegetative schedule of 3 floods a day,
+     shortened, until roots are white again. Fruiting returns to 4. Never 5.
+  6. Plants in the other two tables share the tank: check their roots daily
+     for a week.
 ```
 
 ---
@@ -392,7 +419,8 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
           Keep 4 floods if the crop is fruiting. Shorten them. Do not add a fifth.
 
   4. EC TOO HIGH — osmotic stress
-     Sign: Wilting despite regular flooding. EC is above 3.5 mS/cm.
+     Sign: Wilting despite regular flooding. EC is above the tank target
+           for the crop combination (above 3.0 mS/cm even with tomato).
            Roots present but plant cannot take up water against osmotic gradient.
      Fix: Dilute solution (partial drain + plain water top-up) to bring EC
           into correct range for your crop.
@@ -488,32 +516,25 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 ```
   SYMPTOM: Plants much smaller or slower than expected for their age.
 
-  DIAGNOSIS:
+```
 
-  Is pH in range (5.5–6.5)?
-  └─ NO: Nutrient lockout — fix pH first. Most stunting is pH-related.
+**Diagnosis — work down in order:**
 
-  Is EC in target range for your crop?
-  └─ NO LOW: Underfed. Raise EC to target. Check flood cycle is reaching roots.
-  └─ NO HIGH: Salt stress. Dilute solution.
-
-  Is flood frequency correct?
-  └─ Check: are roots reaching flood zone? Are roots white?
-     If roots are sparse and not reaching the table base: roots are not
-     getting adequate nutrient exposure between dry cycles.
-     Fix: Increase flood depth OR increase frequency to 3–4× per day.
-
-  Is there heavy salt crust in media?
-  └─ YES: Salt lockout (see B6). Perform media flush.
-
-  Is root zone temperature correct?
-  └─ Below 61°F (16°C): a cold root zone slows uptake, especially phosphorus.
-     Insulate the reservoir. Stay on 3 vegetative floods. Do not add a fifth.
-  └─ Above 77°F (25°C): pythium risk rises. Cool the reservoir toward 64–72°F (18–22°C).
-
-  Has the plant suffered any pest/disease setback?
-  └─ Root rot, aphid infestations, or caterpillar damage all cause stunting
-     that looks like a nutrient or flood problem. Inspect roots and foliage.
+```mermaid
+flowchart TD
+    PH{"pH in range<br/>(5.5–6.5)?"}
+    PH -->|NO| PHF["Nutrient lockout — fix pH first.<br/>Most stunting is pH-related."]
+    PH -->|YES| EC{"EC at the tank target<br/>for the crop combination?"}
+    EC -->|LOW| ECL["Underfed. Raise EC to target.<br/>Check the flood reaches the roots."]
+    EC -->|HIGH| ECH["Salt stress. Dilute the solution."]
+    EC -->|YES| FL{"Roots white and<br/>reaching the flood zone?"}
+    FL -->|NO| FLF["Raise the overflow to about ¾ in (2 cm)<br/>below the LECA surface, and run<br/>3 floods (vegetative) or 4 (fruiting)"]
+    FL -->|YES| SALT{"Heavy salt crust<br/>in the LECA?"}
+    SALT -->|YES| SALTF["Salt lockout (B6).<br/>Media flush."]
+    SALT -->|NO| T{"Solution<br/>temperature?"}
+    T -->|"Below 61°F (16°C)"| TC["Cold root zone slows uptake, especially P.<br/>Insulate the reservoir. Stay on 3 floods."]
+    T -->|"Above 77°F (25°C)"| TH["Pythium risk rises. Cool toward<br/>64–72°F (18–22°C). See Guide 10."]
+    T -->|"64–72°F (18–22°C)"| PEST["Check for a pest or disease setback:<br/>root rot, aphids, caterpillars.<br/>Inspect roots and foliage."]
 ```
 
 ---
@@ -542,8 +563,9 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
   If YES to two or more: salt lockout is the primary diagnosis.
 
   FIX:
-  1. Perform immediate media flush (Guide 08 Section 5) — 3–5 plain water
-     flood cycles until runoff EC is near zero
+  1. Perform immediate media flush (Guide 08, Section 5) — short floods of
+     plain pH-adjusted water to the overflow every 45–60 minutes, 3–5 times,
+     until drain-back EC is close to source-water EC
   2. After flush: refill reservoir with fresh nutrient solution
   3. Run normal flood schedule and observe plants for 3–5 days
   4. Deficiency symptoms should visibly improve within 5–7 days
@@ -573,7 +595,10 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 
   3. EC TOO HIGH OR LOW
      Out-of-range EC causes blossom stress: flowers abort rather than set.
-     Fix: Check EC — tomato fruiting 2.5–3.5 mS/cm; pepper fruiting 2.0–3.0 mS/cm. Do not run peppers at the tomato ceiling.
+     Fix: Check EC against the tank EC for what is planted together:
+          tomato with pepper/eggplant 2.5–3.0 mS/cm; pepper/eggplant without
+          tomato 2.0–2.5; tomato with cucumber/zucchini 2.2–2.5. One tank
+          runs one EC. (Tomato 2.5–3.5 is the NFT CH4 tank only.)
 
   4. FLOOD STRESS DURING FLOWERING
      Inconsistent flood cycles during bloom (missed floods, over-flooding)
@@ -613,9 +638,10 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 
   IMMEDIATE ACTION:
   1. Unplug pump manually from the power socket NOW
-  2. Verify table can drain: overflow fitting should allow table to drain
-     even with pump off (gravity drain back to reservoir)
-  3. If table does not drain (overflow also blocked): see C3
+  2. Verify the table drains: with the pump off, the bed drains back down
+     the 1 in (25 mm) fill/drain line and through the pump. It should be
+     empty within 20 minutes. (The overflow does not empty the bed.)
+  3. If the table does not drain: see A2
 
   DIAGNOSIS:
   □ Is the timer display showing incorrect time? (Timer lost power = reset to 00:00)
@@ -626,7 +652,7 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
           weatherproof box. A mechanical timer is not the outdoor control.
   □ Is the digital timer settings corrupted?
      Fix: Factory reset timer, reprogram schedule, verify correct current time.
-  □ Is a Tier 1/4 smart plug relay stuck closed?
+  □ Is a Tier 1 smart plug relay stuck closed?
      Fix: Power cycle smart plug at wall socket. Check app for relay status.
 
   AFTER FIX:
@@ -665,7 +691,8 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
      Fix: Replace pump. Keep a spare pump (see Guide 11 Build Checklist).
   □ Is the reservoir empty?
      Fix: Reservoir is too low for pump to prime. Top up immediately.
-          Ensure fill mark is maintained.
+          Keep the tank at or above the 40 US gal (151 L) line with the
+          tables drained.
 
   IMMEDIATE RECOVERY — MANUAL FLOOD:
   If you need to flood immediately while diagnosing:
@@ -687,8 +714,10 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 ### C3: OVERFLOW FITTING BLOCKED
 
 ```
-  SYMPTOM: Table floods beyond expected depth and continues rising;
-  or drainage is extremely slow; or table never drains below a certain level.
+  SYMPTOM: Table floods beyond expected depth and continues rising while
+  the pump runs. (A blocked overflow does not stop the bed draining after
+  the pump stops; the bed drains down the 1 in / 25 mm fill/drain line. For
+  a slow drain see A2.)
 
   ⚠ BLOCKED OVERFLOW = UNCONTROLLED FLOOD DEPTH.
     If overflow is blocked AND pump is running, table will fill to the rim
@@ -708,11 +737,13 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
           base to prevent LECA entering.
 
   2. ALGAE OR BIOFILM NARROWING THE OVERFLOW
-     Sign: Slow drain through overflow rather than sudden blockage.
-          Visible green or gray slime inside standpipe.
+     Sign: The overflow returns slowly, so the flood creeps above the set
+          height. Visible green or gray slime inside standpipe.
      Fix: Remove standpipe. Scrub interior with brush and dilute bleach
-          (1:10 bleach:water). Rinse thoroughly. Refit.
-          Perform overflow inspection monthly (see Guide 08 Section 4).
+          (1:10 bleach:water, gloves and eye protection; never with acid
+          or peroxide). Rinse until no bleach smell. Refit.
+          Inspect the overflow weekly (see Guide 08, Section 4,
+          Overflow Fitting Inspection).
 
   3. STANDPIPE PUSHED DOWN TOO FAR INTO FITTING
      Sign: Overflow level has apparently risen — table fills higher than
@@ -723,11 +754,11 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
           marker for reference). Verify flood depth is at target.
 
   4. RUBBER GROMMET IN BULKHEAD HAS FAILED
-     Sign: Water bypasses the standpipe; flows around the fitting seal.
-          Drain is fast but not via the standpipe path.
+     Sign: Water bypasses the standpipe and leaks down past the fitting
+          seal, so the flood never reaches the set height.
      Fix: Replace rubber grommet in the bulkhead fitting.
           Source: plumbing or hydroponics suppliers. The overflow bulkhead is
-          1½ in (40 mm). The drain bulkhead is 1 in (25 mm). Match the washer
+          1½ in (40 mm). The fill/drain bulkhead is 1 in (25 mm). Match the washer
           to that fitting.
 ```
 
@@ -770,8 +801,10 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 
   For severe liner damage (cracking across large area):
   □ Replace the liner. This is typically a 1–2 hour job for a DIY timber table.
-  □ Source new pond liner from a pond/water garden supplier:
-    0.5 mm EPDM or 0.75 mm PVC — both food-safe and durable
+  □ Source new liner: fish-safe 0.5 mm (20 mil) EPDM pond liner, as in
+    Guide 11. "Fish-safe" is not a food-contact rating. Do not use PVC pond
+    liner: it is not food-safe and its plasticizers can leach into warm
+    nutrient solution.
 ```
 
 ---
@@ -787,7 +820,7 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
   1. RESERVOIR LEVEL TOO LOW — pump drawing air
      Sign: Gurgling, sucking sound. Pump output is aerated (bubbly).
      Fix: Top up reservoir immediately. Pump must be fully submerged.
-          Mark minimum operating level on reservoir exterior.
+          Mark the 40 US gal (151 L) minimum line (tables drained) on the tank.
 
   2. DEBRIS IN IMPELLER
      Sign: Grinding or rattling sound. Output is reduced.
@@ -797,8 +830,9 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
 
   3. CALCIUM DEPOSITS ON IMPELLER (hard water areas)
      Sign: Pump progressively noisier over weeks; output declining.
-     Fix: Soak impeller in 5–10% citric acid solution (1 teaspoon per
-          200 ml warm water) for 30–60 minutes. Rinse thoroughly.
+     Fix: Soak impeller in an about 2% citric acid solution (1 level
+          teaspoon, about 4 g, per 200 ml / ¾ cup warm water) for 30–60
+          minutes. Rinse thoroughly.
           Scrub with toothbrush. Citric acid dissolves calcium carbonate.
 
   4. PUMP VIBRATING AGAINST RESERVOIR WALL
@@ -815,8 +849,9 @@ The most common E&F error is misdiagnosing a flood cycle problem as a nutrient d
   SYMPTOM: Table fills slower than usual. One table fills much slower than
   the other. Flood depth is lower than before for the same pump schedule.
 
-  CAUSE: Root ingress into the fill/return fitting, or debris from LECA
-  has entered and partially blocked the inlet port.
+  CAUSE: Root ingress into the 1 in (25 mm) fill/drain fitting, or debris
+  from LECA has entered and partially blocked it. The same fitting drains
+  the table, so expect a slow drain as well (A2).
 
   FIX:
   1. Stop pump (off period)
@@ -896,7 +931,8 @@ Refer to: **C2** — timer/pump failure.
   but the media is blocking it from reaching the roots.
 
   FIX:
-  1. Media flush: 3–5 plain water flood cycles (Guide 08 Section 5)
+  1. Media flush: short plain-water floods to the overflow every 45–60
+     minutes, 3–5 times (Guide 08, Section 5)
   2. After flush: do a full reservoir change with fresh nutrient mix
   3. Allow 5–7 days for plant recovery before adjusting further
   4. Long-term: implement monthly flush schedule; consider softer water
@@ -907,17 +943,22 @@ Refer to: **C2** — timer/pump failure.
 ### D4: EC Rising + Reservoir Dropping Fast
 
 ```
-  CAUSE: Liner leak. Solution is escaping into the ground rather than
-  returning to the reservoir. The EC appears to rise because you are
-  losing water volume (diluting the plant uptake signal), and the reservoir
-  drops from actual solution loss, not just evaporation.
+  CAUSE: Evaporation and transpiration. Plants and the open, sun-warmed
+  LECA lose pure water and leave the salts behind, so the level drops and
+  EC rises together. Summer loss is 2–5 US gal (8–19 L) a day.
+
+  NOT A LEAK: a leak loses whole solution (water and salts together), so the
+  level drops but EC stays about the same. Level dropping with stable EC,
+  especially overnight or on cool days, points to a leak (see C4).
 
   VERIFY:
-  □ Is ground below table consistently wet?
-  □ Does reservoir drop even overnight (low evaporation period)?
-  □ Does EC spike even on cool/cloudy days (when evaporation is low)?
+  □ Is it hot, sunny, or windy?
+  □ Does the drop shrink on cool or cloudy days and overnight?
+  □ Is the ground under the tables dry?
 
-  FIX: Trace and repair liner leak (see C4).
+  FIX: Top up daily with plain pH-adjusted water (Guide 02 top-up rules),
+  keep the tank at or above the 40 US gal (151 L) line, and add 40% shade
+  when afternoon highs hold above 85°F (29°C).
 ```
 
 ---
@@ -929,7 +970,7 @@ Refer to: **C2** — timer/pump failure.
   → System-level cause: flood cycle, EC, pH, temperature, salt crust
   → Start with Section A (water problems) before Section B (plant problems)
   → If all tables affected equally: reservoir chemistry or pump issue
-  → If only one table affected: that table's specific drain/overflow fitting
+  → If only one table affected: that table's fill/drain line or overflow fitting
 
   ONE PLANT SHOWING SYMPTOMS, OTHERS HEALTHY:
   → Individual plant issue: root disease at that plant, blocked net pot,

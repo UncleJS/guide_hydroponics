@@ -15,13 +15,13 @@ Pot sizes, bag volumes, and coco depth follow [Design Constants](../design-const
   - [Sizes for This System](#sizes-for-this-system)
   - [Net Pot Materials](#net-pot-materials)
   - [Hole Drilling](#hole-drilling)
-- [3. Clay Pebbles (LECA — Lightweight Expanded Clay Aggregate)](#3-clay-pebbles-leca-lightweight-expanded-clay-aggregate)
+- [3. Clay Pebbles (LECA — Lightweight Expanded Clay Aggregate)](#3-clay-pebbles-leca--lightweight-expanded-clay-aggregate)
   - [What They Are](#what-they-are)
   - [Properties](#properties)
   - [Preparation Before First Use](#preparation-before-first-use)
   - [How to Use in NFT](#how-to-use-in-nft)
   - [Reuse and Sterilization](#reuse-and-sterilization)
-- [4. Rockwool (Mineral Wool / Stone Wool)](#4-rockwool-mineral-wool-stone-wool)
+- [4. Rockwool (Mineral Wool / Stone Wool)](#4-rockwool-mineral-wool--stone-wool)
   - [What It Is](#what-it-is)
   - [Properties](#properties-1)
   - [Types](#types)
@@ -29,7 +29,7 @@ Pot sizes, bag volumes, and coco depth follow [Design Constants](../design-const
   - [How to Use for Seed Germination](#how-to-use-for-seed-germination)
   - [Health and Safety Note](#health-and-safety-note)
   - [Disposal](#disposal)
-- [5. Rapid Rooter / Jiffy Plugs (Alternative to Rockwool)](#5-rapid-rooter-jiffy-plugs-alternative-to-rockwool)
+- [5. Rapid Rooter / Jiffy Plugs (Alternative to Rockwool)](#5-rapid-rooter--jiffy-plugs-alternative-to-rockwool)
   - [Comparison with Rockwool](#comparison-with-rockwool)
 - [6. Coco Coir: The Zone C Media](#6-coco-coir-the-zone-c-media)
   - [Properties](#properties-2)
@@ -51,9 +51,6 @@ Pot sizes, bag volumes, and coco depth follow [Design Constants](../design-const
   - [Rockwool Cubes](#rockwool-cubes)
   - [Coco Coir (Zone C grow bags)](#coco-coir-zone-c-grow-bags)
 - [12. Quick Reference: Media Selection Guide](#12-quick-reference-media-selection-guide)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. Why NFT Uses Minimal Media
 
@@ -198,9 +195,13 @@ LECA is kiln-fired clay that has been expanded into lightweight, porous balls. T
   BETWEEN CROPS:
 
   1. Remove all root debris (pull roots out, rinse off clinging material)
-  2. Soak in 10% bleach solution for 30 minutes
-  3. Rinse THOROUGHLY — 5+ rinses with clean water (bleach residue kills plants)
-  4. Re-soak in pH-adjusted water
+  2. Soak in bleach at the label dilution for 30 minutes
+  3. Rinse THOROUGHLY — 5+ rinses with clean water until there is no bleach
+     smell (bleach residue kills plants). Drain the bleach to the house
+     drain, not to soil or a storm drain
+  4. Only then re-soak in pH-adjusted water. Never let pH Down (acid),
+     peroxide, vinegar, or ammonia cleaners meet bleach: bleach plus acid
+     releases chlorine gas
   5. Check pH of soak water before reuse
 
   Life span: Indefinite — clay pebbles last for many years with proper cleaning.
@@ -331,7 +332,7 @@ Coco coir (coconut husk fiber) is the primary media for Zone C grow bags (root v
 
 ### Coco Coir Types
 
-- **Compressed blocks:** Expand when wetted (~1.3 US gal / 5 L block expands to ~16–18 US gal / 60–70 L). Very cost-effective.
+- **Compressed blocks:** Expand when wetted (a standard 11 lb (5 kg) block expands to about 16–20 US gal (60–75 L)). Very cost-effective.
 - **Loose bagged coco:** Ready to use, convenient, and more expensive per US gal than a compressed block.
 - **Coco perlite pre-mixed:** Some brands sell 70/30 coco/perlite. For Zone C in this build, still add vermiculite so the bag ends at **60% coco / 30% perlite / 10% vermiculite**. Do not use 70/30 alone as the grow-bag recipe.
 - **Buffered coco:** Pre-treated with calcium/magnesium to prevent CEC issues. Worth the slight extra cost.
@@ -403,7 +404,7 @@ Perlite is expanded volcanic glass (amorphous silica) heated to about 1,600°F (
 | Aeration | Excellent — large air pores |
 | Nutrient holding | Very low — almost inert |
 | Weight | Extremely light |
-| Cost | About $5.70–$11.40 per US gal (R103–R205), or $1.50–$3.00/L (R27–R54/L) |
+| Cost | About $0.75–$1.50 per US gal (R14–R27), or $0.20–$0.40/L (R4–R7/L), bought as a 4 cu ft (113 L) bag. Small 8 qt (7.6 L) bags cost several times more per gallon |
 | Reusable | Yes, but degrades over time (breaks down into fine dust) |
 
 ### Uses
@@ -508,9 +509,11 @@ If seedlings were started in soil and you want to move them to NFT channels, roo
 ```
   1. Remove root debris — rinse under strong stream of water
   2. Inspect for cracked or deteriorated pebbles — remove and discard
-  3. Soak in 10% bleach solution for 30 minutes
-  4. Drain, rinse with clean water × 5
-  5. Soak in pH 5.5 water overnight
+  3. Soak in bleach at the label dilution for 30 minutes
+  4. Drain to the house drain, rinse with clean water × 5 until there is
+     no bleach smell
+  5. Soak in pH 5.5 water overnight (no pH Down until the bleach is gone;
+     bleach plus acid releases chlorine gas)
   6. Rinse one final time
   7. Dry in sun before storage
   8. Store dry in a sealed bag/bucket
@@ -519,15 +522,17 @@ If seedlings were started in soil and you want to move them to NFT channels, roo
 ### Rockwool Cubes
 
 - Small starter cubes: Generally single use — cost is minimal and reuse risk (pathogen retention) is not worth it
-- Larger grow blocks: Can be sterilized with 10% bleach (30 min soak), triple rinsed, re-pH conditioned, and reused once
+- Larger grow blocks: Can be sterilized with label-dilution bleach (30 min soak), rinsed until there is no bleach smell, then re-pH conditioned, and reused once. Never add pH Down while any bleach remains
 
 ### Coco Coir (Zone C grow bags)
 
 ```
   After each crop:
   1. Remove all root material (pull out and shake off debris)
-  2. Flush bag with 10% bleach solution, let sit 15 minutes
-  3. Flush with clean water × 3
+  2. Do not bleach coco. It soaks bleach up and holds it. Flush the bag
+     with plain water until the run-off is clear and EC is near your
+     source water. If the last crop had root rot, replace the coco
+  3. Spread it in full sun for a few days to dry and air out
   4. Re-saturate with Cal-Mag solution (rebuffering — see Section 6)
   5. Check media is not compacted — break up any compressed zones
   6. Reusable for 2–3 seasons before it begins to break down

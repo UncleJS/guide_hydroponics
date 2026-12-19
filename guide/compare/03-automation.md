@@ -1,5 +1,5 @@
-# Comparison Guide 03 — Automation: NFT vs Ebb & Flow
-## How sensor priorities, failure modes, and automation architecture differ between the two systems
+# Comparison Guide 03 — Automation: NFT vs Ebb & Flow vs Dutch Bucket vs Kratky
+## How sensor priorities, failure modes, and automation architecture differ between the four systems
 
 [![Docs: Home Hydroponics](https://img.shields.io/badge/Docs-Home%20Hydroponics-2d6a4f)](../../README.md)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -13,8 +13,10 @@
 - [1. What Automation Is Solving in Each System](#1-what-automation-is-solving-in-each-system)
   - [NFT Failure Mode Hierarchy](#nft-failure-mode-hierarchy)
   - [E&F Failure Mode Hierarchy](#ef-failure-mode-hierarchy)
+  - [Dutch Bucket Failure Mode Hierarchy](#dutch-bucket-failure-mode-hierarchy)
+  - [Kratky Failure Mode Hierarchy](#kratky-failure-mode-hierarchy)
   - [Different Problems, Different Priorities](#different-problems-different-priorities)
-- [2. Essential Monitoring (Both Systems)](#2-essential-monitoring-both-systems)
+- [2. Essential Monitoring (All Four Systems)](#2-essential-monitoring-all-four-systems)
   - [Temperature](#temperature)
   - [EC and pH](#ec-and-ph)
   - [Reservoir Level](#reservoir-level)
@@ -29,20 +31,31 @@
   - [Flood Cycle Logging](#flood-cycle-logging)
   - [Stuck-ON Detection and Auto-Shutoff](#stuck-on-detection-and-auto-shutoff)
   - [E&F Automation Priority Stack](#ef-automation-priority-stack)
-- [5. Shared Automation Architecture](#5-shared-automation-architecture)
-  - [Budget Tier ($15–60 / R270–R1,080): Guide 13 Tier 1](#budget-tier-1560-r270r1080-guide-13-tier-1)
-  - [Mid Tier ($40–160 / R720–R2,880): Guide 13 Tier 2–3](#mid-tier-40160-r720r2880-guide-13-tier-23)
-  - [Full Tier ($150–300 / R2,700–R5,400): Guide 13 Tier 4](#full-tier-150300-r2700r5400-guide-13-tier-4)
-- [6. Wiring and Relay Control](#6-wiring-and-relay-control)
+- [5. Dutch Bucket-Specific Automation](#5-dutch-bucket-specific-automation)
+  - [Stuck OFF Is the Main Risk](#stuck-off-is-the-main-risk)
+  - [Tier 1 Required Safety: Float Plus Smart Plug](#tier-1-required-safety-float-plus-smart-plug)
+  - [Tier 2 Monitoring Node](#tier-2-monitoring-node)
+  - [Dutch Bucket Automation Priority Stack](#dutch-bucket-automation-priority-stack)
+- [6. Kratky Monitoring](#6-kratky-monitoring)
+  - [No Safety Interlock](#no-safety-interlock)
+  - [Monitoring Tiers](#monitoring-tiers)
+  - [Kratky Monitoring Priority Stack](#kratky-monitoring-priority-stack)
+- [7. Automation Tiers and Costs by System](#7-automation-tiers-and-costs-by-system)
+  - [Tier 1: Phone Alerts and the First Safety Action](#tier-1-phone-alerts-and-the-first-safety-action)
+  - [Tiers 2 and 3: ESP32 Node, Probes and Dashboard](#tiers-2-and-3-esp32-node-probes-and-dashboard)
+  - [Tier 4: Dosing (NFT and Ebb and Flow Only)](#tier-4-dosing-nft-and-ebb-and-flow-only)
+- [8. Wiring and Relay Control](#8-wiring-and-relay-control)
   - [Controlling Pumps from a Microcontroller](#controlling-pumps-from-a-microcontroller)
-  - [Safety Rules for Mains Relay Circuits](#safety-rules-for-mains-relay-circuits)
-  - [ESP32 Wiring Diagram: Combined NFT + E&F System](#esp32-wiring-diagram-combined-nft-ef-system)
-- [7. Alert Logic Comparison](#7-alert-logic-comparison)
+  - [Safety Rules for Mains Circuits](#safety-rules-for-mains-circuits)
+  - [ESP32 Wiring Diagram: Combined NFT + E&F System](#esp32-wiring-diagram-combined-nft--ef-system)
+- [9. Alert Logic Comparison](#9-alert-logic-comparison)
   - [NFT Alert Conditions](#nft-alert-conditions)
   - [E&F Alert Conditions](#ef-alert-conditions)
+  - [Dutch Bucket Alert Conditions](#dutch-bucket-alert-conditions)
+  - [Kratky Alert Conditions](#kratky-alert-conditions)
   - [Shared Alert Conditions](#shared-alert-conditions)
-- [8. Dashboard Design for a Two-System Setup](#8-dashboard-design-for-a-two-system-setup)
-- [9. Automation Decision Guide](#9-automation-decision-guide)
+- [10. Dashboard Design for a Multi-System Setup](#10-dashboard-design-for-a-multi-system-setup)
+- [11. Automation Decision Guide](#11-automation-decision-guide)
 
 ---
 
@@ -51,9 +64,18 @@
 
 ## Introduction
 
-Both NFT and Ebb & Flow benefit from automation, but what they need automated — and why — is fundamentally different. NFT is a continuously running system where the greatest risk is pump stoppage; detecting that the pump has failed is the single most valuable automation task. E&F is a timed system where the greatest risk is **a timer that fails ON** — a pump that runs continuously instead of cycling, flooding the table permanently and causing root rot within 2–4 hours.
+All four systems benefit from monitoring, but what each one needs, and why, is different:
 
-This guide maps the automation priorities, sensor types, wiring patterns, and alert logic for each system, and then shows how to build a unified controller for a two-system grow.
+| System | Greatest risk | What automation must do |
+|--------|---------------|-------------------------|
+| **NFT** | Pump stops: roots in the channel dry in 15–30 minutes | Confirm flow on **each** return |
+| **Ebb and Flow** | Timer or pump stuck **ON**: the flood never ends and roots rot in 2–4 hours | **Cut pump power** on the device: 50 min of continuous draw, or a table float still up 45 min after pump-off |
+| **Dutch bucket** | Timer stuck **OFF**: perlite dries in 6–12 hours on a 90–100°F (32–38°C) afternoon | A low-level float that cuts pump power, **plus** a missed-cycle smart-plug alert. Both from Tier 1 |
+| **Kratky** | Hot solution above 77°F (25°C) | **Monitor only.** Nothing is powered, so there is no interlock |
+
+This guide maps the automation priorities, sensor types, wiring patterns, and alert logic for each system, and then shows how to run one dashboard across several systems.
+
+> **Which system?** For a guided answer, use the decision tool at [site/index.html](../../site/index.html). This file compares automation only.
 
 
 ---
@@ -85,10 +107,10 @@ In E&F, the pump runs on a timer. The failure modes, ranked by severity:
 
 | Severity | Failure | Time to damage | Detectable by |
 |---|---|---|---|
-| Critical | Timer stuck ON (pump runs continuously) | 2–4 hours root rot | Smart-plug cut (Tier 1) and/or float × 3 + pump relay (Tier 2) |
-| Critical | Flood not draining (blockage at drain port) | 2–4 hours root rot | Float × 3 (one per table) + open pump relay |
+| Critical | Timer stuck ON (pump runs continuously) | 2–4 hours root rot | Smart-plug auto-off after 50 min of continuous draw (Tier 1) and float × 3 + listed relay outlet (Tier 2) |
+| Critical | Flood not draining (blockage at drain port) | 2–4 hours root rot | Float × 3 (one per table): still up 45 min after pump-off → open the pump permit outlet |
 | High | Timer stuck OFF (pump never runs) | 8–24 hours (moist LECA buffer) | Flood cycle counter (expected flood not detected) |
-| High | Reservoir runs dry | 1–2 floods skipped | Float switch in reservoir |
+| High | Reservoir low | 1–2 floods skipped | Level read between floods: warn below 42 US gal (159 L), stop floods below 40 US gal (151 L) |
 | High | pH drift outside 5.5–6.5 | 24–48 hours | pH probe in reservoir |
 | High | EC spike in media | Days to weeks | Media EC measurement |
 | Medium | Water temperature extremes | 24–48 hours | Temperature probe |
@@ -96,17 +118,43 @@ In E&F, the pump runs on a timer. The failure modes, ranked by severity:
 
 The pattern: **drain confirmation is everything** in E&F. Knowing that the table is draining correctly after each flood cycle is the single most critical automation task. Timer failure (stuck ON) or a blocked drain that prevents drain-back will cause root rot faster than almost any other fault.
 
+### Dutch Bucket Failure Mode Hierarchy
+
+In a Dutch bucket system, a digital timer runs the pump for 3–5 minutes every 30 minutes in summer (07:00–19:00) and every 60 minutes in spring and fall. The failure modes, ranked by severity:
+
+| Severity | Failure | Time to damage | Detectable by |
+|---|---|---|---|
+| Critical | Timer stuck OFF, pump dead, plug tripped, power cut | Dry and wilting in about 6–12 hours on a 90–100°F (32–38°C) afternoon | Smart plug: no pump draw for 2 scheduled cycles (Tier 1) |
+| High | Tank low from uptake: 6–10 US gal (23–38 L) a day in July | 2–3 days | Float opens at 20 US gal (76 L) and stops the pump, which then shows as missed cycles |
+| Medium | Timer stuck ON | Low root risk: buckets keep draining back. The danger is the pump running dry | Low-level float cuts pump power (Tier 1); "Cycle too long" alert (Tier 2) |
+| Medium | Solution above 77°F (25°C) | Hours in a heat wave | DS18B20 in the tank (Tier 2) |
+| Low | One dripper clogs | Days | Weekly catch-cup audit, not alerts |
+
+The pattern: **the alert you cannot do without is the one that fires when cycles stop.** This is the opposite of Ebb and Flow.
+
+### Kratky Failure Mode Hierarchy
+
+Kratky has no pump, heater, valve or timer. The failure modes, ranked by severity:
+
+| Severity | Failure | Time to damage | Detectable by |
+|---|---|---|---|
+| High | Solution above the 77°F (25°C) action line | Hours to days in a heat wave: oxygen falls, root rot rises | Solution probe with a phone alert (Tier 1) |
+| Medium | Fruiting tote level near one-third | Days | One-third-line float in G2 and F1 (Tier 2) |
+| Low | EC and pH drift | Weeks; pH drifts about 0.1–0.3 a week | A weekly pen reading. Submerged probes are not worth it in a still tote |
+
+The pattern: **solution temperature is the one reading that changes while you are away.** Every device only reads and alerts. None of them controls anything.
+
 ### Different Problems, Different Priorities
 
-| Priority | NFT sensor | E&F sensor |
-|---|---|---|
-| #1 | Flow confirmation (return pipe) | Stuck-ON cutoff (smart plug and/or float × 3 + relay) |
-| #2 | Reservoir level | Flood cycle counter / timer health |
-| #3 | pH / EC | pH / EC |
-| #4 | Water temperature | Reservoir level |
-| #5 | Air temperature | Air temperature / VPD |
+| Priority | NFT | Ebb and Flow | Dutch bucket | Kratky |
+|---|---|---|---|---|
+| #1 | Flow confirmation on each return | Stuck-ON cutoff (smart plug, then float × 3 + permit outlet) | Low-level float **and** missed-cycle smart-plug alert | Solution temperature alert at 77°F (25°C) |
+| #2 | Reservoir level | Flood cycle counter / timer health | Tank level (settled) and cycle length | One-third-line float in the fruiting tote |
+| #3 | pH / EC | pH / EC | Solution temperature | Air temperature in the shade |
+| #4 | Water temperature | Reservoir level | pH / EC, tank and runoff | pH / EC by hand, weekly |
+| #5 | Air temperature | Air temperature / VPD | Runoff confirmation (optional cup) | Battery and probe-fault alerts |
 
-**Do not swap these priorities between systems.** A grower who installs only a temperature sensor and pH logger on an E&F system has missed the most critical sensor. A grower who installs drain confirmation logic on NFT has also missed the most critical sensor (flow at the return).
+**Do not swap these priorities between systems.** A grower who installs only a temperature sensor and pH logger on an E&F system has missed the most critical sensor. A grower who copies the E&F stuck-ON cutoff to a Dutch bucket system and skips the missed-cycle alert has guarded against the wrong failure.
 
 
 ---
@@ -114,9 +162,9 @@ The pattern: **drain confirmation is everything** in E&F. Knowing that the table
 
 [↑ Back to TOC](#table-of-contents)
 
-## 2. Essential Monitoring (Both Systems)
+## 2. Essential Monitoring (All Four Systems)
 
-The following sensors are high-value in both NFT and E&F.
+The following readings are high-value in every system.
 
 ### Temperature
 
@@ -127,7 +175,7 @@ The following sensors are high-value in both NFT and E&F.
 
 **Water / solution temperature:**
 - Sensor: DS18B20 waterproof probe
-- Location: submerged in reservoir
+- Location: submerged in the reservoir; in Kratky, in the warmest greens tote (G2) and the tomato tote (F1)
 - Target: 64–72°F (18–22°C)
 - Alert: above 77°F (25°C) (dissolved oxygen drops, Pythium risk rises); below 54°F (12°C) (nutrient uptake slows severely)
 
@@ -139,14 +187,24 @@ Automated EC and pH monitoring requires submersible probes in the reservoir. Opt
 
 **Calibration requirement:** All EC and pH probes require calibration on initial setup and every 4–8 weeks. Keep calibration solution on hand and log calibration dates.
 
-**Reservation:** Automated EC/pH dosing (peristaltic pump + relay) is in the Full Tier ($150–300 / R2,700–R5,400) and should not be attempted without thorough manual operation experience first.
+**Kratky exception:** EC and pH drift slowly in a still tote, and submerged probes drift, foul and need weekly calibration. A weekly pen reading is enough.
+
+**Reservation:** Automated EC/pH dosing (peristaltic pump + relay) is Guide 13 Tier 4 for NFT and Ebb and Flow only, and should not be attempted without thorough manual operation experience first.
 
 ### Reservoir Level
 
-- Sensor: float switch (plastic ball float, normally-open, closes when level drops)
-- Location: mounted on reservoir wall at the minimum safe level (approximately 20–25% of reservoir volume)
-- Action on trigger: alert only (automated top-up is Full Tier; valve failure risk)
-- Alternative: ultrasonic distance sensor (HC-SR04) for continuous level reading rather than binary alert
+Each system has its own low-level rule. Do not use one percentage for all four.
+
+| System | Low-level rule | Sensor | Action |
+|---|---|---|---|
+| **NFT** | Either tank below 30% | JSN-SR04T ultrasonic, one per tank (Tier 2), or a float switch | Alert; top up that tank |
+| **Ebb and Flow** | Read **only between floods**, all three tables drained. Warn below **42 US gal (159 L)**; stop floods below **40 US gal (151 L)**, the marked minimum line. The tank holds 45 US gal (170 L) | JSN-SR04T ultrasonic (Tier 2) | Warning: top up today. Below 40 US gal (151 L): the Tier 2 node holds the pump permit off until the tank is back at 42 US gal (159 L). Readings taken during a flood are always low and are ignored |
+| **Dutch bucket** | Float opens at **20 US gal (76 L)**, the marked minimum, and is back on at about 22–23 US gal (83–87 L). The Tier 2 node reads the **settled** level: top up today below 25 US gal (95 L); urgent below 23 US gal (87 L) | Pump-down float in series with the pump (Tier 1); JSN-SR04T ultrasonic (Tier 2) | The float cuts pump power with no WiFi needed. The node alerts before the float starts cutting cycles short |
+| **Kratky** | No reservoir. Fruiting top-up is due near one-third of the original depth | One-third-line float in G2 and F1 (Tier 2) | Alert "top-up due". Top up to no more than half the original depth at half the fill EC |
+
+Sources: [E&F Guide 13 §5.4](../ebb-and-flow/13-automation.md#54-reservoir-level-sensor--why-it-is-critical-in-ef), [Dutch Guide 13 — Tier 2](../dutch-bucket/13-automation.md#tier-2--esp32-monitoring-node), and [design constants](../design-constants.md).
+
+Automated top-up valves stay a full-tier option for the pumped systems: a stuck valve is its own failure mode.
 
 
 ---
@@ -179,7 +237,7 @@ A non-invasive AC current clamp (SCT-013) on the pump mains lead detects whether
 - Cost: $8–15 (R144–R270)
 - Does not confirm water is actually flowing (pump could be running but no water — air lock), but catches most failure modes
 
-**Recommended for a first build:** Option A (float switch on **each** return). It is the cheapest, simplest to wire, and catches the most critical failure (pump stopped or pipe blocked) on both the greens and fruiting loops.
+**Recommended for a first build:** Option A (float switch on **each** return). It is the cheapest, simplest to wire, and catches the most critical failure (pump stopped or pipe blocked) on both the greens and fruiting loops. See [NFT Guide 13 §5.4](../nft/13-automation.md#54-flow-confirmation--the-1-nft-specific-sensor).
 
 ### Pump Health Monitoring
 
@@ -219,6 +277,8 @@ NFT has two loops. Fit the flow and level sensors on both the 20 US gal (76 L) g
 7. **Automated top-up valve** on each tank (full tier)
 8. **Automated pH dosing** with a peristaltic pump (full tier)
 
+The NFT monitor never switches the pumps. Pump power stays GFCI → pump (SA: 230 V, 30 mA earth-leakage → pump), with nothing in series that can fail open.
+
 
 ---
 
@@ -238,19 +298,21 @@ After every flood cycle, the table must drain completely. If the drain port is b
 2. Mount on the inside wall of the flood table, about 1¼–1½ in (3–4 cm) above the table floor — below the flood waterline but above any residual puddle; keep a small pocket in the LECA clear so the float moves freely
 3. Wire as normally-open: when the table is dry, the switch is open; when flooded, the float rises and closes the circuit
 
-**Logic:**
+**Logic:** tables drain within 20 minutes of pump-off. The check runs **once, 45 minutes after pump-off**, and only while the pump is still off.
 ```
 Expected state at T minutes after pump-OFF:
   - T = 0:  table flooded (switch CLOSED) → normal
   - T = 5:  table draining (switch may still be CLOSED) → normal
-  - T = 15: table should be draining (switch transitioning) → monitor
-  - T = 30: table should be drained (switch OPEN) → if still CLOSED → ALERT
+  - T = 20: table should be drained (switch OPEN) → normal drain ends by here
+  - T = 45: if still CLOSED → open the pump permit outlet, latch, ALERT
 ```
 
-**Alert and cutoff:** If the float is still CLOSED 30 minutes after pump-off, open the pump relay first, then send the alert. An alert alone leaves a stuck-ON pump running. Causes:
+**Alert and cutoff:** If the float is still CLOSED 45 minutes after pump-off, open the pump permit outlet first, then send the alert. An alert alone leaves a stuck-ON pump running. Causes:
 - Drain port is blocked (most common)
 - Overflow fitting has failed and is holding solution
 - Timer fired again before drain was complete (scheduling error)
+
+A float that is up during a flood, or during the normal 20-minute drain, never trips the check.
 
 ### Timer Failure Detection
 
@@ -260,20 +322,20 @@ Ebb and Flow uses a digital timer with 1-minute steps, in a weatherproof box. A 
 
 **Detection using the drain confirmation float switch:**
 
-- **Stuck ON**: the float never returns to OPEN. Open the pump relay. Do not wait for the next cycle.
+- **Stuck ON**: the float never returns to OPEN. Open the pump permit outlet. Do not wait for the next cycle.
 - **Stuck OFF**: the float never closes during the flood window. Alert. Moist LECA still buffers 8–24 hours. That is not a 90-minute wilt.
 
 Both failure modes are detectable from a single float switch, provided the microcontroller knows the flood schedule.
 
 ```mermaid
 graph TD
-  A[Flood scheduled at T=0<br/>Pump turns ON] -->|float switch should close| B{Float CLOSED<br/>within 5 min?}
-  B -->|No - table never flooded| C[ALERT: Timer stuck OFF<br/>or pump failure]
-  B -->|Yes| D[Pump turns OFF at T=20min<br/>Table drains]
-  D -->|float switch should open| E{Float OPEN<br/>within 30 min?}
-  E -->|No - table still flooded| F[OPEN pump relay<br/>then alert: drain blocked<br/>or timer stuck ON]
-  E -->|Yes| G[Drain confirmed OK<br/>Log cycle timestamp]
-  G -->|wait for next scheduled flood| A
+  A["Flood scheduled<br/>Pump turns ON"] -->|"float switch should close"| B{"Float CLOSED<br/>within 5 min?"}
+  B -->|"No - table never flooded"| C["ALERT: Timer stuck OFF<br/>or pump failure"]
+  B -->|"Yes"| D["Pump turns OFF<br/>at the programmed time<br/>Table drains within 20 min"]
+  D -->|"float switch should open"| E{"Float still CLOSED<br/>45 min after pump-off?"}
+  E -->|"Yes - table still flooded"| F["OPEN pump permit outlet, latch<br/>then alert: drain blocked<br/>or timer stuck ON"]
+  E -->|"No"| G["Drain confirmed OK<br/>Log cycle timestamp"]
+  G -->|"wait for next scheduled flood"| A
 ```
 
 ### Flood Cycle Logging
@@ -291,28 +353,35 @@ This log provides:
 
 ### Stuck-ON Detection and Auto-Shutoff
 
-Stuck-ON cutoff is the primary E&F safety action, not an optional add-on. Guide 13 Tier 1: a smart plug cuts pump power on >35 min continuous draw. Guide 13 Tier 2: if **any** of the three table float switches remains CLOSED about 30–45 minutes after pump-off, the microcontroller must:
-1. Open the pump relay (cut power, overriding the timer)
+Stuck-ON cutoff is the primary E&F safety action, not an optional add-on. Program pump-on time = measured fill time + flood, at most 42 min; the cutoff sits above that.
+
+| Tier | Trip | Action |
+|---|---|---|
+| Guide 13 Tier 1 | **50 min of continuous draw** | The smart plug's own auto-off (3,000 s, power-on default ON) cuts pump power on the device, then alerts if online |
+| Guide 13 Tier 2 | 50 min of continuous draw; **any table float still up 45 min after pump-off**; any float up more than 75 min; or a float rising while the clamp sees no pump draw | The ESP32 opens the listed relay outlet (pump permit) and latches |
+
+At Tier 2 the microcontroller must:
+1. Open the pump permit outlet (cut power, overriding the timer)
 2. Send an alert
 3. Lock out further floods until the operator acknowledges and resets
 
-This requires a normally-open relay in series with the pump mains circuit, controlled by the ESP32, plus one float per table.
+This requires a listed relay outlet (normally OFF) in the pump power path, controlled by the ESP32, plus one float per table. It runs on the ESP32 with WiFi down. See [E&F Guide 13 §7.2](../ebb-and-flow/13-automation.md#72-stuck-on-cutoff--the-primary-safety-action) and [`firmware/ef-cutoff.yaml`](../../firmware/ef-cutoff.yaml).
 
-**Caution**: any relay-based pump cutoff should be designed fail-safe: if the ESP32 loses power or crashes, the relay should **de-energize** (default to pump OFF), not hold the pump ON.
+**Fail-safe:** the permit outlet only powers the pump while the ESP32 holds it on. A crashed, rebooting or unpowered ESP32 means no pump power. A missed flood is tolerable; moist LECA buffers 8–24 hours.
 
 ### E&F Automation Priority Stack
 
 From highest to lowest value-for-money:
 
-1. **Smart plug on the pump** → Guide 13 Tier 1 stuck-ON cut on >35 min continuous draw ($15 / R270). Required in the build BOM
-2. **Float × 3 (one per table) + pump cutoff relay** → Guide 13 Tier 2: open the pump relay if any float is still up after pump-off ($32–$45 / R576–R810). Not a Full Tier luxury
-3. **DS18B20 in reservoir** → water temperature alert ($3 / R54)
-4. **DHT22/SHT31 at canopy** → air temperature and humidity ($4–8 / R72–R144)
-5. **Float switch in reservoir** → low water level alert ($5 / R90)
+1. **Smart plug on the pump** → Guide 13 Tier 1 cut after 50 min of continuous draw ($15 / R270 in the Guide 12 BOM). Required at every build tier
+2. **Float × 3 (one per table) + listed relay outlet** → Guide 13 Tier 2: open the pump permit if any float is still up 45 min after pump-off (floats $12 / R216; outlet $32 / R576). Not a Full Tier luxury
+3. **Reservoir level sensor** → read between floods; warn below 42 US gal (159 L), stop floods below 40 US gal (151 L) ($5 / R90)
+4. **DS18B20 in reservoir** → water temperature alert ($3 / R54)
+5. **DHT22/SHT31 at canopy** → air temperature and humidity ($4–8 / R72–R144)
 6. **Flood cycle logger** → timestamp every flood/drain event (software; uses the three table floats)
 7. **pH probe in reservoir** → pH monitoring ($20–80 / R360–R1,440)
 8. **EC probe in reservoir** → EC monitoring ($20–80 / R360–R1,440)
-9. **Automated pH/EC dosing** → Guide 13 Tier 4 / Full Tier only — cutoff already present
+9. **Automated pH/EC dosing** → Guide 13 Tier 4 only — cutoff already present
 
 
 ---
@@ -320,16 +389,119 @@ From highest to lowest value-for-money:
 
 [↑ Back to TOC](#table-of-contents)
 
-## 5. Shared Automation Architecture
+## 5. Dutch Bucket-Specific Automation
 
-The following tiers apply equally to both systems. Where sensors or logic differ between systems, they are noted.
+### Stuck OFF Is the Main Risk
 
-### Budget Tier ($15–60 / R270–R1,080): Guide 13 Tier 1
+Each bucket holds only moist perlite and about 1 in (25 mm) of reserve in the base. If cycles stop, the vines are dry and wilting in about **6–12 hours** on a 90–100°F (32–38°C) afternoon. A stuck-ON timer is low risk to roots, because the buckets keep draining back through the elbows and rails. Its danger is the pump running dry once the tank falls.
 
-**Goal:** Phone-visible climate plus the first automatic safety action. Maps to Guide 13 Tier 1 bands (~$15–$60).
+### Tier 1 Required Safety: Float Plus Smart Plug
+
+Both devices are required from Tier 1, in every build tier. They are in the Guide 12 BOM at about $37–$55 (R666–R990).
+
+Power path: **GFCI (SA: 30 mA earth-leakage) → smart plug (always on) → digital timer → low-level float → pump.**
+
+| Device | Setting | Why |
+|---|---|---|
+| **Low-level float** | Pump-down (emptying) mode: closed when up, **open at 20 US gal (76 L)**, back on at about 22–23 US gal (83–87 L) | Cuts pump power before it runs dry. Works with no power, no WiFi and no app. Do not replace it with an ESP32 reading |
+| **Smart plug, missed-cycle alert** | Alert when power is below **5 W** for **65 minutes** in summer (07:00–19:00) or **125 minutes** in spring and fall (1 hour after sunrise to 1 hour before sunset). That is no draw for 2 scheduled cycles plus 5 min slack | Catches the stuck-OFF case, including the one the float creates when the tank is low |
+| Plug configuration | Power-on default ON. **No schedule, no auto-off.** Automatic firmware updates off | The timer runs the cycles. A plug auto-off here would be a second way to stop the pump |
+
+The float stops the stuck-ON case from wrecking the pump, and in doing so creates a stuck-OFF case. The smart-plug alert then reports it. That is why both are required together.
+
+**Where the alert runs matters.** A heartbeat (dead-man) service is the most robust route: a power cut, WiFi loss or a dead plug all stop the pings, so all of them alert. A vendor cloud scene fails silently if the vendor or your internet is down. See [Dutch Guide 13 — Tier 1](../dutch-bucket/13-automation.md#tier-1--required-safety).
+
+### Tier 2 Monitoring Node
+
+[`firmware/dutch-monitor.yaml`](../../firmware/dutch-monitor.yaml) runs on an ESP32 with ESPHome. It **switches nothing**. The timer still runs the cycles and the Tier 1 parts stay in the power chain. About $90 (R1,620), plus $15 (R270) for the optional runoff cup.
+
+| Alert | Trigger |
+|---|---|
+| Missed cycles | Clamp CT: no pump current for 2 intervals plus slack, in the day window. A second, independent missed-cycle alert |
+| Cycle too long | Pump current for more than 10 minutes without a break. Latched until reset |
+| Reservoir low (top up today) | Settled level below 25 US gal (95 L) |
+| Reservoir low (float cuts cycles short) | Settled level below 23 US gal (87 L). During a cycle 2.4–4 US gal (9–15 L) is out in the buckets, so the float starts cutting cycles before the settled level reaches 20 US gal |
+| Solution hot | DS18B20 above 77°F (25°C) |
+| Probe or level sensor fault | No reading for 5 or 10 minutes |
+| No runoff last cycle (optional) | Tipping cup under one rail outlet |
+
+An unplugged clamp CT reads about 0 A, the same as a stopped pump, so it shows as "Missed cycles". The node does not replace the Tier 1 plug alert.
+
+A **relay option** lets the ESP32 run the schedule instead of the timer, through a listed relay outlet with `restore_mode: ALWAYS_OFF`, about $30 (R540). It adds a failure mode. A monitoring-only node keeps the timer and needs no relay. See [Dutch Guide 13 — Relay Option](../dutch-bucket/13-automation.md#relay-option--the-esp32-runs-the-schedule).
+
+### Dutch Bucket Automation Priority Stack
+
+1. **Low-level float in series with the pump** → dry-run cutoff (Tier 1, required)
+2. **Power-monitoring smart plug with a missed-cycle alert** → the main-risk alert (Tier 1, required)
+3. **Clamp CT on the pump line** → cycle count, cycle too long, second missed-cycle alert (Tier 2)
+4. **Ultrasonic tank level, settled** → top-up warning before the float cuts cycles (Tier 2)
+5. **DS18B20 in the tank** → solution hot at 77°F (25°C) (Tier 2)
+6. **Runoff tipping cup** → no runoff last cycle (Tier 2, optional)
+7. **pH and EC probes, Home Assistant host** → drift and history (Tier 3, about $205 / R3,690). Keep checking runoff EC by hand
+
+
+---
+
+
+[↑ Back to TOC](#table-of-contents)
+
+## 6. Kratky Monitoring
+
+### No Safety Interlock
+
+Kratky has no pump, heater, valve or timer, so there is nothing to switch off and **no safety interlock**. Every device only reads and alerts. If a sensor fails, the totes keep growing; the daily manual check stays in place at every tier.
+
+| System | Powered parts | Interlock needed |
+|---|---|---|
+| NFT | Pumps, 24 hours | Flow confirmation; the monitor never switches the pumps |
+| Ebb and Flow | Pump on a timer | **Yes:** stuck-ON cutoff |
+| Dutch bucket | Pump on a timer | **Yes:** low-level float in series, plus the missed-cycle alert |
+| **Kratky** | **None** | **No** |
+
+### Monitoring Tiers
+
+| Tier | What you add | Cost | Alert |
+|---|---|---|---|
+| 0 | Thermometer and logbook | $0 (R0) | None |
+| 1 | WiFi or Zigbee probe in G2, the warmest greens tote, plus an air logger in the shade | $60 (R1,080) | Phone alert when a tote passes 77°F (25°C) |
+| 2 | Battery ESP32 node: two tote temperatures (G2 and F1), two one-third-line floats, battery voltage, every 15 minutes | $63 (R1,134) | Heat, top-up due, probe fault, low battery |
+| 3 | Home Assistant server and dashboard | $83 (R1,494) | All alerts in one place |
+
+The Tier 2 node is [`firmware/kratky-monitor.yaml`](../../firmware/kratky-monitor.yaml). It runs on a lithium cell topped up by a small USB solar panel, so there is still no mains power at the totes. It uses floats, not ultrasonic sensors: a greens lid sits only about 3½ in (9 cm) above the full line and a fruiting lid about 5½ in (14 cm), inside the ultrasonic blind zone of about 10 in (25 cm). See [Kratky Guide 13 — No Safety Interlock](../kratky/13-automation.md#no-safety-interlock).
+
+### Kratky Monitoring Priority Stack
+
+1. **Solution temperature in G2** → 77°F (25°C) alert (Tier 1)
+2. **Solution temperature in F1 and the one-third-line floats** → heat and top-up due on the fruiting tote, where the level is hidden (Tier 2)
+3. **Air temperature in the shade** → early warning before a heat wave
+4. **EC and pH** → by hand, weekly. Not worth automating in a still tote
+
+
+---
+
+
+[↑ Back to TOC](#table-of-contents)
+
+## 7. Automation Tiers and Costs by System
+
+Each Guide 13 has its own tier ladder. Costs are what each tier adds.
+
+| Tier | NFT | Ebb and Flow | Dutch bucket | Kratky |
+|---|---|---|---|---|
+| **1** | $65–$90 (R1,170–R1,620): WiFi logger, smart plug, optional camera | $40–$86 (R720–R1,548): smart plug with 50-min auto-off, WiFi thermometer, battery-backup timer | $37–$55 (R666–R990): float and smart plug, **already in the Guide 12 build** | $60 (R1,080): WiFi probe, air logger |
+| **2** | +$112 (R2,016): one ESP32 watching both loops | +$107 (R1,926): float × 3, listed relay outlet, on-device cutoff, level, temperature | About $90 (R1,620): monitoring node, plus $15 (R270) runoff cup | $63 (R1,134): battery ESP32 node |
+| **3** | +$184 (R3,312): pH and EC probe in each tank, dashboard | +$108 (R1,944): EC/pH, rain sensor, dashboard | About $205 (R3,690): host, pH, EC, air sensor | $83 (R1,494): Home Assistant server |
+| **4** | +$79 (R1,422): pH Down dosing per tank | +$63–$69 (R1,134–R1,242): dosing | Not offered; relay option about $30 (R540) instead | Not offered: nothing to control |
+| **Required for safety** | Flow confirmation on each return | Tier 1 cutoff, then Tier 2 | Tier 1 | None |
+
+Sources: [NFT Guide 13](../nft/13-automation.md#16-automation-bom-by-tier), [E&F Guide 13](../ebb-and-flow/13-automation.md#2-automation-tiers-overview), [Dutch Guide 13](../dutch-bucket/13-automation.md#automation-tiers-at-a-glance), [Kratky Guide 13](../kratky/13-automation.md#7-cost-by-tier).
+
+### Tier 1: Phone Alerts and the First Safety Action
+
+**Goal:** phone-visible climate plus the first automatic safety action where the system needs one.
 
 **Hardware:**
-- 1× ESP8266 (D1 Mini) or ESP32 — $4–8 (R72–R144)
+- 1× ESP8266 (D1 Mini) or ESP32 — $4–8 (R72–R144), or an off-the-shelf WiFi logger
 - 1× SHT31 temperature/humidity sensor — $4–8 (R72–R144)
 - 1× DS18B20 waterproof probe — $3–5 (R54–R90)
 - USB power supply and enclosure
@@ -341,22 +513,28 @@ The following tiers apply equally to both systems. Where sensors or logic differ
 - Alert if temperature goes above 90°F (32°C) or below 41°F (5°C)
 - Solution temperature trend
 
-**NFT addition:** add a $5 (R90) float switch on **each** return (greens loop and fruiting/CH4 loop) — pump-failure alerting per tank. Dual NFT is two loops; one float on one return is not enough.
+**NFT addition:** a $5 (R90) float switch on **each** return (greens loop and fruiting/CH4 loop) — pump-failure alerting per tank. Dual NFT is two loops; one float on one return is not enough.
 
-**E&F addition (required):** a **smart plug on the pump** (~$15 / R270) that **cuts power** on >35 min continuous draw, then alerts. Alert alone is not the Budget E&F story. This is already in the E&F Guide 12 electrical BOM.
+**E&F addition (required):** a **smart plug on the pump** that **cuts power** after 50 min of continuous draw, then alerts. Alert alone is not the Budget E&F story. This is already in the E&F Guide 12 electrical BOM.
 
-### Mid Tier ($40–160 / R720–R2,880): Guide 13 Tier 2–3
+**Dutch bucket addition (required):** the **low-level float** in series with the pump and the **missed-cycle smart-plug alert**. No auto-off on this plug.
 
-**Goal:** Full monitoring; E&F stuck-ON cutoff via float × 3 + pump relay (Guide 13 Tier 2, ~$40–$90 hardware before probes). Probes push the band toward Guide 13 Tier 3 (~$80–$160).
+**Kratky:** a probe in G2 with a 77°F (25°C) alert. Nothing to cut.
+
+### Tiers 2 and 3: ESP32 Node, Probes and Dashboard
+
+**Goal:** full monitoring. For E&F, the on-device stuck-ON cutoff via float × 3 + listed relay outlet is part of Tier 2.
 
 **Hardware (per system):**
-- 1× ESP32 development board — $8–12 (R144–R216)
+- 1× ESP32 development board — $8–12 (R144–R216); for Kratky, a LOLIN D32 or similar with a LiPo charger
 - 1× SHT31 sensor
 - 1× DS18B20 probe
-- 1× Atlas Scientific EZO-pH circuit + probe — $60–80 (R1,080–R1,440) (or DFRobot analog pH probe — $20 / R360)
-- 1× Atlas Scientific EZO-EC circuit + probe — $55–75 (R990–R1,350) (or DFRobot analog EC probe — $20 / R360)
+- 1× Atlas Scientific EZO-pH circuit + probe — $60–80 (R1,080–R1,440) (or DFRobot analog pH probe — $20 / R360). Not for Kratky
+- 1× Atlas Scientific EZO-EC circuit + probe — $55–75 (R990–R1,350) (or DFRobot analog EC probe — $20 / R360). Not for Kratky
 - NFT: float switches for **both** returns (greens + fruiting) plus each reservoir
-- E&F: **float × 3** (one per table) **plus** pump cutoff relay (required); reservoir float. Keep the Tier 1 smart plug as a second path
+- E&F: **float × 3** (one per table) **plus** a listed relay outlet as pump permit (required); reservoir level. Keep the Tier 1 smart plug as a second path
+- Dutch bucket: clamp CT on the pump line, ultrasonic tank level, optional runoff cup. Keep the Tier 1 float and plug
+- Kratky: two DS18B20 probes and two one-third-line floats, on battery and solar
 - Junction box, DIN rail, waterproof connectors
 
 **Software:** ESPHome + Home Assistant (free, self-hosted on a Raspberry Pi or similar)
@@ -366,18 +544,18 @@ The following tiers apply equally to both systems. Where sensors or logic differ
 - Threshold alerts delivered via Telegram or email
 - Historical data for trend analysis (identifying gradual EC drift, deteriorating pump performance)
 - NFT: pump failure alert within 5 minutes on the loop that stopped
-- E&F: if **any** table float is still up after pump-off, **open the pump relay**, then alert; also missed-flood alert
+- E&F: if **any** table float is still up 45 min after pump-off, **open the pump permit outlet**, then alert; also missed-flood alert
+- Dutch bucket: second missed-cycle alert, cycle too long, settled-level and solution-hot alerts
+- Kratky: heat, top-up due, probe fault and low-battery alerts
 
-**Combined NFT + E&F:** run two ESP32 boards (one per system); both report to the same Home Assistant instance.
+**Several systems:** run one ESP32 board per system; all report to the same Home Assistant instance.
 
-### Full Tier ($150–300 / R2,700–R5,400): Guide 13 Tier 4
+### Tier 4: Dosing (NFT and Ebb and Flow Only)
 
-**Goal:** Automated pH correction and EC top-up. Maps to Guide 13 Tier 4. E&F stuck-ON cutoff is already required from Budget/Mid — Full Tier adds dosing, not the first cutoff.
+**Goal:** automated pH correction (NFT) or pH and EC dosing (E&F). E&F stuck-ON cutoff is already required from Tiers 1 and 2 — Tier 4 adds dosing, not the first cutoff. Dutch bucket and Kratky guides do not offer dosing.
 
 **Additional hardware:**
-- 2× peristaltic dosing pumps (pH up and pH down) — $15–25 (R270–R450) each
-- 1× peristaltic dosing pump (nutrient concentrate) — $15–25 (R270–R450)
-- Extra mains relay modules for dosing pumps — $8–15 (R144–R270) each (E&F stuck-ON cutoff relay is already in Mid)
+- Peristaltic dosing pumps (12 V DC) on a low-voltage relay/MOSFET module
 - Food-grade silicone tubing
 - Calibrated dosing reservoirs for pH up, pH down, nutrient concentrate
 
@@ -385,11 +563,10 @@ The following tiers apply equally to both systems. Where sensors or logic differ
 
 **What you get:**
 - pH maintained within ±0.2 units of target automatically
-- EC maintained by automated nutrient top-up when level drops below target
-- E&F stuck-ON cutoff remains required (smart plug and/or float × 3 → open pump relay) — dosing does not replace it
+- E&F stuck-ON cutoff remains required (smart plug and float × 3 → open pump permit outlet) — dosing does not replace it
 - Detailed automated logging with anomaly detection
 
-**Cautions at Full Tier:**
+**Cautions at Tier 4:**
 - Over-dosing pH chemicals is a real risk with automated dosing; always set a maximum dose limit per correction cycle
 - Test all automations in manual override mode before enabling autonomous operation
 - Physical manual overrides (isolating valves, manual switches) are mandatory alongside all automated systems
@@ -400,65 +577,68 @@ The following tiers apply equally to both systems. Where sensors or logic differ
 
 [↑ Back to TOC](#table-of-contents)
 
-## 6. Wiring and Relay Control
+## 8. Wiring and Relay Control
 
 ### Controlling Pumps from a Microcontroller
 
-ESP32 GPIO pins output 3.3V at up to 12 mA — far too low to directly switch a mains pump. Use a relay module:
+ESP32 GPIO pins output 3.3 V at a few milliamps — far too low to switch a mains pump. **Never put a hobby relay board or an ACS712 module on mains inside the ESP32 box.** Their creepage distances and screw terminals are not rated for an outdoor, wet location.
 
-- **5V single-channel relay module** (SRD-05VDC-SL-C): coil driven by ESP32 GPIO via a transistor on the module board; contacts switch up to 10A/250VAC
-- **Solid-state relay (SSR)**: better for frequent switching; no mechanical wear; 3–32V DC input, 24–380V AC output; use for automated dosing pumps
+- **Switching mains:** a **listed relay outlet** (for example an IoT Relay or Shelly). The ESP32 drives only its low-voltage input. In SA, use an approved DIN-rail relay in an enclosure, fitted by a registered electrician.
+- **Measuring pump current:** a **clamp-on current transformer** (SCT-013) that sits outside the conductor.
+- **Dosing pumps (Tier 4):** 12 V DC peristaltic pumps on a low-voltage relay or MOSFET module. Low voltage only.
 
-**Wiring:**
-```
-ESP32 GPIO → relay module IN pin (signal)
-ESP32 5V  → relay module VCC
-ESP32 GND → relay module GND
+**Which systems switch a pump from the ESP32:**
 
-Relay module NO/COM contacts in series with pump mains live wire
-```
+| System | ESP32 switches the pump? |
+|---|---|
+| NFT | **No.** Pumps run 24 h straight off the GFCI |
+| Ebb and Flow | **Yes, as a permit.** A normally-OFF listed relay outlet, energized by the ESP32. The timer still schedules floods |
+| Dutch bucket | **No**, unless you choose the relay option. Then a normally-off listed relay outlet with `restore_mode: ALWAYS_OFF` replaces the timer, and the plug alert stays |
+| Kratky | **No.** Nothing is powered |
 
-**Fail-safe design:** wire the relay as normally-open (NO), so that if ESP32 loses power, the relay opens and the pump stops. Never wire the relay normally-closed for a pump that should default to OFF.
+**Fail-safe design:** a normally-OFF outlet means that if the ESP32 loses power or crashes, the pump stops. On E&F that is the safe state, because a missed flood is tolerable.
 
-### Safety Rules for Mains Relay Circuits
+### Safety Rules for Mains Circuits
 
-1. **Always use a fused spur** between the mains socket and your relay circuit — fuse rated at 1.5× the pump's rated current
-2. **Never expose live mains terminals** — use a proper enclosure; all mains-side wiring inside a junction box
-3. **No mains wiring inside the ESP32 enclosure** — mains in one box; ESP32 and low-voltage in another; connect via relays mounted in the mains box
+1. **Use a GFCI** (SA: 30 mA earth-leakage) on every outdoor pump circuit
+2. **No mains conductor enters the ESP32 box** — the ESP32 and low-voltage wiring in one box; mains only through listed devices
+3. **Never expose live mains terminals** — use a proper enclosure
 4. **Earth all metal enclosures**
-5. **Label all relay circuits** with the pump/device they control
-6. **Test relay switching** with a multimeter on the contact circuit BEFORE connecting pump mains
+5. **Label all relay outlets** with the pump/device they control
+6. **Test switching** with a lamp on the outlet before connecting the pump
 
 ### ESP32 Wiring Diagram: Combined NFT + E&F System
+
+The Dutch bucket and Kratky nodes have their own firmware and pin maps: [`firmware/dutch-monitor.yaml`](../../firmware/dutch-monitor.yaml) and [`firmware/kratky-monitor.yaml`](../../firmware/kratky-monitor.yaml). Run them as separate boards.
 
 ```mermaid
 graph TD
   subgraph ESP32["ESP32 (single board)"]
-    G1[GPIO 4<br/>NFT greens return float]
-    G1b[GPIO 16<br/>NFT fruiting return float]
-    G2a[GPIO 5<br/>Ebb and Flow Table 1 float]
-    G2b[GPIO 25<br/>Ebb and Flow Table 2 float]
-    G2c[GPIO 26<br/>Ebb and Flow Table 3 float]
-    G3[GPIO 18<br/>NFT greens reservoir float]
-    G3b[GPIO 17<br/>NFT fruiting reservoir float]
-    G3c[GPIO 23<br/>Ebb and Flow reservoir float]
-    G4[GPIO 19<br/>Relay OUT - Ebb and Flow pump cutoff]
-    G5[I2C SDA/SCL<br/>SHT31 + Atlas EZO]
-    G6[GPIO 22<br/>DS18B20 one-wire]
+    G1["GPIO 4<br/>NFT greens return float"]
+    G1b["GPIO 16<br/>NFT fruiting return float"]
+    G2a["GPIO 5<br/>Ebb and Flow Table 1 float"]
+    G2b["GPIO 25<br/>Ebb and Flow Table 2 float"]
+    G2c["GPIO 26<br/>Ebb and Flow Table 3 float"]
+    G3["GPIO 18<br/>NFT greens reservoir float"]
+    G3b["GPIO 17<br/>NFT fruiting reservoir float"]
+    G3c["GPIO 23<br/>Ebb and Flow reservoir float"]
+    G4["GPIO 19<br/>Permit output - Ebb and Flow pump"]
+    G5["I2C SDA/SCL<br/>SHT31 + Atlas EZO"]
+    G6["GPIO 22<br/>DS18B20 one-wire"]
   end
-  G1 -->|digital input<br/>pull-up| F1[NFT greens return<br/>float switch]
-  G1b -->|digital input<br/>pull-up| F1b[NFT fruiting return<br/>float switch]
-  G2a -->|digital input<br/>pull-up| F2a[Ebb and Flow Table 1<br/>float switch]
-  G2b -->|digital input<br/>pull-up| F2b[Ebb and Flow Table 2<br/>float switch]
-  G2c -->|digital input<br/>pull-up| F2c[Ebb and Flow Table 3<br/>float switch]
-  G3 -->|digital input<br/>pull-up| F3[NFT greens reservoir<br/>float switch]
-  G3b -->|digital input<br/>pull-up| F3b[NFT fruiting reservoir<br/>float switch]
-  G3c -->|digital input<br/>pull-up| F3c[Ebb and Flow reservoir<br/>float switch]
-  G4 -->|signal| R1[Relay module<br/>mains contacts in series<br/>with Ebb and Flow pump]
-  G5 -->|I2C bus| S1[SHT31<br/>temp/humidity]
-  G5 -->|I2C bus| S2[Atlas EZO-pH<br/>+ probe]
-  G5 -->|I2C bus| S3[Atlas EZO-EC<br/>+ probe]
-  G6 -->|one-wire| S4[DS18B20<br/>in each reservoir as needed]
+  G1 -->|"digital input, pull-up"| F1["NFT greens return<br/>float switch"]
+  G1b -->|"digital input, pull-up"| F1b["NFT fruiting return<br/>float switch"]
+  G2a -->|"digital input, pull-up"| F2a["Ebb and Flow Table 1<br/>float switch"]
+  G2b -->|"digital input, pull-up"| F2b["Ebb and Flow Table 2<br/>float switch"]
+  G2c -->|"digital input, pull-up"| F2c["Ebb and Flow Table 3<br/>float switch"]
+  G3 -->|"digital input, pull-up"| F3["NFT greens reservoir<br/>float switch"]
+  G3b -->|"digital input, pull-up"| F3b["NFT fruiting reservoir<br/>float switch"]
+  G3c -->|"digital input, pull-up"| F3c["Ebb and Flow reservoir<br/>float switch"]
+  G4 -->|"low-voltage signal"| R1["Listed relay outlet<br/>normally OFF, pump permit<br/>for the Ebb and Flow pump"]
+  G5 -->|"I2C bus"| S1["SHT31<br/>temp/humidity"]
+  G5 -->|"I2C bus"| S2["Atlas EZO-pH<br/>+ probe"]
+  G5 -->|"I2C bus"| S3["Atlas EZO-EC<br/>+ probe"]
+  G6 -->|"one-wire"| S4["DS18B20<br/>in each reservoir as needed"]
 ```
 
 
@@ -467,14 +647,14 @@ graph TD
 
 [↑ Back to TOC](#table-of-contents)
 
-## 7. Alert Logic Comparison
+## 9. Alert Logic Comparison
 
 ### NFT Alert Conditions
 
 | Condition | Trigger | Action |
 |---|---|---|
 | Pump failure | Either NFT return float LOW for >10 min while that loop's 24h pump should be running | Alert: Critical |
-| Reservoir low | Either NFT reservoir float LOW | Alert: High — top up that tank |
+| Reservoir low | Either NFT tank below 30% | Alert: High — top up that tank |
 | Water temperature high | DS18B20 > 77°F (25°C) | Alert: High |
 | Water temperature low | DS18B20 < 54°F (12°C) | Alert: Medium — nutrient uptake slowing |
 | Air temperature high | SHT31 > 90°F (32°C) | Alert: High |
@@ -488,10 +668,11 @@ graph TD
 
 | Condition | Trigger | Action |
 |---|---|---|
-| Drain failure | Any table float CLOSED about 30–45 min after pump-off | Critical: open pump relay, then alert |
+| Drain failure | Any table float still CLOSED **45 min after pump-off**, or up more than 75 min in all | Critical: open pump permit outlet, latch, then alert |
 | Missed flood | That table's float never CLOSED during expected flood window | Alert: High |
-| Timer stuck ON | Any table float CLOSED continuously outside a flood window, or smart-plug >35 min draw | Critical: cut power / open relay, then alert |
-| Reservoir low | Reservoir float LOW | Alert: High — top up required |
+| Timer stuck ON | **50 min of continuous draw** (smart plug at Tier 1, clamp CT at Tier 2), or a float rising while the clamp sees no draw | Critical: cut power / open permit outlet, then alert |
+| Reservoir low | Between floods, below 42 US gal (159 L) | Alert: Warning — top up today |
+| Reservoir critical | Between floods, below 40 US gal (151 L) | Critical: hold floods until 42 US gal (159 L) |
 | Water temperature high | DS18B20 > 77°F (25°C) | Alert: High |
 | Water temperature low | DS18B20 < 54°F (12°C) | Alert: Medium |
 | Air temperature high | SHT31 > 90°F (32°C) | Alert: High |
@@ -499,12 +680,33 @@ graph TD
 | pH high | EZO-pH > 6.8 | Alert: High |
 | pH low | EZO-pH < 5.2 | Alert: High |
 
+### Dutch Bucket Alert Conditions
+
+| Condition | Trigger | Action |
+|---|---|---|
+| Missed cycles | Smart plug below 5 W for 65 min (summer, 07:00–19:00) or 125 min (spring and fall) | Critical: check float, timer, GFCI. Repeat every 30 min (summer) or 60 min until cleared |
+| Dry-run cutoff | Tank at 20 US gal (76 L) | Float opens and stops the pump; no software involved. Shows up as missed cycles |
+| Cycle too long | Pump current for more than 10 min without a break | Alert: High, latched — timer stuck ON |
+| Reservoir low | Settled level below 25 US gal (95 L) | Alert: Warning — top up today |
+| Reservoir urgent | Settled level below 23 US gal (87 L) | Alert: High — the float is cutting cycles short |
+| Solution hot | DS18B20 > 77°F (25°C) | Alert: High — shade, insulation, extra cycles |
+| No runoff | Tipping cup sees nothing after a cycle (optional) | Alert: Medium — elbows blocked, or buckets taking it all |
+
+### Kratky Alert Conditions
+
+| Condition | Trigger | Action |
+|---|---|---|
+| Heat | G2 or F1 above 77°F (25°C) for 30 minutes | Cooling steps by hand |
+| Top-up due | A float at or below the one-third line for 1 hour, or a float fault | Top up to no more than half the original depth at half the fill EC. Never back to the first-fill line |
+| Silent or probe fault | A probe has not reported for 1 hour | Check the node and probes; go back to manual checks |
+| Low battery | Below 3.5 V for 2 hours | Clean or re-aim the panel; charge the cell |
+
 ### Shared Alert Conditions
 
-| Condition | Both systems | Notes |
+| Condition | All systems | Notes |
 |---|---|---|
-| WiFi connection lost | Reconnect attempt; alert after 15 min offline | Consider SMS fallback if WiFi is unreliable outdoors |
-| Power cut restored | Log timestamp; check all sensors on resume | Pumps and timers may need manual restart after power cut |
+| WiFi connection lost | Reconnect attempt; alert after 15 min offline | The E&F cutoff and the Dutch float keep working with WiFi down. Consider a heartbeat service so silence becomes an alert |
+| Power cut restored | Log timestamp; check all sensors on resume | Smart plugs must be set to power-on default ON |
 | Sensor read error | Alert: sensor offline | Distinguish hardware fault from genuine limit breach |
 
 
@@ -513,15 +715,16 @@ graph TD
 
 [↑ Back to TOC](#table-of-contents)
 
-## 8. Dashboard Design for a Two-System Setup
+## 10. Dashboard Design for a Multi-System Setup
 
-A Home Assistant dashboard for a combined NFT + E&F system should include:
+A Home Assistant dashboard for several systems should include:
 
 **Status panel (top row):**
-- NFT pump status: RUNNING / ALERT
-- E&F last flood: timestamp of last confirmed flood cycle
-- E&F drain status: OK / DRAINING / ALERT
-- Reservoir level: OK / LOW for each system
+- NFT pump status per loop: RUNNING / ALERT
+- E&F last flood: timestamp of last confirmed flood cycle; drain status OK / DRAINING / ALERT; cutoff latched yes/no
+- Dutch bucket: cycles today, last cycle length, missed-cycle status
+- Kratky: G2 and F1 solution temperature, top-up due yes/no, battery
+- Reservoir level: OK / LOW for each pumped system
 
 **Environment panel (middle row):**
 - Air temperature and humidity (shared outdoor sensor or per-zone)
@@ -529,8 +732,8 @@ A Home Assistant dashboard for a combined NFT + E&F system should include:
 - VPD calculated value (high VPD on Ebb and Flow = deploy 40% shade and keep floods at the 4× ceiling; never add a 5th flood)
 
 **Chemistry panel (bottom row):**
-- EC (per system reservoir)
-- pH (per system reservoir)
+- EC (per pumped system reservoir)
+- pH (per pumped system reservoir)
 - EC trend graph (7-day rolling chart — identifies drift before it becomes a problem)
 - pH trend graph
 
@@ -539,7 +742,7 @@ A Home Assistant dashboard for a combined NFT + E&F system should include:
 - Flag any cycle where drain took >45% longer than the average of the previous 5 cycles (early blockage warning)
 
 **Alerts panel:**
-- All active alerts with timestamp
+- All active alerts with timestamp (yyyy-MM-dd HH:mm:ss)
 - Acknowledge button for non-critical alerts
 - History log of past alerts
 
@@ -549,41 +752,44 @@ A Home Assistant dashboard for a combined NFT + E&F system should include:
 
 [↑ Back to TOC](#table-of-contents)
 
-## 9. Automation Decision Guide
+## 11. Automation Decision Guide
 
 ```mermaid
 graph TD
-  A[Starting automation for<br/>NFT, Ebb and Flow, or both?] --> B{Budget?}
-  B -->|"Under $60 (R1080)"| C[Budget Tier 1<br/>WiFi temp/humidity<br/>+ E&F smart-plug cut]
-  B -->|"$40-160 (R720-R2880)"| D[Mid Tier 2-3<br/>Full monitoring<br/>E&F float x3 + relay]
-  B -->|"$150-300 (R2700-R5400)"| E[Full Tier 4<br/>Closed-loop dosing<br/>cutoff already required]
-  C --> F{Which system?}
-  F -->|NFT| G[Float on greens return<br/>and fruiting return<br/>Pump failure alert per loop]
-  F -->|Ebb and Flow| H[Smart-plug cutoff<br/>then float x3 + relay<br/>Cut power then alert]
-  F -->|Both| I[Both NFT returns<br/>E&F smart plug plus<br/>float x3 and relay]
-  D --> J[Atlas EZO probes<br/>all floats<br/>E&F relay already fitted]
-  E --> K[Add peristaltic dosing<br/>pH and EC auto-correction<br/>Keep E&F fail-safe relay]
-  K --> M[Relay wired fail-safe<br/>Normally-open contact<br/>ESP32 de-energize on crash]
+  A["Which system are you automating?"] --> N["NFT"]
+  A --> E["Ebb and Flow"]
+  A --> D["Dutch bucket"]
+  A --> K["Kratky"]
+  N -->|"first"| N1["Float on greens return<br/>and fruiting return<br/>Pump failure alert per loop"]
+  E -->|"first, required"| E1["Smart plug auto-off<br/>after 50 min of draw"]
+  E1 -->|"Tier 2, required"| E2["Float x3 + listed relay outlet<br/>Open permit if a float is up<br/>45 min after pump-off"]
+  D -->|"first, required"| D1["Low-level float in series<br/>plus missed-cycle smart plug<br/>no draw for 2 cycles"]
+  D1 -->|"Tier 2, optional"| D2["dutch-monitor.yaml node<br/>cycle length, settled level, heat"]
+  K -->|"optional"| K1["Probe in G2<br/>alert at 77°F (25°C)<br/>no interlock"]
+  K1 -->|"Tier 2, optional"| K2["kratky-monitor.yaml<br/>battery node, floats, two probes"]
+  N1 --> P["Tiers 3-4: probes, dashboard<br/>dosing on NFT and E&F only"]
+  E2 --> P
 ```
 
-**The minimum viable automation for a new grower with both systems:**
-- 1× ESP32
-- 1× SHT31
-- 1× DS18B20
-- 2× float switches on the NFT returns (greens loop + fruiting/CH4 loop)
-- E&F: smart plug on the pump (Guide 13 Tier 1) **and** float × 3 + mains relay (Guide 13 Tier 2)
-- Float switches in each reservoir (NFT greens, NFT fruiting, E&F)
-- Total hardware cost: about $55–90 (R990–R1,620) once dual NFT returns, the smart plug, three table floats, and the relay are included
-- Covers pump-stop on each NFT loop and stuck-ON cutoff on E&F — alert alone is not enough for E&F
+**The minimum viable automation for each system:**
 
-This configuration, running ESPHome and Home Assistant, gives you 24/7 monitoring with phone alerts **and** E&F pump cutoff for less than the cost of replacing one batch of tomato plants lost to an undetected timer stuck ON.
+| System | Minimum | Cost |
+|---|---|---|
+| NFT | 2× float switches on the returns (greens loop + fruiting/CH4 loop), DS18B20, SHT31 on one ESP32 | Guide 13 Tier 1 $65–$90 (R1,170–R1,620) plus return floats |
+| Ebb and Flow | Smart plug with 50-min auto-off (Tier 1) **and** float × 3 + listed relay outlet (Tier 2) | $15 (R270) plug in the build BOM, then +$107 (R1,926) for Tier 2 |
+| Dutch bucket | Low-level float in series **and** missed-cycle smart-plug alert | $37–$55 (R666–R990), already in the build BOM |
+| Kratky | A thermometer and the daily check; a 77°F (25°C) phone alert if you are away | $0 (R0); Tier 1 $60 (R1,080) |
+
+Alert alone is not enough for E&F, and a cutoff alone is not enough for the Dutch bucket. Kratky needs no cutoff at all.
 
 ---
 
 
 [↑ Back to TOC](#table-of-contents)
 
-*Next: [Comparison Guide 04 — Cost and ROI: NFT vs Ebb & Flow](04-cost.md) — build costs, running costs, yield value, and payback period for each system*
+*Previous: [Comparison Guide 02 — Crops](02-crops.md)*
+
+*Next: [Comparison Guide 04 — Cost and ROI: NFT vs Ebb and Flow vs Dutch Bucket vs Kratky](04-cost.md) — build costs, running costs, yield value, and payback period for each system*
 
 
 ---

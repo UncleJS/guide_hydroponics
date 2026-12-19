@@ -1,0 +1,629 @@
+# Copyright (C) 2026 UncleJS — CC BY-NC-SA 4.0
+#
+# Ebb and Flow Zone A: stuck-ON / blocked-drain cutoff node (ESPHome).
+# Guide: guide/ebb-and-flow/13-automation.md (Tier 2–3).
+#
+# What this node does
+#   The cutoff runs ON THE ESP32. It needs no WiFi, no Home Assistant and
+#   no server. WiFi/API only report status and let you press "Reset cutoff".
+#
+#   Power chain (the ESP32 is NOT the flood timer):
+#     GFCI (SA: 30 mA earth-leakage) -> digital flood timer
+#       -> listed relay outlet, "normally OFF" outlet (pump permit) -> pump
+#   The relay outlet is driven by GPIO26. ESP32 off, crashed or rebooting =
+#   outlet off = no pump power. A missed flood is tolerable (moist LECA
+#   buffers 8–24 h); a stuck-ON flood is not (root rot in 2–4 h).
+#   Any backup timer path must also pass through this permit outlet.
+#
+#   It latches the permit OFF (latch reason in brackets) when:
+#     (1) pump draw has been continuous for more than ${stuck_on_min} min
+#         (normal pump-on = fill 9–12 min + flood 15–30 min, max 42 min);
+#     (2) any table float is still up ${drain_alarm_min} min after pump-off
+#         (tables normally empty within 20 min), or a float is already up
+#         when the next flood's draw starts (only once a pump-off has been
+#         seen since boot, so a reboot mid-flood does not trip it);
+#     (3) any float has been up continuously for more than ${float_max_min} min,
+#         whatever the CT says (normal: fill + flood + drain, about 62 min max),
+#         or a float was up at 3 boots in a row without 75 min of dry uptime
+#         in between (a boot loop restarts the 75 min count every time);
+#     (4) a float rises while the CT has seen no draw for ${ct_check_min} min
+#         and the tables had been dry for 5 min, and it stays up 3 min: the
+#         pump is running but the CT cannot see it (unplugged, cut lead, bias
+#         fault). The 3 min filters out a splash of rain or hand watering.
+#
+#   It also HOLDS the permit OFF, without latching, while the reservoir is
+#   low: pump off, tables dry 5 min, and "Reservoir volume" under
+#   ${res_min_gal} US gal. The hold releases at ${res_warn_gal} US gal or more.
+#   A missing (NaN) reading never holds; it raises "Reservoir sensor fault".
+#   Checks 3 and 4 do not depend on the clamp CT, so a dead CT cannot hide a
+#   stuck-ON pump. A CT that reads NaN for 1 min raises "CT fault" as well.
+#   The latch survives reboots (restore_value, flushed to flash at once).
+#   Clear it with the "Reset cutoff" button; it only clears when all three
+#   floats are down.
+#
+#   Flood count: "Floods today" resets when the local date changes. It needs
+#   SNTP time; until the clock has synced after a boot the count is
+#   unreliable (it keeps counting, but the day boundary is unknown).
+#
+# Pin map (ESP32 DevKit / esp32dev). No strapping pins (0, 2, 5, 12, 15),
+# no flash pins (6–11).
+#   GPIO26  out  Pump permit -> relay outlet low-voltage input (+), GND -> (−)
+#                (internal: Home Assistant can see it but cannot switch it)
+#   GPIO36  ADC1 SCT-013-000 clamp CT (burden + 1.65 V bias), input only
+#   GPIO32  in   Table 1 float (pull-up)
+#   GPIO33  in   Table 2 float (pull-up)
+#   GPIO25  in   Table 3 float (pull-up)
+#   GPIO27  1-W  DS18B20 solution probe (4.7 kΩ pull-up to 3.3 V)
+#   GPIO16  out  JSN-SR04T trigger
+#   GPIO17  in   JSN-SR04T echo (5 V echo through 1 kΩ / 2 kΩ divider)
+#   GPIO21/22    I2C (SDA/SCL), reserved for the Tier 3 ADS1115 (pH/EC) + SHT31
+#
+# Float wiring (fail-safe): each float switch is CLOSED when DOWN (table dry)
+# and connects the input to GND. A float that is UP, a cut wire, or an
+# unplugged connector all read OPEN = HIGH = "water up". An open circuit is
+# therefore treated as a fault and will trip check 2 (or 3).
+#
+# Clamp CT (SCT-013-000, 100 A : 50 mA, current output): clamp it over the
+# 10x loop of an AC line splitter (never over a whole two-wire cord), with a
+# 220 Ω burden across the CT and a 10 kΩ / 10 kΩ divider + 10 µF to bias the
+# signal at 1.65 V. Calibrate against a clamp meter (see calibrate_linear).
+# The CT is isolated; no mains conductor enters the ESP32 box.
+#
+# Needed secrets.yaml keys (keep that file out of git):
+#   wifi_ssid, wifi_password, api_key (32-byte base64; also secures OTA)
+
+substitutions:
+  name: ef-cutoff
+  friendly_name: "E&F cutoff"
+  # Pump draw that counts as "running". Commissioning: run the pump, read
+  # "Pump current", and set this to 30–40% of that running current. A dip
+  # below it for 60 s mid-flood releases "Pump running"; the re-press then
+  # finds the floats up and trips reason 2. 120 V pump ~35 W =
+  # 0.2–0.4 A -> 0.10 is a starting point; 230 V (SA) 0.1–0.2 A -> 0.05.
+  pump_on_amps: "0.10"
+  # Program pump-on = measured fill (9–12 min) + flood (15–30 min, counted
+  # from overflow start): max 42 min. 50 min sits above that and far below
+  # the 2–4 h it takes roots to rot.
+  stuck_on_min: "50"
+  drain_alarm_min: "45"
+  # Float up continuously longer than this = trip, even with no CT reading.
+  float_max_min: "75"
+  # A float rising after this long with no pump draw = CT fault trip.
+  ct_check_min: "15"
+  # Local time zone for the daily flood count. SA: Africa/Johannesburg.
+  timezone: "America/New_York"
+  # Reservoir geometry. full_gap_cm: air gap at the 45 US gal (170 L) fill
+  # mark (at least 25 cm, the JSN-SR04T blind zone). gal_per_cm: pour in
+  # 1 US gal and divide by the drop in gap (cm). 0.63 suits a ~24 x 16 in tote.
+  res_full_gap_cm: "25"
+  res_full_gal: "45"
+  res_gal_per_cm: "0.63"
+  # Between-flood thresholds: warn under 42 US gal (159 L); under the marked
+  # 40 US gal (151 L) minimum line the permit is held OFF until the tank is
+  # back at 42 US gal or more.
+  res_warn_gal: "42"
+  res_min_gal: "40"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      # Start a drain check from boot, so a float that is already up (or a
+      # cut float wire) is caught 45 min later even if no flood ran.
+      - lambda: |-
+          id(pump_on_since) = 0;
+          id(pump_off_at) = millis();
+          id(drain_check_armed) = true;
+          id(seen_pump_off) = false;
+      - if:
+          condition:
+            lambda: 'return !id(cutoff_latched);'
+          then:
+            - switch.turn_on: pump_permit
+          else:
+            - logger.log:
+                level: WARN
+                format: "Cutoff is latched from before reboot; permit stays OFF"
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  # Never reboot because Home Assistant is away: the cutoff must keep running.
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    # Bare encryption block: OTA uses the same key as the API (no password).
+    encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Never reboot because WiFi is down: a reboot would drop the permit.
+  reboot_timeout: 0s
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: ${timezone}
+  # Optional: also take time from Home Assistant when it is up.
+  # - platform: homeassistant
+  #   id: ha_time
+
+globals:
+  - id: cutoff_latched
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  - id: latch_reason          # 0 none, 1 stuck-ON draw, 2 drain fault,
+                              # 3 float up too long, 4 CT fault
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: floods_today
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: floods_day            # local day-of-year the count belongs to
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: pump_on_since         # millis() when draw started, 0 = not running
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: pump_off_at           # millis() when draw stopped
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: drain_check_armed     # true from pump-off until the drain check runs
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: float_up_since        # millis() when any float went up, 0 = all down
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: all_down_since        # millis() when all floats went down
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: any_up_prev
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: seen_pump_off         # a pump-off has been seen since boot
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: ct_suspect            # float rose with no draw; trip 4 if it stays up
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: boot_checked          # the float-at-boot count has been done
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: boots_float_up        # consecutive boots with a float up
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: res_hold              # low-reservoir hold (not latched)
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+script:
+  - id: trip_cutoff
+    mode: single
+    parameters:
+      reason: int
+    then:
+      - lambda: |-
+          id(cutoff_latched) = true;
+          id(latch_reason) = reason;
+          id(drain_check_armed) = false;
+      - switch.turn_off: pump_permit
+      - logger.log:
+          level: ERROR
+          format: "CUTOFF LATCHED, reason %d (1 stuck-ON draw, 2 drain fault, 3 float up too long, 4 CT fault)"
+          args: ["reason"]
+      # Let the globals component store the new values, then write them to
+      # flash now, so a power cut cannot lose the trip.
+      - delay: 200ms
+      - lambda: 'global_preferences->sync();'
+
+switch:
+  - platform: gpio
+    id: pump_permit
+    # internal: only the cutoff logic switches it. Its state is shown by the
+    # "Pump permit ON" binary sensor.
+    internal: true
+    pin: GPIO26
+    # Boot and reboot with the permit OFF. on_boot turns it on only if
+    # the latch is clear.
+    restore_mode: ALWAYS_OFF
+    icon: mdi:power-plug
+    on_turn_on:
+      - if:
+          condition:
+            lambda: 'return id(cutoff_latched);'
+          then:
+            - logger.log:
+                level: WARN
+                format: "Permit ON refused: cutoff is latched. Fix the fault, then press Reset cutoff"
+            - switch.turn_off: pump_permit
+          else:
+            - if:
+                condition:
+                  lambda: 'return id(res_hold);'
+                then:
+                  - logger.log:
+                      level: WARN
+                      format: "Permit ON refused: low-reservoir hold. Top up to ${res_warn_gal} US gal"
+                  - switch.turn_off: pump_permit
+
+button:
+  - platform: template
+    name: "Reset cutoff"
+    icon: mdi:restart-alert
+    on_press:
+      - if:
+          condition:
+            and:
+              - binary_sensor.is_off: float_t1
+              - binary_sensor.is_off: float_t2
+              - binary_sensor.is_off: float_t3
+          then:
+            - lambda: |-
+                id(cutoff_latched) = false;
+                id(latch_reason) = 0;
+                // Keep timing a pump that is still running (delayed_off),
+                // so the reset cannot disarm the stuck-ON check.
+                id(pump_on_since) = id(pump_running).state ? millis() : 0;
+                id(drain_check_armed) = false;
+                id(boots_float_up) = 0;
+            - switch.turn_on: pump_permit
+            - delay: 200ms
+            - lambda: 'global_preferences->sync();'
+            - logger.log: "Cutoff reset; permit ON"
+          else:
+            - logger.log:
+                level: WARN
+                format: "Reset refused: a table float is still up (or its wire is open)"
+  - platform: restart
+    name: "Restart"
+
+one_wire:
+  - platform: gpio
+    pin: GPIO27
+
+sensor:
+  # Raw ADC for the clamp CT. ct_clamp samples it directly.
+  - platform: adc
+    id: ct_adc
+    pin: GPIO36
+    attenuation: 12db
+    update_interval: never
+
+  - platform: ct_clamp
+    id: pump_amps
+    name: "Pump current"
+    sensor: ct_adc
+    sample_duration: 200ms
+    update_interval: 5s
+    unit_of_measurement: A
+    accuracy_decimals: 2
+    filters:
+      # 10x loop + 220 Ω burden: 1.0 A at the pump reads about 1.10 V RMS.
+      # Replace the second point with your own clamp-meter reading.
+      - calibrate_linear:
+          - 0.0 -> 0.0
+          - 1.10 -> 1.0
+
+  - platform: dallas_temp
+    id: solution_temp
+    name: "Solution temperature"
+    update_interval: 60s
+
+  # JSN-SR04T. Mount the head at least 25 cm (10 in) above the full line
+  # (blind zone). It reports meters; x * 100 gives cm from head to water.
+  - platform: ultrasonic
+    id: res_gap_cm
+    name: "Reservoir air gap"
+    trigger_pin: GPIO16
+    echo_pin: GPIO17
+    update_interval: 60s
+    timeout: 3m
+    unit_of_measurement: cm
+    accuracy_decimals: 1
+    filters:
+      - lambda: 'return x * 100.0;'
+      - median:
+          window_size: 5
+          send_every: 1
+
+  # Volume is only meaningful between floods (all tables drained).
+  - platform: template
+    id: res_gal
+    name: "Reservoir volume"
+    unit_of_measurement: gal
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: |-
+      if (isnan(id(res_gap_cm).state)) return NAN;
+      return ${res_full_gal} - (id(res_gap_cm).state - ${res_full_gap_cm}) * ${res_gal_per_cm};
+
+  - platform: template
+    name: "Floods today"
+    lambda: 'return id(floods_today);'
+    accuracy_decimals: 0
+    update_interval: 60s
+
+  - platform: template
+    name: "Minutes since pump-off"
+    unit_of_measurement: min
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: |-
+      if (id(pump_on_since) != 0) return 0.0f;
+      return (millis() - id(pump_off_at)) / 60000.0f;
+
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+
+binary_sensor:
+  # Floats: closed (to GND) when DOWN. HIGH = up or open wire = "water up".
+  - platform: gpio
+    id: float_t1
+    name: "Table 1 water up"
+    device_class: moisture
+    pin:
+      number: GPIO32
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 2s
+  - platform: gpio
+    id: float_t2
+    name: "Table 2 water up"
+    device_class: moisture
+    pin:
+      number: GPIO33
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 2s
+  - platform: gpio
+    id: float_t3
+    name: "Table 3 water up"
+    device_class: moisture
+    pin:
+      number: GPIO25
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 2s
+
+  - platform: template
+    id: pump_running
+    name: "Pump running"
+    device_class: running
+    lambda: 'return id(pump_amps).state > ${pump_on_amps};'
+    filters:
+      - delayed_on: 10s
+      # Long off-delay: a brief dip in the reading must not restart the
+      # 50 min count.
+      - delayed_off: 60s
+    on_press:
+      - lambda: |-
+          id(pump_on_since) = millis();
+          id(drain_check_armed) = false;
+          id(floods_today) += 1;
+          id(ct_suspect) = false;
+          // A table that still holds water when the next flood starts has
+          // not drained: trip with reason 2. Only after a pump-off has been
+          // seen since boot: after a reboot mid-flood the floats are up
+          // from the flood itself (checks 1 and 3 still cover that flood).
+          if (id(seen_pump_off) &&
+              (id(float_t1).state || id(float_t2).state || id(float_t3).state)) {
+            id(trip_cutoff).execute(2);
+          }
+    on_release:
+      - lambda: |-
+          id(pump_on_since) = 0;
+          id(pump_off_at) = millis();
+          id(drain_check_armed) = true;
+          id(seen_pump_off) = true;
+
+  - platform: template
+    name: "Pump permit ON"
+    device_class: power
+    lambda: 'return id(pump_permit).state;'
+  - platform: template
+    name: "Cutoff latched"
+    device_class: problem
+    lambda: 'return id(cutoff_latched);'
+  - platform: template
+    name: "Stuck-ON trip"
+    device_class: problem
+    lambda: 'return id(cutoff_latched) && id(latch_reason) == 1;'
+  - platform: template
+    name: "Drain fault trip"
+    device_class: problem
+    lambda: 'return id(cutoff_latched) && id(latch_reason) == 2;'
+  - platform: template
+    name: "Float stuck-up trip"
+    device_class: problem
+    lambda: 'return id(cutoff_latched) && id(latch_reason) == 3;'
+  # CT fault: reading is NaN for 1 min, or the reason-4 trip has latched.
+  - platform: template
+    id: ct_fault
+    name: "CT fault"
+    device_class: problem
+    lambda: 'return isnan(id(pump_amps).state) || (id(cutoff_latched) && id(latch_reason) == 4);'
+    filters:
+      - delayed_on: 60s
+
+  # Reservoir alarms, evaluated only between floods: pump off and all floats
+  # down. During a flood 26–32 US gal is out on the tables, so it reads low.
+  - platform: template
+    id: res_low_warn
+    name: "Reservoir low (top up today)"
+    device_class: problem
+    lambda: |-
+      if (id(pump_running).state || id(float_t1).state || id(float_t2).state || id(float_t3).state) return {};
+      return id(res_gal).state < ${res_warn_gal};
+  - platform: template
+    id: res_low_crit
+    name: "Reservoir under minimum line"
+    device_class: problem
+    lambda: |-
+      if (id(pump_running).state || id(float_t1).state || id(float_t2).state || id(float_t3).state) return {};
+      return id(res_gal).state < ${res_min_gal};
+  # Low-reservoir hold: the permit is held OFF (not latched) until top-up.
+  - platform: template
+    name: "Low-reservoir hold"
+    device_class: problem
+    lambda: 'return id(res_hold);'
+  # The ultrasonic reading is missing: no hold, but you are blind to level.
+  - platform: template
+    name: "Reservoir sensor fault"
+    device_class: problem
+    lambda: 'return isnan(id(res_gal).state);'
+    filters:
+      - delayed_on: 180s
+
+  - platform: status
+    name: "Node online"
+
+text_sensor:
+  - platform: template
+    name: "Cutoff state"
+    update_interval: 10s
+    lambda: |-
+      if (!id(cutoff_latched)) return {id(res_hold) ? "HOLD: reservoir under ${res_min_gal} US gal, top up to ${res_warn_gal}" : "OK"};
+      if (id(latch_reason) == 1) return {"LATCHED: pump ran over ${stuck_on_min} min"};
+      if (id(latch_reason) == 2) return {"LATCHED: table not drained (float up ${drain_alarm_min} min after pump-off, or at flood start)"};
+      if (id(latch_reason) == 3) return {"LATCHED: float up over ${float_max_min} min (or up at 3 boots in a row)"};
+      if (id(latch_reason) == 4) return {"LATCHED: float rose with no pump draw (CT fault?)"};
+      return {"LATCHED"};
+
+# The safety loop. Runs every 5 s on the ESP32 whether or not WiFi is up.
+interval:
+  - interval: 5s
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          // Float tracking (independent of the CT).
+          const bool any_up = id(float_t1).state || id(float_t2).state || id(float_t3).state;
+          const bool rose = any_up && !id(any_up_prev);
+          const uint32_t dry_for = now - id(all_down_since);
+          if (rose) id(float_up_since) = now;
+          if (!any_up && id(any_up_prev)) id(all_down_since) = now;
+          if (!any_up) id(float_up_since) = 0;
+          id(any_up_prev) = any_up;
+
+          if (id(cutoff_latched)) {
+            // While latched, hold the permit OFF, whatever else happens.
+            if (id(pump_permit).state) id(pump_permit).turn_off();
+            return;
+          }
+          // Boot-loop guard: count boots that find a float up (checked once,
+          // 15 s after boot, when the float filters have settled). Three in a
+          // row means the 75 min count of check 3 keeps restarting: trip 3.
+          if (!id(boot_checked) && now > 15000UL) {
+            id(boot_checked) = true;
+            if (any_up) {
+              id(boots_float_up) += 1;
+              global_preferences->sync();
+              if (id(boots_float_up) >= 3) {
+                id(trip_cutoff).execute(3);
+                return;
+              }
+            }
+          }
+          // Clear the boot count after 75 min of uptime with the floats down.
+          if (id(boots_float_up) != 0 && !any_up &&
+              now > (uint32_t) ${float_max_min} * 60000UL) {
+            id(boots_float_up) = 0;
+            global_preferences->sync();
+          }
+          // (3) A float up far longer than fill + flood + drain: trip even if
+          // the CT never saw the pump.
+          if (id(float_up_since) != 0 &&
+              (now - id(float_up_since)) > (uint32_t) ${float_max_min} * 60000UL) {
+            id(trip_cutoff).execute(3);
+            return;
+          }
+          // (4) Water arrived on a dry table while the CT has seen no draw for
+          // ${ct_check_min} min: the pump runs but the CT cannot see it.
+          // Mark it at the rise; trip only if the float stays up 3 min with
+          // still no draw (rain or hand watering drains off sooner).
+          if (rose && id(pump_on_since) == 0 &&
+              (now - id(pump_off_at)) > (uint32_t) ${ct_check_min} * 60000UL &&
+              dry_for > 5UL * 60000UL) {
+            id(ct_suspect) = true;
+          }
+          if (!any_up || id(pump_on_since) != 0) id(ct_suspect) = false;
+          if (id(ct_suspect) && id(float_up_since) != 0 &&
+              (now - id(float_up_since)) >= 3UL * 60000UL) {
+            id(trip_cutoff).execute(4);
+            return;
+          }
+          // (1) Stuck-ON: continuous draw longer than the longest normal pump-on.
+          if (id(pump_on_since) != 0 &&
+              (now - id(pump_on_since)) > (uint32_t) ${stuck_on_min} * 60000UL) {
+            id(trip_cutoff).execute(1);
+            return;
+          }
+          // (2) Drain check: once, ${drain_alarm_min} min after pump-off,
+          // only while the pump is still off (i.e. before the next flood).
+          if (id(drain_check_armed) && id(pump_on_since) == 0 &&
+              (now - id(pump_off_at)) >= (uint32_t) ${drain_alarm_min} * 60000UL) {
+            id(drain_check_armed) = false;
+            if (id(float_t1).state || id(float_t2).state || id(float_t3).state) {
+              id(trip_cutoff).execute(2);
+              return;
+            }
+          }
+          // Low-reservoir hold (not latched). Judged only between floods:
+          // pump off and the tables dry 5 min, else the water out on the
+          // tables reads as a low tank. Hold under the minimum line, release
+          // at the warning line. A NaN reading never holds.
+          const float gal = id(res_gal).state;
+          if (isnan(gal)) {
+            id(res_hold) = false;
+          } else if (id(pump_on_since) == 0 && !any_up && dry_for >= 5UL * 60000UL) {
+            if (gal < ${res_min_gal}) id(res_hold) = true;
+            else if (gal >= ${res_warn_gal}) id(res_hold) = false;
+          }
+          if (id(res_hold) && id(pump_permit).state) {
+            id(pump_permit).turn_off();
+          } else if (!id(res_hold) && !id(pump_permit).state) {
+            id(pump_permit).turn_on();
+          }
+
+  # Daily flood count: reset when the local date changes (needs SNTP).
+  - interval: 60s
+    then:
+      - lambda: |-
+          auto t = id(sntp_time).now();
+          if (!t.is_valid()) return;
+          if (t.day_of_year != id(floods_day)) {
+            id(floods_day) = t.day_of_year;
+            id(floods_today) = 0;
+          }

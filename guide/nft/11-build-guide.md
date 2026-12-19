@@ -17,67 +17,64 @@ Estimated total build time: **8–12 hours** spread over 2–3 weekends.
   - [Essential Tools](#essential-tools)
   - [Useful But Optional](#useful-but-optional)
 - [3. Safety and Prep Notes](#3-safety-and-prep-notes)
-- [4. Step 1 — Site Preparation and Orientation](#4-step-1-site-preparation-and-orientation)
+- [4. Step 1 — Site Preparation and Orientation](#4-step-1--site-preparation-and-orientation)
   - [4.1 Choosing the Site](#41-choosing-the-site)
   - [4.2 Orientation](#42-orientation)
   - [4.3 Marking Out the Footprint](#43-marking-out-the-footprint)
-- [5. Step 2 — Frame Construction](#5-step-2-frame-construction)
+- [5. Step 2 — Frame Construction](#5-step-2--frame-construction)
   - [5.1 Elevated Bench](#51-elevated-bench)
   - [5.2 Why an A-Frame Is Not This Build](#52-why-an-a-frame-is-not-this-build)
-- [6. Step 3 — Channel Preparation](#6-step-3-channel-preparation)
+- [6. Step 3 — Channel Preparation](#6-step-3--channel-preparation)
   - [6.1 Channel Material Choices](#61-channel-material-choices)
   - [6.2 Cutting Channels to Length](#62-cutting-channels-to-length)
   - [6.3 Drilling Net Pot Holes](#63-drilling-net-pot-holes)
   - [6.4 Fitting End Caps](#64-fitting-end-caps)
   - [6.5 Spray Bar (Optional Alternative to Direct Feed)](#65-spray-bar-optional-alternative-to-direct-feed)
-- [7. Step 4 — Reservoir Setup](#7-step-4-reservoir-setup)
+- [7. Step 4 — Reservoir Setup](#7-step-4--reservoir-setup)
   - [7.1 Reservoir Selection](#71-reservoir-selection)
   - [7.2 Preparing the Reservoir](#72-preparing-the-reservoir)
   - [7.3 Drilling Bulkhead Holes in the Reservoir](#73-drilling-bulkhead-holes-in-the-reservoir)
-- [8. Step 5 — Plumbing](#8-step-5-plumbing)
+- [8. Step 5 — Plumbing](#8-step-5--plumbing)
   - [8.1 Plumbing Overview](#81-plumbing-overview)
   - [8.2 Building the Supply Manifold](#82-building-the-supply-manifold)
   - [8.3 Supply Tubes](#83-supply-tubes)
   - [8.4 Drain System](#84-drain-system)
   - [8.5 Sealing and Testing Joints](#85-sealing-and-testing-joints)
-- [9. Step 6 — Electrical and Timer Setup](#9-step-6-electrical-and-timer-setup)
+- [9. Step 6 — Electrical and Timer Setup](#9-step-6--electrical-and-timer-setup)
   - [9.1 Safety First](#91-safety-first)
   - [9.2 Timer Setup](#92-timer-setup)
   - [9.3 Air Pump (Recommended in Both Tanks)](#93-air-pump-recommended-in-both-tanks)
-- [10. Step 7 — System Test (Water Only)](#10-step-7-system-test-water-only)
+- [10. Step 7 — System Test (Water Only)](#10-step-7--system-test-water-only)
   - [10.1 Water Test Procedure](#101-water-test-procedure)
   - [10.2 Common Test Failures and Fixes](#102-common-test-failures-and-fixes)
-- [11. Step 8 — First Nutrient Solution Fill](#11-step-8-first-nutrient-solution-fill)
+- [11. Step 8 — First Nutrient Solution Fill](#11-step-8--first-nutrient-solution-fill)
   - [11.1 Mixing the Nutrient Solution](#111-mixing-the-nutrient-solution)
-- [12. Step 9 — Planting](#12-step-9-planting)
+- [12. Step 9 — Planting](#12-step-9--planting)
   - [12.1 Transplanting Seedlings](#121-transplanting-seedlings)
   - [12.2 Spacing by Crop](#122-spacing-by-crop)
   - [12.3 First 48 Hours After Planting](#123-first-48-hours-after-planting)
-- [13. Step 10 — Zone B Microgreens Station](#13-step-10-zone-b-microgreens-station)
+- [13. Step 10 — Zone B Microgreens Station](#13-step-10--zone-b-microgreens-station)
   - [13.1 Materials for Zone B](#131-materials-for-zone-b)
   - [13.2 Coco Coir Preparation](#132-coco-coir-preparation)
   - [13.3 Filling and Seeding Trays](#133-filling-and-seeding-trays)
   - [13.4 Shelf Layout](#134-shelf-layout)
-- [14. Step 11 — Zone C Root Veg Grow Bags](#14-step-11-zone-c-root-veg-grow-bags)
+- [14. Step 11 — Zone C Root Veg Grow Bags](#14-step-11--zone-c-root-veg-grow-bags)
   - [14.1 Materials for Zone C](#141-materials-for-zone-c)
   - [14.2 Growing Medium Mix](#142-growing-medium-mix)
   - [14.3 Sowing Root Veg Direct](#143-sowing-root-veg-direct)
   - [14.4 Grow Bag Layout](#144-grow-bag-layout)
 - [15. Common Build Mistakes and How to Avoid Them](#15-common-build-mistakes-and-how-to-avoid-them)
-  - [Mistake 1 — Insufficient slope](#mistake-1-insufficient-slope)
-  - [Mistake 2 — Flow rate too high](#mistake-2-flow-rate-too-high)
-  - [Mistake 3 — Light leaks into reservoir](#mistake-3-light-leaks-into-reservoir)
-  - [Mistake 4 — Not deburring holes](#mistake-4-not-deburring-holes)
-  - [Mistake 5 — Skipping the water test](#mistake-5-skipping-the-water-test)
-  - [Mistake 6 — EC or pH meter uncalibrated](#mistake-6-ec-or-ph-meter-uncalibrated)
-  - [Mistake 7 — Planting too early in spring](#mistake-7-planting-too-early-in-spring)
-  - [Mistake 8 — Overcrowding channels](#mistake-8-overcrowding-channels)
-  - [Mistake 9 — Letting the reservoir run low](#mistake-9-letting-the-reservoir-run-low)
-  - [Mistake 10 — Not having a backup plan for pump failure](#mistake-10-not-having-a-backup-plan-for-pump-failure)
+  - [Mistake 1 — Insufficient slope](#mistake-1--insufficient-slope)
+  - [Mistake 2 — Flow rate too high](#mistake-2--flow-rate-too-high)
+  - [Mistake 3 — Light leaks into reservoir](#mistake-3--light-leaks-into-reservoir)
+  - [Mistake 4 — Not deburring holes](#mistake-4--not-deburring-holes)
+  - [Mistake 5 — Skipping the water test](#mistake-5--skipping-the-water-test)
+  - [Mistake 6 — EC or pH meter uncalibrated](#mistake-6--ec-or-ph-meter-uncalibrated)
+  - [Mistake 7 — Planting too early in spring](#mistake-7--planting-too-early-in-spring)
+  - [Mistake 8 — Overcrowding channels](#mistake-8--overcrowding-channels)
+  - [Mistake 9 — Letting the reservoir run low](#mistake-9--letting-the-reservoir-run-low)
+  - [Mistake 10 — Not having a backup plan for pump failure](#mistake-10--not-having-a-backup-plan-for-pump-failure)
 - [16. Build Checklist](#16-build-checklist)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. System Overview Recap
 
@@ -109,7 +106,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    SHELF["2-tier shelf"] --- T1["tray"] --- T2["tray"] --- T3["tray"] --- LED["LED panel above"]
+    SHELF["3-tier outdoor shelf<br/>about 48 in (122 cm)"] --- T1["2 trays"] --- T2["2 trays"] --- T3["2 trays"] --- SUN["full sun, or 40% shade June–August"]
 ```
 
 **Zone C — Root Veg Grow Bags**
@@ -125,7 +122,7 @@ flowchart LR
 - Slope: 1:30, a 3¼ in (83 mm) drop over 8 ft (2.44 m)
 - Posts: 36 in (91 cm) at the high end, 32¾ in (83 cm) at the low end
 - Greens tank: 20 US gal (76 L), pump 160–210 US gph (600–800 L/h), about 15 W, 24 hours a day, EC 0.8–1.8 mS/cm, change every 7 days
-- Fruiting tank: 10 US gal (38 L), pump 50–100 US gph (200–400 L/h), about 8 W, 24 hours a day, own ½ in (13 mm) line, not on the greens manifold. Tomato EC 2.5–3.5 mS/cm or pepper EC 2.0–3.0 mS/cm. Change every 5–7 days.
+- Fruiting tank: 10 US gal (38 L), pump 50–100 US gph (200–400 L/h) with at least 5 ft (1.5 m) maximum head, about 8 W, 24 hours a day, own ½ in (13 mm) line, not on the greens manifold. Tomato EC 2.5–3.5 mS/cm or pepper EC 2.0–3.0 mS/cm. Change every 5–7 days.
 - Greens manifold: 1 in (25 mm), CH1–CH3 only. Inlets ½ in (13 mm). Each return ¾–1 in (19–25 mm) back to its own tank.
 - Air pump recommended in both tanks
 - 40 sites in Zone A (33 + 7)
@@ -149,7 +146,7 @@ flowchart LR
 | Handsaw or circular saw | Cutting timber for frame | Or mitre saw for accuracy |
 | Hacksaw or PVC pipe cutter | Cutting PVC channels and pipe | Pipe cutter gives cleaner cuts |
 | Electric drill | Pilot holes, screwing frame | 10–18V cordless |
-| Hole saw set | Net pot holes | 2 in (51 mm) for CH1–CH3; 3 in (76 mm) for CH4 |
+| Hole saw set | Net pot holes | 1⅞ in (48 mm) for the 2 in pots on CH1–CH3; 2⅞ in (73 mm) for the 3 in pots on CH4. The rim must rest on the channel. |
 | Step drill or spade bit | Reservoir holes | For ¾–1¼ in (19–32 mm) bulkhead fittings |
 | Screwdriver (flat + Philips) | Assembly | Or drill bits |
 | Spirit level | Setting the 1:30 slope | 24 in (60 cm) minimum |
@@ -181,7 +178,7 @@ flowchart LR
 
 1. **Wear safety glasses for all cutting.** PVC and timber generate chips that can permanently damage eyes.
 2. **Deburr all PVC cuts.** After sawing, run sandpaper around the inside edge of every cut — rough edges snag roots and damage them.
-3. **All outdoor electrical connections must be weatherproofed.** Mains are 120 V with an outdoor GFCI (SA: 230 V with a 30 mA earth-leakage breaker). Use an outdoor-rated extension lead. The NFT pumps run 24 hours. A timer is for the Zone B light, not for cycling these pumps.
+3. **All outdoor electrical connections must be weatherproofed.** Mains are 120 V with an outdoor GFCI (SA: 230 V with a 30 mA earth-leakage breaker). Use an outdoor-rated extension lead. The NFT pumps run 24 hours. Do not put them on a cycle timer.
 4. **Test the system with plain water before using any nutrient solution.** This catches leaks before they cause problems.
 5. **Use only food-grade or hydroponics-safe materials** in contact with nutrient solution:
    - HDPE (High-Density Polyethylene) or LDPE containers — ✅
@@ -248,7 +245,7 @@ flowchart TD
         S["SOUTH ↓"]
         FRAME["[ FRAME ]"]
         CH1["════════════════════  Channel 1"]
-        CH2["════════════════════  Channel 2  ← channels run N–S"]
+        CH2["════════════════════  Channel 2  ← channels run E–W"]
         CH3["════════════════════  Channel 3"]
         CH4["════════════════════  Channel 4"]
         INLET["INLET END — HIGH"]
@@ -315,8 +312,8 @@ block-beta
 | Post, high end | 2 | 2×2 in (45×45 mm) | 36 in (91 cm) | Inlet end |
 | Post, low end | 2 | 2×2 in (45×45 mm) | 32¾ in (83 cm) | 36 − 3¼ = 32¾. This is the 1:30 drop. |
 | Channel rail | 2 | 1×3 in (25×75 mm) | 8 ft (2.44 m) | Full channel length |
-| Cross-brace, top | 3 | 2×2 in (45×45 mm) | 55 in (140 cm) | Joins the two rails. Frame is about 4 ft (1.2 m) wide. |
-| Cross-brace, lower | 3 | 2×2 in (45×45 mm) | 55 in (140 cm) | Mid-height |
+| Cross-brace, top | 3 | 2×2 in (45×45 mm) | 45 in (114 cm) | Joins the two rails. Frame is about 4 ft (1.2 m) wide outside: 48 in less two 1½ in posts. Measure your posts and cut to fit. |
+| Cross-brace, lower | 3 | 2×2 in (45×45 mm) | 45 in (114 cm) | Mid-height |
 | Reservoir shelf | 1 | ¾ in (18 mm) plywood | 24 in × 24 in (61 cm × 61 cm) | Optional. Both tanks sit at the low end. The shelf must hold two containers, not one. |
 
 **Assembly order:**
@@ -378,7 +375,7 @@ Leave the diagram as a warning. Build the bench in section 5.1.
 |---|---|---|---|
 | **3 in (76 mm) square tube** | uPVC | US trade size for CH1–CH3 | Needs end caps |
 | **4 in (102 mm) square tube** | uPVC | US trade size for CH4 | One channel only |
-| **Dedicated NFT channel** | Hydro-grade PVC | Purpose-built | About $2.50–$6 per ft ($8–$20/m), which is $45–$110 (R810–R1,980) |
+| **Dedicated NFT channel** | Hydro-grade PVC | Purpose-built | About $2.50–$6 per ft ($8–$20/m). Four 8 ft channels are 32 ft (9.75 m), which is $80–$192 (R1,440–R3,456) |
 | **Open rain gutter** | uPVC | Cheap | Open top grows algae. Not this build. |
 
 **This build:** three lengths of 3 in (76 mm) square tube at 8 ft (2.44 m) for CH1–CH3, and one length of 4 in (102 mm) square tube at 8 ft (2.44 m) for CH4. Buy the US trade size. A hardware store will stock 8 ft or 10 ft sticks. Cut 10 ft sticks down to 8 ft.
@@ -406,8 +403,9 @@ block-beta
 ```
 
 **Hole size:**
-- 2 in (51 mm) hole saw and 2 in net pots for CH1, CH2, and CH3 (33 pots)
-- 3 in (76 mm) hole saw and 3 in net pots for CH4 (7 pots)
+- 1⅞ in (48 mm) hole saw for the 2 in net pots on CH1, CH2, and CH3 (33 pots)
+- 2⅞ in (73 mm) hole saw for the 3 in net pots on CH4 (7 pots)
+- Check one pot in a test hole first. The pot rim must sit on the channel, not drop through.
 
 **Drilling procedure:**
 1. Mark hole centers with a ruler and permanent marker.
@@ -472,13 +470,13 @@ Two food-grade HDPE containers with lids. They never share solution.
 - **Greens:** 20 US gal (76 L). CH1–CH3.
 - **Fruiting:** 10 US gal (38 L). CH4 only, own pump.
 
-Good options, priced at the 3 October 2026 planning rate ($1 = R18):
+Good options, priced at the 2026-10-03 planning rate ($1 = R18):
 - **Storage tote, greens** — about $20–$40 (R360–R720) for a 20 US gal HDPE bin
 - **Smaller tote, fruiting** — about $12–$25 (R216–R450) for a 10 US gal HDPE bin
 - **Dedicated hydro reservoirs** — about $40–$80 (R720–R1,440) each if you buy purpose-made tanks
 - **Used food barrels** — about $10–$25 (R180–R450) if they are food-grade HDPE and the right volume
 
-An IBC tote is hundreds of gallons. It is the wrong size for either loop.
+An IBC tote (a caged intermediate bulk container, about 275 US gal / 1,000 L) is the wrong size for either loop.
 
 **Do NOT use:**
 - Any container that previously held chemicals, paint, or non-food substances
@@ -544,7 +542,7 @@ flowchart TD
     CH1 -->|"3/4–1 in return"| GRET["back to greens tank"]
     CH2 --> GRET
     CH3 --> GRET
-    FP["Fruiting pump<br/>50–100 US gph, about 8 W<br/>inside 10 US gal tank"]
+    FP["Fruiting pump<br/>50–100 US gph, about 8 W<br/>at least 5 ft max head<br/>inside 10 US gal tank"]
     FP -->|"own 1/2 in line"| CH4["CH4 inlet"]
     CH4 -->|"own 3/4–1 in return"| FRET["back to fruiting tank"]
 ```
@@ -561,7 +559,8 @@ The greens manifold is a 1 in (25 mm) header along the high end. It feeds CH1, C
 - An end cap on the far end of the header
 
 **CH4 supply, separate:**
-- ½ in (13 mm) tube from the fruiting pump directly to the CH4 inlet
+- ½ in (13 mm) tube from the fruiting pump directly to the CH4 inlet, about 10 ft (3 m). The tanks sit at the low end, so this line runs the length of the bench.
+- Pick a fruiting pump rated for **at least 5 ft (1.5 m) of maximum head**. A small 50–100 US gph pump at its limit gives no flow at the CH4 inlet.
 - One valve on that line if you need to trim flow
 - Do not tee this line into the 1 in manifold
 
@@ -597,7 +596,7 @@ flowchart TD
     FP["FRUITING PUMP"] --> I4["CH4 inlet, separate"]
 ```
 
-Keep each supply tube short, about 12–24 in (30–60 cm), so you do not add a lot of head.
+Keep each drop from a valve to its inlet short, about 12–24 in (30–60 cm). Two runs are long: greens pump up to the manifold, and fruiting pump to CH4, each about 10 ft (3 m), because both tanks sit at the low end. Buy about 20 ft (6 m) of ½ in tube for the greens riser and the three drops, plus the 10 ft CH4 line.
 
 ### 8.4 Drain System
 
@@ -662,16 +661,16 @@ Water and electricity are a dangerous combination. Treat all outdoor electrical 
 
 Both NFT pumps run **24 hours a day**. Greens pump and fruiting pump. There is no overnight off, and there is no 15-minutes-on / 45-minutes-off schedule. A stopped channel dries in 15–30 minutes in warm weather, including for seedlings.
 
-A timer belongs on the Zone B LED (16 h on / 8 h off), inside, not on these pumps.
+Do not fit a cycle timer to these pumps. Zone B is an outdoor shelf in sunlight and has no light or timer either.
 
 **Housing:**
-Plugs sit in a weatherproof box, off the ground, on the GFCI circuit. Do not leave an indoor timer in the rain. You do not need a pump timer to "save" the motors overnight.
+Plugs sit in a weatherproof box, off the ground, on the GFCI circuit. Do not leave indoor-rated plugs or adaptors in the rain. You do not need a pump timer to "save" the motors overnight.
 
 ```mermaid
 flowchart TD
     WALL["Wall outlet<br/>GFCI protected"]
     WALL -->|"outdoor-rated"| EXT["Outdoor extension lead<br/>IP44 or better"]
-    EXT --> TIMER["Weatherproof timer enclosure"]
+    EXT --> GFCI["GFCI adaptor<br/>SA: 30 mA earth leakage"]
     GFCI --> BOX["Weatherproof box"]
     BOX -->|"24 h, not timed"| GP["Greens pump"]
     BOX -->|"24 h, not timed"| FP["Fruiting pump"]
@@ -899,9 +898,9 @@ Hour 48:
 | Solid tray liners | 6 | One under each tray |
 | Coco coir brick (500 g) | 2–3 | Expands to about 2.1–2.6 US gal (8–10 L); enough for several fills. Zone B is coco only — no perlite |
 | Microgreens seeds | Assorted | Sunflower, radish, pea shoots, broccoli |
-| Shelf | 1 | 24 in × 20 in (61 cm × 51 cm), two tiers, about 36 in (91 cm) tall |
-| LED grow panel (50–100 W) | 1 | Full spectrum, 10–12 in (25–30 cm) above the trays. Timer: 16 h on / 8 h off. This timer is not for the NFT pumps. |
-| Timer | 1 | For LED; 16h on / 8h off |
+| Shelf | 1 | 24 in × 20 in (61 cm × 51 cm), three tiers, about 48 in (122 cm) tall. Outdoor-rated wire or coated steel. Two trays per tier |
+| Shade cloth, 40% | 1 | About 6 ft × 4 ft (1.8 m × 1.2 m), clipped over the shelf in June–August (SA: December–February) |
+| Straps or anchors | 1 set | Tie the shelf to a fence or peg it down. A loaded shelf catches wind |
 | Spray bottle | 1 | For initial surface moisture |
 | Watering can (fine rose) | 1 | For watering |
 
@@ -920,7 +919,7 @@ Hour 48:
 4. Spread seeds densely and evenly over the surface. Target: seeds touching but not piled.
 5. Cover with a second inverted solid tray as a blackout lid.
 6. Keep the trays at 64–72°F (18–22°C) for 2–4 days until sprouts emerge.
-7. Once sprouts touch the lid and start to lift it, remove the lid and place under the LED.
+7. Once sprouts touch the lid and start to lift it, remove the lid and move the tray into the light on the shelf: full sun, or 40% shade in June–August (SA: December–February).
 
 **Watering:** Mist twice a day. Standard crops get pH-adjusted water only, pH 5.8–6.2. No nutrients. Sunflower and pea shoots may use EC 0.4–0.8 mS/cm if the grow runs long.
 
@@ -930,16 +929,16 @@ Hour 48:
 
 ```mermaid
 block-beta
-    columns 3
-    LED["LED panel 50–100W<br/>↕ 10–12 in (25–30 cm) above trays"]:3
-    block:tier1["TIER 1 — Growth stage (3–7 days under light)"]:3
-        T1A["tray"] T1B["tray"] T1C["tray"]
+    columns 2
+    SUN["Outdoor shelf, 24 in × 20 in, about 48 in (122 cm) tall<br/>Full sun, or 40% shade in June–August (SA: December–February)"]:2
+    block:tier3["TOP TIER, about 44 in (112 cm) — growing, most light"]:2
+        T3A["tray"] T3B["tray"]
     end
-    block:tier2["TIER 2 — Germination stage (dark, 2–4 days)"]:2
-        T2A["tray, covered"] T2B["tray, covered"]
+    block:tier2["MIDDLE TIER, about 28 in (71 cm) — growing"]:2
+        T2A["tray"] T2B["tray"]
     end
-    block:tier3["TIER 3 — Seed soaking / preparation / harvested"]:1
-        TIER3["trays awaiting sowing or harvest"]
+    block:tier1["BOTTOM TIER, about 12 in (30 cm) — blackout, 2–4 days"]:2
+        T1A["tray, covered"] T1B["tray, covered"]
     end
 ```
 
@@ -960,7 +959,7 @@ block-beta
 | Coco coir | Enough for 60% of about 45 US gal (170 L) of mix | No garden soil |
 | Perlite | 30% of the mix | |
 | Vermiculite | 10% of the mix | |
-| Organic slow-release fertilizer | 1 | E.g., Osmocote; or use liquid feeds |
+| Slow-release fertilizer | 1 | E.g., Osmocote (synthetic, not organic); or use liquid feeds |
 | Saucers / drip trays | 6–8 | Prevents soil run-off |
 | Watering can | 1 | Fine rose for gentle watering |
 
@@ -1060,7 +1059,7 @@ These are the most frequently reported mistakes in DIY NFT builds, and how to pr
 
 **What happens:** pH is thought to be 6.0 but is actually 7.2. Plants show nutrient lockout within a week. Problem is invisible until plants show stress symptoms.
 
-**Prevention:** Calibrate EC and pH meters before first use and every 2–4 weeks. Calibration sachets (pH 4.0 and 7.0 for pH meters; 1413 µS/cm for EC meters) are cheap and essential. See Guide 03 for full calibration protocol.
+**Prevention:** Calibrate both meters before first use. Then calibrate pH weekly in season and EC monthly. Calibration sachets (pH 4.0 and 7.0 for pH meters; 1413 µS/cm for EC meters) are cheap and essential. See Guide 03 for full calibration protocol.
 
 ### Mistake 7 — Planting too early in spring
 
@@ -1120,7 +1119,7 @@ ZONE A — NFT SYSTEM (TWO LOOPS)
 
 ZONE B — MICROGREENS STATION
 □ Shelving unit in place
-□ LED panel mounted at correct height; timer set
+□ Three-tier shelf strapped or anchored; 40% shade cloth ready for June–August
 □ Trays and liners in place
 □ Coco coir prepared and trays filled
 □ First seeds sown and in blackout

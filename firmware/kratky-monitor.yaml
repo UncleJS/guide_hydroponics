@@ -1,0 +1,197 @@
+# Copyright (C) 2026 UncleJS — CC BY-NC-SA 4.0
+#
+# Kratky Zone A: battery/solar tote monitor for ESPHome (deep sleep).
+# Guide: guide/kratky/13-automation.md (Tier 2).
+#
+# MONITOR ONLY. Kratky has no pump, heater or valve, so there is nothing to
+# switch and no safety interlock. If this node dies, the totes keep growing;
+# fall back to the daily lift-and-look and check-port routine.
+#
+# What it reads, once every ${sleep_time}:
+#   - Solution temperature in G2 (middle greens tote, south row) and F1
+#     (tomato, through the capped check port). Alert at 77 °F (25 °C) is a
+#     Home Assistant automation, see the guide.
+#   - One-third-line float in G2 and in F1: "top-up due".
+#   - Battery voltage, WiFi signal, and a "probe fault" flag when either
+#     DS18B20 returns no reading (NaN).
+# Then it sends to Home Assistant and sleeps.
+#
+# Board: LOLIN D32 (ESP32, built-in LiPo charger, battery divider on GPIO35).
+# A plain ESP32 DevKit also works but draws several mA asleep through its
+# USB chip and regulator, which flattens a small battery in days.
+#
+# Pin map. No strapping pins (0, 2, 5, 12, 15), no flash pins (6–11).
+#   GPIO27  1-W  DS18B20 x2 (G2, F1), one 4.7 kΩ pull-up to 3.3 V
+#   GPIO32  in   G2 float, one-third line (internal pull-up)
+#   GPIO33  in   F1 float, one-third line (internal pull-up)
+#   GPIO35  ADC1 Battery voltage (on-board 100 kΩ / 100 kΩ divider)
+#
+# Floats: mount each so the contact is CLOSED while the float is UP (water
+# above the one-third line). Closed = LOW = level OK. Water at or below the
+# line, a cut wire or an unplugged connector all read OPEN = HIGH = "top-up
+# due", so a fault shows up as a check-the-tote prompt, never as silence.
+#
+# Ultrasonic sensors (JSN-SR04T) are NOT used here: their blind zone is about
+# 25 cm (10 in), and a tote lid sits only about 3–6 in (8–15 cm) above the
+# full line. See the guide for the riser-bracket option.
+#
+# OTA: the node is asleep most of the time. In Home Assistant create a toggle
+# helper input_boolean.kratky_ota_mode, switch it ON, wait for the next wake,
+# then upload. Switch it OFF afterwards so the node sleeps again.
+#
+# Needed secrets.yaml keys (keep that file out of git):
+#   wifi_ssid, wifi_password,
+#   api_key (32-byte base64; encrypts the Home Assistant API, and with
+#   "ota: encryption: {}" also authenticates and encrypts OTA uploads)
+
+substitutions:
+  name: kratky-monitor
+  friendly_name: "Kratky monitor"
+  # How long to sleep between readings, and the longest a wake may last.
+  sleep_time: "15min"
+  run_time: "40s"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      # Read everything once per wake.
+      - component.update: g2_temp
+      - component.update: f1_temp
+      - component.update: battery_voltage
+      # A DS18B20 conversion takes about 750 ms; then flag a missing probe.
+      - delay: 1s
+      - binary_sensor.template.publish:
+          id: probe_fault
+          state: !lambda |-
+            return std::isnan(id(g2_temp).state) || std::isnan(id(f1_temp).state);
+      # Give Home Assistant up to 15 s to connect and take the readings.
+      - wait_until:
+          condition:
+            api.connected:
+          timeout: 15s
+      - component.update: wifi_rssi
+      - delay: 3s
+      - if:
+          condition:
+            binary_sensor.is_on: ota_mode
+          then:
+            - logger.log:
+                level: INFO
+                format: "OTA mode ON: staying awake"
+            - deep_sleep.prevent: sleeper
+          else:
+            - deep_sleep.enter: sleeper
+
+esp32:
+  board: lolin_d32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  # Never reboot because Home Assistant is away; the node just sleeps.
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    # Authenticated, encrypted uploads using the api_key below (the form
+    # ESPHome recommends; an OTA password works but wastes flash and RAM).
+    encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  fast_connect: true
+  reboot_timeout: 0s
+
+deep_sleep:
+  id: sleeper
+  run_duration: ${run_time}
+  sleep_duration: ${sleep_time}
+
+one_wire:
+  - platform: gpio
+    pin: GPIO27
+
+sensor:
+  # ---- Solution temperature, one probe per tote ----
+  # index works for a first boot; then copy each probe's address from the
+  # log into "address:" so the two probes can never swap.
+  - platform: dallas_temp
+    id: g2_temp
+    name: "G2 solution temperature"
+    index: 0
+    update_interval: never
+  - platform: dallas_temp
+    id: f1_temp
+    name: "F1 solution temperature"
+    index: 1
+    update_interval: never
+
+  # ---- Battery ----
+  - platform: adc
+    id: battery_voltage
+    name: "Kratky monitor battery"
+    pin: GPIO35
+    attenuation: 12db
+    update_interval: never
+    accuracy_decimals: 2
+    filters:
+      - multiply: 2.0
+
+  - platform: wifi_signal
+    id: wifi_rssi
+    name: "Kratky monitor WiFi signal"
+    update_interval: never
+
+binary_sensor:
+  # ---- One-third-line floats (OPEN = HIGH = top-up due) ----
+  - platform: gpio
+    id: g2_topup_due
+    name: "G2 top-up due"
+    device_class: problem
+    pin:
+      number: GPIO32
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 500ms
+  - platform: gpio
+    id: f1_topup_due
+    name: "F1 top-up due"
+    device_class: problem
+    pin:
+      number: GPIO33
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 500ms
+
+  # ---- Probe fault: either DS18B20 gave no reading this wake ----
+  - platform: template
+    id: probe_fault
+    name: "Probe fault"
+    device_class: problem
+    # Published once per wake from on_boot, after both probes are read.
+
+  # ---- Stay awake for OTA while this Home Assistant helper is ON ----
+  - platform: homeassistant
+    id: ota_mode
+    entity_id: input_boolean.kratky_ota_mode
+    on_state:
+      then:
+        - if:
+            condition:
+              binary_sensor.is_on: ota_mode
+            then:
+              - deep_sleep.prevent: sleeper
+            else:
+              - deep_sleep.allow: sleeper

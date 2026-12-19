@@ -36,9 +36,6 @@
   - [Weekly Summary Entry](#weekly-summary-entry)
 - [8. Early Warning Signs Checklist](#8-early-warning-signs-checklist)
 
-
-[↑ Back to TOC](#table-of-contents)
-
 ## 1. Why Maintenance Discipline Matters
 
 A hydroponics system is a living, dynamic environment. Unlike soil gardening where the ground provides a buffer — holding nutrients, moderating moisture, sustaining microbial life — your NFT system is a closed-loop precision machine. Without consistent maintenance:
@@ -68,7 +65,7 @@ Consistency is more important than intensity. Spending 10 minutes every day is f
   [ ] Listen — confirm BOTH pumps are running (greens loop and CH4 fruiting loop)
   [ ] Visually confirm flow at the drain of CH1, CH2, CH3, and CH4
   [ ] Check both reservoir levels — greens 20 US gal (76 L) and fruiting 10 US gal (38 L).
-      Note if either is more than 10% low
+      Top up either one that is more than 10% low (see Evening Top-Up)
   [ ] Visually check all fittings and joints for drips or leaks
   [ ] Confirm the air pump is bubbling in both tanks
 
@@ -105,8 +102,9 @@ On hot days, either reservoir can drop through evaporation and plant transpirati
   TOP-UP PROTOCOL (do this for each tank):
 
   1. Check the fill mark on that reservoir
-  2. If the level has dropped by more than 1.3 US gal (5 L) in the greens tank,
-     or by more than 0.5 US gal (2 L) in the fruiting tank, top up
+  2. One trigger for both tanks: top up when the level is more than 10% low.
+     That is 2 US gal (7.6 L) in the greens tank and 1 US gal (3.8 L) in the
+     fruiting tank
   3. Measure EC before you add anything
   4. Choose the top-up by the reading. Do not use one rule for every day.
      a. EC at or above that tank's target: add plain water, pH-adjusted to 5.8–6.2.
@@ -174,9 +172,14 @@ While you can assess plant health daily with visual inspection, accurate EC and 
 
 ```
   pH ACTIONS:
-  pH < 5.5: Add pH Up (potassium hydroxide) — 1ml at a time, stir, retest
-  pH 5.5–6.5: No action needed
-  pH > 6.5: Add pH Down (phosphoric acid) — 1ml at a time, stir, retest
+  pH below 5.8: Add pH Up (potassium hydroxide) — 0.1–0.25 ml per US gal
+                (0.03–0.07 ml/L), stir, wait 5 minutes, retest
+  pH 5.8–6.2: No action needed (working window)
+  pH above 6.2: Add pH Down (phosphoric acid) — 0.1–0.25 ml per US gal
+                (0.03–0.07 ml/L), or pre-dilute 1:10. Stir, wait 5 minutes,
+                retest. Greens tank: start with 2–5 ml of concentrate
+  Outside 5.5–6.5: act the same day; nutrients are locking out
+  Never let pH Down near bleach. Bleach plus acid releases chlorine gas
 
   EC ACTIONS (apply to the tank you just measured):
   EC below that tank's target: Add nutrient stock, then recheck EC and pH.
@@ -330,7 +333,10 @@ These intervals match [Guide 02 — Nutrient Solution](02-nutrient-solution.md) 
   a tray, before a bleach soak. Do not leave them in a stopped channel.
 
   PPE before bleach: gloves and eye protection. Mix outdoors or with airflow.
-  Keep bleach away from children and pets.
+  Keep bleach away from children and pets. NEVER mix bleach with acid
+  (pH Down), hydrogen peroxide, vinegar, or ammonia cleaners: bleach plus
+  acid releases chlorine gas. Store bleach in its own container, not open
+  in the same box as acid.
 
   1. Drain that tank
      - Siphon to a bucket or drain
@@ -338,10 +344,12 @@ These intervals match [Guide 02 — Nutrient Solution](02-nutrient-solution.md) 
 
   2. Clean the reservoir interior (plants already out or hand-watered):
      a. Wipe interior walls to remove sediment and biofilm
-     b. Mix 10% bleach (about 3.4 US fl oz bleach per 1 US qt, or 100 mL per 900 mL)
+     b. Mix bleach at the dilution on the product label
      c. Coat all interior surfaces — let sit 10 minutes
-     d. Drain the bleach
-     e. TRIPLE RINSE with clean water — no residual bleach
+     d. Drain the bleach to the house drain (sanitary sewer), not to soil
+        or a storm drain
+     e. TRIPLE RINSE with clean water — no bleach smell may remain before
+        the refill gets any pH Down
 
   3. Clean that loop's pump:
      a. Remove the pump from the tank
@@ -401,7 +409,7 @@ These intervals match [Guide 02 — Nutrient Solution](02-nutrient-solution.md) 
 ### Meter Calibration
 
 ```
-  MONTHLY METER CALIBRATION:
+  METER CALIBRATION (pH weekly in season, EC monthly):
 
   pH Meter:
   [ ] pH 4.0 buffer solution (check expiry)
@@ -460,7 +468,8 @@ Worked climate: inland mid-USA, about 38°N, USDA zones 6b–7a. Planning frost 
 
   SYSTEM BREAKDOWN:
   [ ] Drain BOTH reservoirs. Plants are out first. Roots dry in 15–30 minutes.
-  [ ] Bleach wash each tank (10% bleach, triple rinse). Do not soak a live crop.
+  [ ] Bleach wash each tank (label dilution, triple rinse, drain to the house drain).
+      Do not soak a live crop. No pH Down until the bleach smell is gone.
   [ ] Remove both water pumps and the air pump — clean, dry, store indoors
   [ ] Remove all net pots — 33 of 2 in (51 mm) and 7 of 3 in (76 mm). Sterilize and bag them.
   [ ] Remove clay pebbles — sterilize, dry, store in a sealed bag

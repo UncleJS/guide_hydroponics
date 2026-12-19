@@ -10,9 +10,9 @@
 ## Table of Contents
 
 - [1. The Language of Plant Light](#1-the-language-of-plant-light)
-  - [PAR — Photosynthetically Active Radiation](#par-photosynthetically-active-radiation)
-  - [PPFD — Photosynthetic Photon Flux Density](#ppfd-photosynthetic-photon-flux-density)
-  - [DLI — Daily Light Integral](#dli-daily-light-integral)
+  - [PAR — Photosynthetically Active Radiation](#par--photosynthetically-active-radiation)
+  - [PPFD — Photosynthetic Photon Flux Density](#ppfd--photosynthetic-photon-flux-density)
+  - [DLI — Daily Light Integral](#dli--daily-light-integral)
 - [2. DLI Targets by Crop](#2-dli-targets-by-crop)
   - [Seasonal DLI at the Worked Site](#seasonal-dli-at-the-worked-site)
 - [3. Minimum Sun Hours Per Crop](#3-minimum-sun-hours-per-crop)
@@ -30,10 +30,10 @@
   - [Crop Categories](#crop-categories)
   - [Implications for Your System](#implications-for-your-system)
 - [8. Seasonal Light Strategy](#8-seasonal-light-strategy)
-  - [Spring (March–May) — Establishment Phase](#spring-marchmay-establishment-phase)
-  - [Summer (June–August) — Peak Production, Heat Management](#summer-juneaugust-peak-production-heat-management)
-  - [Fall (September–October) — Second Season](#fall-septemberoctober-second-season)
-  - [Winter (November–February) — Shutdown / Planning](#winter-novemberfebruary-shutdown-planning)
+  - [Spring (March–May) — Establishment Phase](#spring-marchmay--establishment-phase)
+  - [Summer (June–August) — Peak Production, Heat Management](#summer-juneaugust--peak-production-heat-management)
+  - [Fall (September–October) — Second Season](#fall-septemberoctober--second-season)
+  - [Winter (November–February) — Shutdown / Planning](#winter-novemberfebruary--shutdown--planning)
 - [9. Supplemental Lighting for Season Extension](#9-supplemental-lighting-for-season-extension)
   - [When It Makes Sense](#when-it-makes-sense)
   - [Options](#options)
@@ -42,9 +42,6 @@
   - [Photoperiod Recommendations](#photoperiod-recommendations)
   - [Cost-Benefit Summary](#cost-benefit-summary)
 - [10. Microgreens Lighting (Zone B)](#10-microgreens-lighting-zone-b)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. The Language of Plant Light
 
@@ -211,7 +208,7 @@ While DLI is more accurate, a simple sun hours estimate works for practical plan
 | Strawberries | 6–8 hours |
 | Radishes/carrots | 6–8 hours |
 
-> **Site selection rule:** Face the long axis **south** (SA: **north**). You want an unobstructed sky on that side for at least 8 hours. Avoid shade from buildings, walls, or large trees between 10am and 4pm. Table 1 (one tomato or one cucumber) and Table 2 (pepper, eggplant (aubergine), or zucchini (courgette)) turn that light into yield.
+> **Site selection rule:** Face the long axis **south** (SA: **north**). You want an unobstructed sky on that side for at least 8 hours. Avoid shade from buildings, walls, or large trees between 10:00 and 16:00. Table 1 (one tomato or one cucumber) and Table 2 (pepper, eggplant (aubergine), or zucchini (courgette)) turn that light into yield.
 
 
 ---
@@ -223,7 +220,7 @@ While DLI is more accurate, a simple sun hours estimate works for practical plan
 
 ### South Facing (SA: North Facing)
 
-In this mid-USA example the sun travels across the southern sky. Face the tables south, with the south, southeast, and southwest open from 10am to 4pm. In South Africa, face them north, and keep the north, northeast, and northwest open for the same hours. The working aisle in the site plan is on the south side of the US layout.
+In this mid-USA example the sun travels across the southern sky. Face the tables south, with the south, southeast, and southwest open from 10:00 to 16:00. In South Africa, face them north, and keep the north, northeast, and northwest open for the same hours. The working aisle in the site plan is on the south side of the US layout.
 
 ```mermaid
 flowchart TD
@@ -244,45 +241,36 @@ flowchart TD
 ### Obstruction Mapping
 
 Walk your site at:
-- **9am** (spring equinox): Note what is in shadow
-- **12pm**: Note what is in shadow
-- **3pm**: Note what is in shadow
+- **09:00** (spring equinox): Note what is in shadow
+- **12:00**: Note what is in shadow
+- **15:00**: Note what is in shadow
 
-If your site is in shadow at 12pm due to a building or tall fence, you either need to move the system or accept reduced yields.
+If your site is in shadow at 12:00 due to a building or tall fence, you either need to move the system or accept reduced yields.
 
-**Height rule of thumb:** A wall or fence at distance D casts a shadow about **D × (1/tan(sun altitude))**. At this site, about 38°N, summer noon sun altitude is roughly 75°, so the shadow is about **D × 0.27**. Winter noon altitude is roughly 29°, so the shadow is about **D × 1.8**. A fence that is harmless in June can cover the tables in December. That is one reason the outdoor season closes in mid-October (SA: mid-April) and stays shut through deep winter.
+**Height rule of thumb:** A wall or fence of height H casts a shadow about **H ÷ tan(sun altitude)** long. At this site, about 38°N, shadows fall to the **north** (SA: to the south). Summer noon sun altitude is roughly 75°, so the shadow is about **H × 0.27**. Winter noon altitude is roughly 29°, so the shadow is about **H × 1.8**. A 6 ft (1.8 m) fence casts about 1.6 ft (0.5 m) at June noon and about 10.8 ft (3.3 m) at December noon. A fence on the south side that is harmless in June can cover the tables in December. That is one reason the outdoor season closes in mid-October (SA: mid-April) and stays shut through deep winter.
 
 ### Flood Table Geometry and Light Distribution
 
 The flood tables in this system, each 4 ft × 2 ft (1.22 m × 0.61 m) and perfectly level, spread light differently from a row of NFT channels:
 
-```
-  E&F FLOOD TABLE LIGHT PROFILE vs NFT CHANNELS:
+**NFT channels (slightly sloped, narrow profile):**
+- Plants grow in a line along the channel
+- Greens are spaced about 9 in (229 mm) apart
+- Low-angle morning and evening sun hits them from the side
+- The high end of the channel sits a little above the low end
 
-  NFT CHANNELS (slightly sloped, narrow profile):
-  ─ Plants grow in a line along the channel
-  ─ Greens are spaced about 9 in (229 mm) apart
-  ─ Low-angle morning and evening sun hits them from the side
-  ─ The high end of the channel sits a little above the low end
+**Ebb and Flow tables (flat, 4 ft × 2 ft):**
+- Table 1 is one tomato or one cucumber. Table 2 is 1–2 plants. Table 3 holds the leafy crop or a later fruiting crop
+- Every plant on a table sits at the same height
+- Low sun hits the outer plants more than the middle
+- A tall plant shades whatever is north of it (SA: south of it)
 
-  EBB AND FLOW TABLES (flat, 4 ft × 2 ft):
-  ─ Table 1 is one tomato or one cucumber. Table 2 is 1–2 plants.
-    Table 3 holds the leafy crop or a later fruiting crop
-  ─ Every plant on a table sits at the same height
-  ─ Low sun hits the outer plants more than the middle
-  ─ A tall plant shades whatever is south of it (SA: north of it)
+**Reservoir shading:**
+- The reservoir sits under the flood tables, so the tables shade most of it
+- It is still a black-bodied tank with a white or reflective exterior. Low morning and evening sun reaches its sides, so wrap or screen any exposed face
+- If the solution climbs past 77°F (25°C), wrap the tank as well
 
-  ADVANTAGE — Reservoir shading:
-  ─ The reservoir sits UNDER the flood tables
-  ─ Tables naturally shade the reservoir — reducing algae growth and heat gain
-  ─ No additional reservoir shading needed (unlike NFT where reservoir is exposed)
-
-  ADVANTAGE — Water surface reflectance during flood:
-  ─ When tables are flooded, the water surface briefly reflects light
-  ─ This reflected light illuminates the undersides of lower leaves
-  ─ The effect is small across a 15–30 minute flood, and it adds a little DLI
-  ─ Most noticeable in low-canopy crops (lettuce, herbs)
-```
+**No reflection gain from the flood:** The flood stops about ¾ in (2 cm) below the LECA surface, so there is no open water surface to reflect light onto the leaves. The dry, light-colored top layer of LECA reflects a little light, which is a small effect.
 
 **Spacing to prevent mutual shading in flood tables:**
 
@@ -331,15 +319,15 @@ Flood tables need a different shade frame than NFT channels. Each table is 2 ft 
 ```mermaid
 block-beta
   columns 1
-  cloth["40% shade cloth<br/>stretched over 4 corner posts, 4-5 ft (1.2-1.5 m) tall"]
-  gap["16-24 in (40-60 cm) air gap<br/>clearance above the tallest canopy"]
+  cloth["40% shade cloth<br/>on 4 corner posts, about 7½ ft (2.29 m) above the table top"]
+  gap["12-20 in (30-51 cm) air gap<br/>clearance above the tallest canopy"]
   tables["Ebb and Flow Flood Tables — Zone A<br/>(flat, wide horizontal surface)"]
-  res["RESERVOIR — shaded by tables<br/>(no separate shading needed)"]
+  res["RESERVOIR — mostly shaded by the tables<br/>(white or wrapped exterior; screen exposed sides)"]
 ```
 
 **Installation for flood tables:**
 
-1. Install 4 corner posts at the corners of the Zone A footprint — 4–5 ft (1.2–1.5 m) above the table. Table 1 carries the tall plant (one tomato or one cucumber), so the cloth has to clear that canopy
+1. Install 4 corner posts at the corners of the Zone A footprint, tall enough that the cloth sits about 7½ ft (2.29 m) above the table top. Table 1 carries the tall trellised plant (one tomato or one cucumber), and the cloth has to sit 12–20 in (30–51 cm) above that canopy
 2. For tomatoes and cucumbers, a trellis or support structure is often already in place — attach shade cloth to the outer face of the trellis frame
 3. Stretch 40% shade cloth over the top, securing with clips, bungee cords, or wire
 4. Leave the south face open (SA: the north face) or cover it with mesh only, so low-angle morning and evening light still reaches the plants in the shoulder seasons
@@ -395,7 +383,7 @@ These can look similar but have different causes and solutions:
 
 **Test:** Check solution temperature. The aim is **64–72°F (18–22°C)**. Above **77°F (25°C)**, heat is the stressor: dissolved oxygen falls and pythium risk rises. Also feel the LECA at noon. A hot surface warms roots even when the flood water is cooler.
 
-> **E&F advantage:** The reservoir sits under the tables, so it is already shaded. If the solution still climbs past 77°F (25°C), wrap the tank. Shade cloth does not replace that, and it does not change the flood ceiling.
+> **E&F advantage:** The reservoir sits under the tables, so it is mostly shaded. Keep its exterior white or wrapped. If the solution still climbs past 77°F (25°C), wrap the tank. Shade cloth does not replace that, and it does not change the flood ceiling.
 
 
 ---
@@ -477,7 +465,8 @@ Many plants respond to the **length of the dark period** (night length) rather t
     wet. Keep the 4 floods. Do not drop them to 2
   - Watch Table 3 for bolting. Harvest lettuce promptly
   - Succession-plant Table 3 every 2–3 weeks, or switch it to a later
-    fruiting crop if the shared reservoir EC is now a fruiting target
+    fruiting crop once the shared tank runs above 2.0 mS/cm (leafy crops
+    need the tank at or below 2.0; see the tank EC table in Guide 02)
   - If the LECA surface is hot, the answer is shade and solution temperature
     (aim 64–72°F / 18–22°C; act above 77°F / 25°C), not a 5th flood
   - The reservoir stays under the tables
@@ -547,7 +536,7 @@ If you want to extend your growing season beyond September outdoors, supplementa
 | Option | Power | Coverage | Cost | Best For |
 |--------|-------|----------|------|---------|
 | LED grow strips | 10–30W | Small shelves | $20–$60 (R360–R1,080) | Microgreens, small herb shelf |
-| T5 fluorescent | 24–54W | 1 flood table | $30–$80 (R540–R1,440) | Lettuce on Table 3 under cover |
+| T5 fluorescent | 4 × 54W = 216W | 1 flood table | $80–$150 (R1,440–R2,700) | Lettuce on Table 3 under cover |
 | LED quantum board | 100–200W | One 4 ft × 2 ft table | $80–$200 (R1,440–R3,600) | Serious season extension |
 | CMH (ceramic metal halide) | 315W+ | Large area | $150–$300 (R2,700–R5,400) | Semi-commercial extension |
 
@@ -643,7 +632,7 @@ Flood tables have a much larger canopy area than NFT channels — sizing supplem
     mid-April through mid-October (SA: mid-October through mid-April).
 ```
 
-> **Cost:** Hardware prices for the whole system are in [Guide 12 — Budget and Sourcing](12-budget-and-sourcing.md). Supplemental light is an optional extra, not part of the outdoor build. A cold frame or low tunnel over Table 3 in fall extends lettuce without a lamp. Planning exchange rate: $1 = R18, frozen 3 October 2026. Worked electricity price: $0.15/kWh (R2.70/kWh).
+> **Cost:** Hardware prices for the whole system are in [Guide 12 — Budget and Sourcing](12-budget-and-sourcing.md). Supplemental light is an optional extra, not part of the outdoor build. A cold frame or low tunnel over Table 3 in fall extends lettuce without a lamp. Planning exchange rate: $1 = R18, frozen 2026-10-03. Worked electricity price: $0.15/kWh (R2.70/kWh).
 
 
 ---
@@ -653,7 +642,7 @@ Flood tables have a much larger canopy area than NFT channels — sizing supplem
 
 ## 10. Microgreens Lighting (Zone B)
 
-Microgreens have different light needs from mature crops. Zone B is a 24 in × 20 in (61 cm × 51 cm) shelf, two tiers, about 36 in (91 cm) tall, with 6 trays of 10 in × 20 in (25 cm × 50 cm). Coco is 1–1¼ in (2.5–3 cm) deep. Standard trays get plain water at pH 5.8–6.2. Only sunflower and pea may see an optional EC of 0.4–0.8 mS/cm if the grow runs long. Light on the shelf depends on where it sits relative to the flood tables.
+Microgreens have different light needs from mature crops. Zone B is a 24 in × 20 in (61 cm × 51 cm) shelf, three tiers, about 48 in (122 cm) tall, with 6 trays of 10 in × 20 in (25 cm × 50 cm). Coco is 1–1¼ in (2.5–3 cm) deep. Standard trays get plain water at pH 5.8–6.2. Only sunflower and pea may see an optional EC of 0.4–0.8 mS/cm if the grow runs long. Light on the shelf depends on where it sits relative to the flood tables.
 
 ```
   MICROGREENS LIGHT PHASES:
@@ -677,14 +666,14 @@ Microgreens have different light needs from mature crops. Zone B is a 24 in × 2
 
 **Positioning Zone B relative to flood tables:**
 
-The 2-tier shelf for microgreens should be positioned where it receives direct light without being shaded by the flood tables or taller crops growing on them. In summer, the lower tier of the shelf may receive less light than the upper tier — rotate trays between tiers every 2–3 days to equalize exposure.
+The three-tier shelf for microgreens should be positioned where it receives direct light without being shaded by the flood tables or taller crops growing on them. In summer, the lower tiers of the shelf may receive less light than the top tier — rotate trays between tiers every 2–3 days to equalize exposure.
 
 ```
   ZONE B SHELF LIGHT CONSIDERATIONS:
 
   - Do not put the shelf directly north of the tables
     (SA: directly south). The Table 1 tomato or cucumber is the tall plant
-    and will shade the lower shelf
+    and will shade the lower tiers
   - East or west placement relative to the flood tables is preferable
   - In fall/winter, the shelf can be moved under artificial lights or
     onto a windowsill for season extension — microgreens work well indoors
@@ -694,8 +683,8 @@ The 2-tier shelf for microgreens should be positioned where it receives direct l
 
 | Shelf tier | Summer, highs above 85°F (29°C) | Shoulder season |
 |------------|----------------------------------|-----------------|
-| Upper tier | 40% shade | Full light |
-| Lower tier | 40% shade, or the building's own shadow | Full light where the Table 1 plant does not shade it |
+| Top tier | 40% shade | Full light |
+| Middle and bottom tiers | 40% shade, or the building's own shadow | Full light where the Table 1 plant does not shade it |
 
 ---
 

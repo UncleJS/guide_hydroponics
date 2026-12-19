@@ -1,5 +1,5 @@
-# Comparison Guide 01 — Nutrient Management: NFT vs Ebb & Flow
-## How the two systems handle feeding, EC, pH, salt, and solution changes differently
+# Comparison Guide 01 — Nutrient Management: NFT vs Ebb & Flow vs Dutch Bucket vs Kratky
+## How the four systems handle feeding, EC, pH, salt, and solution changes differently
 
 [![Docs: Home Hydroponics](https://img.shields.io/badge/Docs-Home%20Hydroponics-2d6a4f)](../../README.md)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -12,9 +12,14 @@
 - [Introduction](#introduction)
 - [1. How Each System Delivers Nutrients](#1-how-each-system-delivers-nutrients)
   - [NFT: Thin Continuous Film](#nft-thin-continuous-film)
-  - [Ebb & Flow: Flood-Drain Cycles](#ebb-flow-flood-drain-cycles)
+  - [Ebb & Flow: Flood-Drain Cycles](#ebb--flow-flood-drain-cycles)
+  - [Dutch Bucket: Timed Drip Through Perlite](#dutch-bucket-timed-drip-through-perlite)
+  - [Kratky: Still Solution, One Fill](#kratky-still-solution-one-fill)
 - [2. EC Management](#2-ec-management)
   - [Target Ranges Side-by-Side](#target-ranges-side-by-side)
+  - [Shared-Tank EC by Crop Combination (E&F and Dutch Bucket)](#shared-tank-ec-by-crop-combination-ef-and-dutch-bucket)
+  - [Runoff EC Checks (Dutch Bucket Only)](#runoff-ec-checks-dutch-bucket-only)
+  - [Fill EC and Drift (Kratky Only)](#fill-ec-and-drift-kratky-only)
   - [The Media EC Problem (E&F Only)](#the-media-ec-problem-ef-only)
   - [How to Test Correctly in Each System](#how-to-test-correctly-in-each-system)
 - [3. pH Management](#3-ph-management)
@@ -25,17 +30,22 @@
   - [Why E&F Accumulates Salts Faster](#why-ef-accumulates-salts-faster)
   - [The Monthly Media Flush Protocol (E&F)](#the-monthly-media-flush-protocol-ef)
   - [NFT: No Media, No Flush](#nft-no-media-no-flush)
+  - [Dutch Bucket: Runoff Leach, Not a Media Flush](#dutch-bucket-runoff-leach-not-a-media-flush)
+  - [Kratky: Drift, Not Accumulation](#kratky-drift-not-accumulation)
 - [5. Nutrient Solution Changes](#5-nutrient-solution-changes)
   - [Reservoir Volume and Change Frequency](#reservoir-volume-and-change-frequency)
   - [Top-Up vs Full Change](#top-up-vs-full-change)
+  - [Kratky: Half-EC Top-Ups and When to Start Over](#kratky-half-ec-top-ups-and-when-to-start-over)
   - [Disposing of Old Solution](#disposing-of-old-solution)
 - [6. Nutrient Recipes: Are They Interchangeable?](#6-nutrient-recipes-are-they-interchangeable)
-  - [Masterblend in Both Systems](#masterblend-in-both-systems)
+  - [PPE and Storage](#ppe-and-storage)
+  - [Masterblend in All Four Systems](#masterblend-in-all-four-systems)
   - [Calcium and Magnesium Needs](#calcium-and-magnesium-needs)
   - [Adjusting for Fruiting Crops (E&F)](#adjusting-for-fruiting-crops-ef)
 - [7. Deficiency and Toxicity Patterns](#7-deficiency-and-toxicity-patterns)
   - [Common NFT Deficiency Patterns](#common-nft-deficiency-patterns)
   - [Common E&F Deficiency Patterns](#common-ef-deficiency-patterns)
+  - [Common Dutch Bucket and Kratky Patterns](#common-dutch-bucket-and-kratky-patterns)
   - [Why the Same Symptom Can Mean Different Things](#why-the-same-symptom-can-mean-different-things)
 - [8. Monitoring Regimen Comparison](#8-monitoring-regimen-comparison)
 - [9. Quick-Reference Decision Table](#9-quick-reference-decision-table)
@@ -47,9 +57,18 @@
 
 ## Introduction
 
-Both NFT and Ebb & Flow use the same nutrient chemistry — the 17 essential elements dissolved in water — but they interact with those nutrients in fundamentally different ways. In NFT, roots sit directly in flowing solution; there is no media to absorb, buffer, or accumulate minerals. In Ebb & Flow, every liter of nutrient solution that floods the table and drains back leaves a residue in the LECA. That residue is cumulative.
+All four systems use the same nutrient chemistry — the 17 essential elements dissolved in water, mixed from the same Masterblend trio — but they interact with those nutrients in fundamentally different ways:
 
-This guide compares how you manage nutrients in practice across both systems: what you measure, how often, what drifts, what accumulates, and where the failure modes differ.
+| System | Where the roots are | What you manage |
+|---|---|---|
+| **NFT** | In a thin, flowing film; no media | Two tanks at two ECs: greens 20 US gal (76 L) and CH4 fruiting 10 US gal (38 L) |
+| **Ebb and Flow** | In LECA that floods and drains | One 45 US gal (170 L) tank at one EC, plus the media EC in the LECA |
+| **Dutch bucket** | In perlite, fed by timed drip; 10–20% runs back as runoff | One 40 US gal (151 L) tank at one EC for 12 vines, plus the runoff EC gap |
+| **Kratky** | Hanging into still solution, with air roots above it | One fill per tote, EC drift as the level falls, half-EC top-ups. No scheduled change |
+
+This guide compares how you manage nutrients in practice across the four systems: what you measure, how often, what drifts, what accumulates, and where the failure modes differ.
+
+> **Which system?** For a guided answer, use the decision tool at [site/index.html](../../site/index.html). This file compares nutrient management only.
 
 
 ---
@@ -101,6 +120,28 @@ graph TD
   E -->|next flood dilutes<br/>or compounds salts| C
 ```
 
+### Dutch Bucket: Timed Drip Through Perlite
+
+A digital timer runs the pump for 3–5 minutes every 30 minutes in summer (07:00–19:00) and every 60 minutes in spring and fall. Two drippers per bucket feed coarse perlite. Each bucket keeps about 1 in (25 mm) of solution in the base, and the rest drains out of the siphon elbow to the rail and back to the 40 US gal (151 L) tank. Aim for 10–20% of each cycle to run out as runoff.
+
+Key delivery characteristics:
+- **One tank, 12 vines** — all buckets share one EC, picked from what is planted together
+- **The plants drink hard** — 6–10 US gal (23–38 L) a day in summer, 15–25% of the tank
+- **Runoff is the root-zone window** — runoff EC minus tank EC shows salt building in the perlite. Never push a probe into the perlite
+
+See [Dutch Guide 02](../dutch-bucket/02-nutrient-solution.md#ec-in-a-shared-tank).
+
+### Kratky: Still Solution, One Fill
+
+Kratky has no pump and no timer. Each tote gets **one fill** at the start of a crop. The plant drinks the solution down, and air roots grow in the widening gap under the lid. Greens totes fill to about 9–11 US gal (34–42 L); fruiting totes to about 15–18 US gal (57–68 L).
+
+Key delivery characteristics:
+- **No circulation and no scheduled change** — a bad mix cannot be fixed by changing the tank next week
+- **EC drifts up** as the level falls, because the plant takes water faster than salts
+- **Corrections come through top-ups**, never by refilling to the first-fill line once air roots have formed
+
+See [Kratky Guide 02](../kratky/02-nutrient-solution.md#1-how-kratky-feeding-differs).
+
 
 ---
 
@@ -111,18 +152,64 @@ graph TD
 
 ### Target Ranges Side-by-Side
 
-| Stage | NFT greens tank (mS/cm) | NFT CH4 fruiting tank (mS/cm) | Ebb and Flow reservoir (mS/cm) |
-|---|---|---|---|
-| Seedling / transplant | 0.8–1.2 | 1.0–1.4 | 0.8–1.2 |
-| Vegetative leafy | 1.0–1.6 | — | 1.2–1.8 |
-| Tomato or pepper fruiting | Do not use this tank | Tomato 2.5–3.5; pepper 2.0–3.0 | Tomato 2.5–3.5; pepper 2.0–3.0 |
-| Lettuce ceiling | 1.8 | Not in this tank | 1.8 on Table 3 |
+All values are mS/cm.
 
-CH4 has its own 10 US gal (38 L) reservoir. Do not average a tomato target and a lettuce target into one NFT number.
+| Stage | NFT greens tank | NFT CH4 fruiting tank | Ebb and Flow tank | Dutch bucket tank | Kratky fill |
+|---|---|---|---|---|---|
+| Seedling / transplant | 0.8–1.2 | 1.0–1.4 | 0.8–1.2 | 1.4–1.6 first fill, held 7–10 days | One fill at the crop EC |
+| Vegetative leafy | 1.0–1.6 | — | All-leafy tank 1.2–1.8 | Not grown | Lettuce 1.0–1.2; spinach, pak choi, cilantro, parsley, chives 1.2–1.4; kale, basil 1.4–1.6; mint 1.2–1.6 |
+| Tomato or pepper fruiting | Do not use this tank | Tomato 2.5–3.5; pepper 2.0–3.0 | One tank EC by [combination](#shared-tank-ec-by-crop-combination-ef-and-dutch-bucket): tomato with pepper/eggplant 2.5–3.0 | Same combination table: tomato with pepper/eggplant 2.5–3.0; ceiling 3.0 | Cherry tomato 2.0–2.5 (2.2 default); pepper 2.0–2.2 |
+| Lettuce ceiling | 1.8 | Not in this tank | 1.8; leafy on Table 3 only when the tank is at or below 2.0 | Not grown | 1.0–1.2 at fill |
+
+CH4 has its own 10 US gal (38 L) reservoir. Do not average a tomato target and a lettuce target into one NFT number. **Tomato 2.5–3.5 is the NFT CH4 range only.** It is not an Ebb and Flow or Dutch bucket tank target, and Kratky fills lower because nothing dilutes a tote between fills.
+
+### Shared-Tank EC by Crop Combination (E&F and Dutch Bucket)
+
+One reservoir feeds all three Ebb and Flow tables, or all 12 Dutch buckets, so the tank runs **one** EC. Pick it from what is planted together. Per-crop ranges in the crop guides are for choosing a combination, not for running each table or bucket at its own EC.
+
+| Planted together | Tank EC (mS/cm) | Ebb and Flow | Dutch bucket |
+|---|---|---|---|
+| Tomato with pepper and/or eggplant (aubergine) | 2.5–3.0 | Yes | Yes (Plan A) |
+| Tomato only | 2.5–3.0; 3.0 is the ceiling | Yes | Yes, for example a second wave |
+| Pepper and/or eggplant, no tomato | 2.0–2.5 | Yes | Yes (Plan C) |
+| Cucumber and/or zucchini (courgette) | 2.0–2.4 | Yes | Yes (Plan C, cucumbers only) |
+| Tomato with cucumber or zucchini | 2.2–2.5, a compromise | Yes | Yes (Plan B) |
+| Cucumber with pepper or eggplant | Avoid in one tank | Avoid | Avoid |
+| Leafy crops with any fruiting crop | Only when the tank is at or below 2.0; lettuce at or below 1.8 | Table 3 only | Not grown: leafy crops are not part of this Zone A |
+| All leafy (lettuce, herbs, pak choi) | 1.2–1.8 | Yes | Not grown |
+
+Dutch bucket EC is raised from 1.4–1.6 in steps of about 0.2 every few days, and stops at the combination cap. In a heat wave, run the low end. See [design constants](../design-constants.md#tank-ec-by-crop-combination) and [Dutch Guide 02](../dutch-bucket/02-nutrient-solution.md#tank-ec-by-crop-combination).
 
 Media EC in Ebb and Flow runs higher than the reservoir. Flush when the gap exceeds **0.5 mS/cm**. Treat **+1.0 mS/cm** as urgent. A gap of 0.5–1.0 is not “fine.” Keep media EC from climbing past about 3.0 mS/cm in vegetative growth or 3.5 mS/cm in fruiting, where lockout starts.
 
-NFT needs one reading per reservoir (two reservoirs). Ebb and Flow needs the reservoir reading and a media reading.
+NFT needs one reading per reservoir (two reservoirs). Ebb and Flow needs the reservoir reading and a media reading. The Dutch bucket needs the tank reading and a runoff reading. Kratky needs one weekly reading per tote, after a gentle stir.
+
+### Runoff EC Checks (Dutch Bucket Only)
+
+The Dutch bucket equivalent of the E&F media EC check is the **runoff gap**: runoff EC minus tank EC, both read in a cup with the same meter, from the same cycle. Take a row sample weekly at the end of a midday cycle.
+
+| Gap (runoff − tank) | Meaning | Action |
+|---|---|---|
+| Within ±0.3 | Normal | No action |
+| +0.3 to +0.5 | Salts starting to build | Watch. Recheck in 3 days |
+| More than +0.5 | Salts building in the perlite | Leach: 2–3 extra 5-minute cycles by hand, about 15 minutes apart, in the morning |
+| +1.0 or more | Root zone much saltier than the tank | Change the tank the same day, then leach |
+| More than −0.5 (runoff weaker) | Plants taking salts faster than water | Raise the tank EC toward the cap, in 0.2 steps |
+
+See [Dutch Guide 02 — Reading the Gap](../dutch-bucket/02-nutrient-solution.md#reading-the-gap).
+
+### Fill EC and Drift (Kratky Only)
+
+A Kratky tote is not corrected toward a target every day. It is filled once, then EC climbs as the level falls. Planning figures near the one-third line:
+
+| Tote | Fill EC | EC near one-third, warm weather | EC near one-third, cool weather |
+|---|---|---|---|
+| Lettuce | 1.0–1.2 | 1.4–1.8 | 1.1–1.4 |
+| Kale, basil | 1.4–1.6 | 1.8–2.2 | 1.5–1.8 |
+| Tomato | 2.0–2.5 | 2.8–3.3 | 2.3–2.8 |
+| Pepper | 2.0–2.2 | 2.6–3.0 | 2.2–2.5 |
+
+Mixed greens totes fill at the lower crop's EC. See [Kratky Guide 02 — Fill EC by Crop](../kratky/02-nutrient-solution.md#2-fill-ec-by-crop) and [EC Drift](../kratky/02-nutrient-solution.md#5-ec-drift).
 
 ### The Media EC Problem (E&F Only)
 
@@ -158,6 +245,17 @@ Hot weather, high VPD, and large fruiting plants with high transpiration rates a
 4. Compare reservoir EC vs media EC
 5. Flush at **+0.5 mS/cm**. Treat **+1.0 mS/cm** as urgent — flush the same day
 
+**Dutch bucket:**
+1. Take a tank sample as above
+2. At the end of a midday cycle, catch the stream from a rail outlet in a clean cup
+3. Read both in a cup with the same meter. Never push a probe into the perlite
+4. Work out the gap (runoff − tank) and act on the table above
+
+**Kratky:**
+1. Stir gently near the bottom with a clean dowel through a lid corner, away from the roots. A still tote layers
+2. Measure at mid-depth, at about the same time of day each week
+3. Watch the trend, not one reading
+
 
 ---
 
@@ -168,7 +266,7 @@ Hot weather, high VPD, and large fruiting plants with high transpiration rates a
 
 ### Drift Patterns and Causes
 
-pH drift is a feature of all recirculating hydroponic systems, but the direction and speed differ between NFT and E&F.
+pH drift is a feature of every hydroponic system, but the direction and speed differ between the four.
 
 **NFT pH drift:**
 - Typically drifts **upward** (alkaline) as plants uptake more cations (NH₄⁺, K⁺, Ca²⁺, Mg²⁺) than anions, leaving excess OH⁻ in solution
@@ -181,6 +279,15 @@ pH drift is a feature of all recirculating hydroponic systems, but the direction
 - LECA is pH-neutral after pre-soaking and has minimal buffering; rockwool and coco coir can introduce initial pH shifts in the first week
 - Drift in the reservoir may appear slower than NFT because not all solution is in the reservoir — some is retained in the media
 - After a flush (when media solution returns to reservoir), you may see a pH spike or drop depending on what had accumulated in the media
+
+**Dutch bucket pH drift:**
+- **pH rises** most days: fruiting vines take up nitrate and release alkalinity. A fast-growing summer tank can climb 0.2–0.5 in a day
+- Rinsed perlite is close to neutral and barely moves pH
+- Hard tap water pushes pH up with every top-up; a stale tank can make pH fall
+
+**Kratky pH drift:**
+- Also upward, from nitrate uptake, but slow: a typical tote rises about **0.1–0.3 pH a week**
+- A pH that falls fast often means root decay
 
 ### Buffering Behavior
 
@@ -198,8 +305,10 @@ In E&F, roughly 15–20% of total solution volume is retained in the media at an
 |---|---|---|
 | NFT | Twice daily (morning and late afternoon) | Add pH up/down to reservoir, circulates immediately |
 | E&F | Once daily (after morning flood cycle) | Add pH up/down to reservoir; full equilibration takes 2–3 flood cycles |
+| Dutch bucket | Daily, in the morning after the top-up and before the first cycle | pH Down at 0.1–0.25 ml per US gal (0.03–0.07 ml/L) to start; about 4–10 ml for the 40 US gal (151 L) tank. Stir, wait 5 minutes, measure |
+| Kratky | Weekly, after a gentle stir | Correct only outside 5.5–6.5, 0.3 or less at a time, with pH Down pre-diluted 1:10. On fruiting totes, set the top-up at pH 5.6–5.8 instead |
 
-For both systems, the target pH range is **5.5–6.5**, with the sweet spot at **5.8–6.2** for most crops.
+For all four systems, the target pH range is **5.5–6.5**, with the working window at **5.8–6.2**.
 
 
 ---
@@ -261,6 +370,14 @@ The only accumulation risk in NFT is:
 
 This is one of the genuine operational simplicity advantages of NFT over E&F.
 
+### Dutch Bucket: Runoff Leach, Not a Media Flush
+
+Perlite does not get the E&F monthly flush. The 10–20% runoff on every cycle already carries salts back to the tank, and the runoff gap tells you when that is not enough. When the gap is more than +0.5, leach with 2–3 extra 5-minute cycles. If the tank is more than half-way to its next change, change it first: leaching with a tired tank just moves salt around. The leached salt goes back to the tank, so expect the tank EC to rise a little afterwards. See [Dutch Guide 02 — Leaching With Extra Cycles](../dutch-bucket/02-nutrient-solution.md#leaching-with-extra-cycles).
+
+### Kratky: Drift, Not Accumulation
+
+Kratky has no media bed and no flush. Salts concentrate in the tote itself as the level falls. You cannot flush a tote without drowning the air roots, so the fixes are the half-EC top-up, a plain-water top-up when EC has run very high, and starting over when EC passes the restart line (Section 5).
+
 
 ---
 
@@ -276,6 +393,10 @@ This is one of the genuine operational simplicity advantages of NFT over E&F.
 | NFT greens tank | 20 US gal (76 L) | Every 7 days |
 | NFT fruiting tank (CH4) | 10 US gal (38 L) | Every 5–7 days |
 | Ebb and Flow | 45 US gal (170 L) recommended | Every 10–14 days, or after any media flush |
+| Dutch bucket | 40 US gal (151 L) | Every 7–10 days in summer; 10–14 days in spring and fall. Sooner if the runoff gap stays above +0.5 |
+| Kratky | Greens tote about 9–11 US gal (34–42 L) fill; fruiting tote about 15–18 US gal (57–68 L) | **No scheduled change.** Empty and clean each tote between crops |
+
+The Dutch bucket change is shortest in summer for an arithmetic reason: at 6–10 US gal (23–38 L) a day, a summer week of top-ups adds more than the whole tank volume. Ions the plants do not use keep building, and the EC meter cannot tell them from food.
 
 E&F uses a larger reservoir because solution is stored both in the reservoir and in the media (up to 15–20% of total volume is always in the LECA). The larger volume also helps buffer the media EC fluctuations described above.
 
@@ -286,21 +407,33 @@ The longer change interval for E&F (10–14 days vs NFT 5–7 / 7 days) exists b
 
 ### Top-Up vs Full Change
 
-For both systems, you should distinguish between:
+For the three pumped systems, distinguish between (Kratky top-ups follow their own half-EC rule, below):
 - **Top-up**: replacing volume lost to plant uptake and evaporation — done daily or as needed. Use plain water or nutrient stock according to the measured EC (see rule below), not a blanket “always at target EC” fill
 - **Full change**: emptying the entire reservoir, cleaning it, and refilling with fresh solution — done on schedule or when the solution becomes unmanageable
 
-**Top-up rule (both systems):**
+**Top-up rule (NFT, Ebb and Flow and Dutch bucket):**
 - EC at or above target: add plain water, pH-adjusted to 5.8–6.2.
 - EC below target: add nutrient stock, then recheck EC and pH.
 Do not always top up at full-strength EC, and do not always top up with plain water.
 
-**When a full change is due (either system):**
+**When a full change is due (any of the three pumped systems):**
 - EC has risen despite not adding nutrients (indicates element imbalance — certain minerals accumulating as plants preferentially take up others)
 - pH correction is consuming more acid/alkali than usual (indicates buffering capacity is exhausted)
 - Solution has been running for more than the scheduled interval
 - Algae or biological contamination is visible
 - After a pest or disease event (sterilize reservoir, tubing, and pump before refilling)
+
+### Kratky: Half-EC Top-Ups and When to Start Over
+
+Kratky top-ups follow their own rule, and they never go above **half the original depth**:
+
+| Tote | When | What goes in |
+|---|---|---|
+| Fruiting | Level near one-third | Solution at **half the fill EC**: 2.0 → 1.0, 2.2 → 1.1, 2.5 → 1.25. pH 5.8–6.0 |
+| Fruiting, EC run very high | Tote EC more than about 1.0 above its fill EC | Plain pH-adjusted water this time; back to half EC next time |
+| Greens | Normally none. Only if the level falls below one-third before harvest | EC at or above the fill target: plain water, pH 5.8–6.2. EC below: solution at half the fill EC |
+
+**Never refill to the first-fill line once air roots have formed.** Start over (or harvest early) when EC cannot be fixed within the half-depth rule: greens above about **2.4**, tomato above about **3.5**, pepper above about **3.0** mS/cm. See [Kratky Guide 02 — Top-Up Solution](../kratky/02-nutrient-solution.md#6-top-up-solution) and [When to Start Over](../kratky/02-nutrient-solution.md#8-when-to-start-over).
 
 ### Disposing of Old Solution
 
@@ -322,9 +455,9 @@ Old nutrient solution is a mild fertilizer. Options:
 
 Wear **gloves**, **eye protection**, and a **dust mask** when handling dry salts, phosphoric acid (pH Down), or potassium hydroxide (pH Up). Store nutrient concentrates, acids, and pesticides in a **latched box**, away from children and pets. A garden that is good for children still locks the chemicals.
 
-### Masterblend in Both Systems
+### Masterblend in All Four Systems
 
-The Masterblend 4-18-38 three-part formula works in both systems at the same base ratio. Per **1 US gal (3.8 L)**:
+The Masterblend 4-18-38 three-part formula works in all four systems at the same base ratio. Per **1 US gal (3.8 L)**:
 
 - Masterblend 4-18-38: **2.4 g (0.63 g/L)**
 - Calcium nitrate: **2.4 g (0.63 g/L)**
@@ -334,7 +467,13 @@ That is the usual “2.4 grams per gallon” recipe. It is not 2.4 grams per lit
 
 **Adjustments for Ebb and Flow:**
 - The same gram-per-gallon recipe is the starting point. Hold reservoir EC on the crop target, and flush the LECA when media EC runs more than 0.5 mS/cm above the reservoir.
-- Fruiting tomatoes on Table 1 use the same fruiting band as the NFT CH4 tank: reservoir EC 2.5–3.5 mS/cm. They do not sit at 1.8–2.2 while the crop guide says 2.5–3.5.
+- Fruiting tomatoes on Table 1 share the tank with Tables 2 and 3, so the tank runs the [combination EC](#shared-tank-ec-by-crop-combination-ef-and-dutch-bucket): 2.5–3.0 with pepper or eggplant, 2.2–2.5 with cucumber or zucchini. The NFT CH4 range of 2.5–3.5 does not apply to this tank.
+
+**Adjustments for the Dutch bucket:**
+- Same recipe, scaled for the 40 US gal (151 L) tank. First fill at the base 1.4–1.6, then raise the whole recipe in 0.2 steps to the combination cap. 3.0 is the ceiling.
+
+**Adjustments for Kratky:**
+- Same recipe, scaled to the fill EC of each tote. Fruiting top-ups use the same ratio at half strength: for a 2.2 fill, 1.8 g Masterblend, 1.8 g calcium nitrate and 0.9 g Epsom per US gal.
 
 ### Calcium and Magnesium Needs
 
@@ -351,19 +490,19 @@ Calcium and magnesium requirements differ slightly:
 
 ### Adjusting for Fruiting Crops (E&F)
 
-E&F supports fruiting crops that NFT cannot sustain (cucumbers, zucchinis (courgettes), eggplant (aubergine), large tomato varieties). These crops have specific nutrient requirements at different growth stages:
+E&F supports fruiting crops that NFT cannot sustain (cucumbers, zucchinis (courgettes), eggplant (aubergine), large tomato varieties). The Dutch bucket grows the vines too, on the same combination EC table; Kratky grows only determinate or compact tomato and pepper. These crops have specific nutrient requirements at different growth stages:
 
 **Tomatoes — fruiting stage (Ebb and Flow Table 1, or NFT CH4):**
-- Scale the whole recipe until reservoir EC is 2.5–3.5 mS/cm. Do not chase that EC by dumping 2.4 g into each liter.
+- Scale the whole recipe until reservoir EC reaches the target: 2.5–3.5 mS/cm in the NFT CH4 tank; the combination EC (2.5–3.0 at most) in the Ebb and Flow tank. Do not chase that EC by dumping 2.4 g into each liter.
 - If you need a nudge at fruit swell: drop Masterblend slightly, add about 1.5 g potassium sulfate per US gal (0.4 g/L), and raise calcium nitrate by about 1.5 g per US gal (0.4 g/L). Recheck EC after every addition.
 
 **Cucumbers — fruiting stage (Table 1, Ebb and Flow only):**
 - Higher magnesium: Epsom can go to about 1.6 g per US gal (0.42 g/L) if older leaves yellow between the veins and EC is otherwise on target
-- Reservoir EC 2.2–2.8 mS/cm in peak fruiting
+- Tank EC 2.0–2.4 mS/cm with cucumber and/or zucchini only; 2.2–2.5 if a tomato shares the tank
 - Sensitive to sodium. Use lower-EC water if tap EC is already high
 
 **Zucchini (courgette) (Table 2):**
-- Reservoir EC 1.8–2.4 mS/cm
+- Tank EC 2.0–2.4 mS/cm (cucumber and/or zucchini combination)
 - From first fruit set, add about 1.1 g potassium sulfate per US gal (0.3 g/L) if fruit set is weak and EC is in range
 
 
@@ -398,6 +537,17 @@ E&F supports fruiting crops that NFT cannot sustain (cucumbers, zucchinis (courg
 
 **E&F-specific note:** Calcium is the most common deficiency in E&F. This is because calcium moves with the transpiration stream — during the period between floods when no water is moving, calcium transport slows. In summer heat with high VPD, the plant may transpire faster than calcium can be delivered even when the reservoir EC and calcium level are correct. Raise floods from 3× to the **4× daily ceiling**, add 40% shade when afternoons hold above 85°F (29°C), and check media EC. Do not add a fifth flood.
 
+### Common Dutch Bucket and Kratky Patterns
+
+| Symptom | Dutch bucket: likely cause | Kratky: likely cause |
+|---|---|---|
+| Blossom-end rot | Missed cycles, a clogged dripper, EC above the combination cap, runoff EC far above the tank, or heat. A water-delivery problem far more often than a recipe problem | Uneven water supply or high EC, not usually a lack of calcium in the tote. Keep EC under about 3.0 with half-EC top-ups |
+| Interveinal yellowing on older leaves | Magnesium pulled to a heavy tomato crop; check pH first, then the Epsom share | Magnesium short; check the Epsom went in, check pH |
+| Pale new leaves, green veins | pH above 6.5 | pH above 6.5: iron lockout |
+| Leaf tip and edge burn | Runoff gap above +0.5: leach | EC too high after a hot spell: plain-water top-up within the half-depth rule |
+
+Sources: [Dutch Guide 02](../dutch-bucket/02-nutrient-solution.md#blossom-end-rot-causes-and-fixes) and [Kratky Guide 02](../kratky/02-nutrient-solution.md#10-deficiency-and-toxicity-quick-guide).
+
 ### Why the Same Symptom Can Mean Different Things
 
 **Brown leaf tips / tip burn:**
@@ -409,7 +559,7 @@ E&F supports fruiting crops that NFT cannot sustain (cucumbers, zucchinis (courg
 - **In E&F:** Could be iron (pH), but also check if media EC is very high (multi-element lockout)
 
 **Overall stunting and dark green, thick leaves:**
-- **In both systems:** Phosphorus excess or pH below 5.2; check pH immediately
+- **In any system:** Phosphorus excess or pH below 5.2; check pH immediately
 
 
 ---
@@ -419,17 +569,18 @@ E&F supports fruiting crops that NFT cannot sustain (cucumbers, zucchinis (courg
 
 ## 8. Monitoring Regimen Comparison
 
-| Task | NFT frequency | E&F frequency | Notes |
-|---|---|---|---|
-| Reservoir EC check | Twice daily | Once daily | E&F reservoir changes more slowly |
-| Reservoir pH check | Twice daily | Once daily | E&F reservoir changes more slowly |
-| Media EC check (E&F only) | — | Weekly | Push probe into LECA root zone |
-| Nutrient top-up | As needed (daily in summer) | As needed (daily in summer) | EC at/above target → plain water; EC below → nutrient stock |
-| pH correction | As needed | As needed, gradual | E&F: wait 2–3 flood cycles for equilibration |
-| Full solution change | Greens tank every 7 days; CH4 tank every 5–7 days | Every 10–14 days | Ebb and Flow: also after a media flush returns salty water to the tank |
-| Media flush (E&F only) | — | Monthly | See Section 4 for protocol |
-| Reservoir clean | With each full change | With each full change | Scrub with dilute hydrogen peroxide |
-| Channel/table clean | Between crop cycles | Between crop cycles | NFT: bleach soak; E&F: bleach + LECA rinse |
+| Task | NFT | Ebb and Flow | Dutch bucket | Kratky |
+|---|---|---|---|---|
+| Reservoir / tote EC check | Twice daily | Once daily | Daily, before the top-up | Weekly, after a gentle stir |
+| Reservoir / tote pH check | Twice daily | Once daily | Daily, in the morning | Weekly |
+| Root-zone check | — | Media EC weekly, probe in the LECA | Runoff gap weekly, row sample | — |
+| Nutrient top-up | As needed (daily in summer) | As needed (daily in summer) | Daily in summer, 6–10 US gal (23–38 L) | Check fruiting totes every 2–3 days; top up near one-third at half EC, no higher than half depth |
+| pH correction | As needed | As needed, gradual; wait 2–3 flood cycles | Morning, after top-up | Only outside 5.5–6.5, 0.3 or less at a time |
+| Full solution change | Greens tank every 7 days; CH4 tank every 5–7 days | Every 10–14 days; also after a media flush | Every 7–10 days in summer; 10–14 in spring and fall | None scheduled; empty and clean between crops |
+| Salt removal | — | Monthly media flush (Section 4) | Leach with 2–3 extra cycles when the gap is above +0.5 | Half-EC or plain-water top-up; restart past the line |
+| Reservoir / tote clean | With each full change | With each full change | With each full change | Between crops |
+
+Top-up rule for the three pumped systems: EC at or above target → plain pH-adjusted water; EC below → nutrient stock.
 
 
 ---
@@ -439,24 +590,23 @@ E&F supports fruiting crops that NFT cannot sustain (cucumbers, zucchinis (courg
 
 ## 9. Quick-Reference Decision Table
 
-| Scenario | NFT action | E&F action |
-|---|---|---|
-| EC too high in reservoir | Remove some solution, top up with RO/plain water | Same; also check media EC — may need flush |
-| EC too low in reservoir | Add concentrated nutrient mix | Same; media will also be low — do not over-correct |
-| pH too high (>6.5) | Add pH down directly to reservoir | Add pH down to reservoir; wait 3 flood cycles to equilibrate |
-| pH too low (<5.5) | Add pH up directly to reservoir | Add pH up to reservoir; wait 3 flood cycles |
-| Media EC ≥0.5 mS/cm above reservoir (E&F only) | N/A | Flush. At +1.0 mS/cm, flush the same day |
-| Blossom end rot on fruit | Rare — check pH and calcium | Increase flood frequency; check media EC; increase calcium nitrate |
-| Iron chlorosis on young leaves | Check pH (is it above 6.5?) | Check reservoir pH and media pH (media pH may differ from reservoir) |
-| Salt crust on media surface (E&F only) | N/A | Flush is overdue; run monthly flush protocol |
-| Solution change overdue | Full reservoir drain and refill | Full reservoir drain and refill; follow with media flush |
+| Scenario | NFT action | E&F action | Dutch bucket action | Kratky action |
+|---|---|---|---|---|
+| EC too high | Remove some solution, top up with RO/plain water | Same; also check media EC — may need flush | Plain-water top-up; check the runoff gap | Fruiting: plain pH-adjusted water top-up if more than about 1.0 above fill EC. Never above half depth |
+| EC too low | Add concentrated nutrient mix | Same; media will also be low — do not over-correct | Add stock, then recheck; raise toward the cap in 0.2 steps | Half-EC top-up (fruiting); greens normally none |
+| pH too high (>6.5) | Add pH down directly to reservoir | Add pH down to reservoir; wait 3 flood cycles to equilibrate | pH Down in the morning, small doses, stir, wait 5 min | Pre-diluted pH Down, 0.3 or less at a time; or a pH 5.6–5.8 top-up |
+| pH too low (<5.5) | Add pH up directly to reservoir | Add pH up to reservoir; wait 3 flood cycles | Check for a stale tank; correct in small steps | pH Up pre-diluted 1:10, tiny steps; a fast fall often means root decay |
+| Root zone saltier than the tank | N/A | Media EC ≥0.5 above reservoir: flush. At +1.0, flush the same day | Runoff gap above +0.5: leach. At +1.0, change the tank the same day | N/A: watch tote EC against the restart line |
+| Blossom end rot on fruit | Rare — check pH and calcium | Hold the 4× flood ceiling; check media EC; increase calcium nitrate | Check for missed cycles, clogged drippers, runoff at or above 10%, EC at or below 3.0 | Never let the tote run dry; keep EC under about 3.0 |
+| Iron chlorosis on young leaves | Check pH (is it above 6.5?) | Check reservoir pH and media pH (media pH may differ from reservoir) | Check tank pH | Check tote pH |
+| Solution change overdue | Full reservoir drain and refill | Full reservoir drain and refill; follow with media flush | Full change, then leach if the gap was high | No schedule: start over when EC passes greens 2.4, tomato 3.5, pepper 3.0 |
 
 ---
 
 
 [↑ Back to TOC](#table-of-contents)
 
-*Next: [Comparison Guide 02 — Crops: NFT vs Ebb & Flow](02-crops.md) — which system suits which plants, yield comparisons, and crop scheduling differences*
+*Next: [Comparison Guide 02 — Crops: NFT vs Ebb & Flow vs Dutch Bucket vs Kratky](02-crops.md) — which system suits which plants, yield comparisons, and crop scheduling differences*
 
 
 ---

@@ -1,280 +1,247 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 UncleJS. Licensed under CC BY-NC-SA 4.0.
 """
-Add (or refresh) Table of Contents and 'Back to TOC' links in all guide files.
+Refresh Tables of Contents and 'Back to TOC' links, and check links, in every
+Markdown file of the repo.
 
-This script is fully IDEMPOTENT — safe to run multiple times.  On each run it:
-  1. Strips any existing TOC block(s) and any existing back-link lines.
-  2. Rebuilds a single, correct TOC and places one back-link before each section.
+Fix mode (default) — IDEMPOTENT, safe to run any number of times:
+  1. Rebuilds the body of each '## Table of Contents' block from the file's own
+     ## and ### headings, using GitHub's anchor rules (no hyphen collapsing,
+     duplicate headings get -1, -2, ...). Headings inside fenced code blocks are
+     ignored. The H1 title, the '## Subtitle' line right under it, and the TOC
+     heading itself are not listed.
+  2. Makes sure every ## section listed in the TOC ends with exactly one
+     '[↑ Back to TOC](#table-of-contents)' line.
+  Files without a '## Table of Contents' heading are left alone.
 
-For all files except those in HAS_TOC: inserts auto-generated TOC after the
-first '---' divider, then inserts back-links before every ## section heading
-and before the final navigation line (*Next: or > **Next:**).
-
-For files in HAS_TOC (compare/ guides only): TOC is hand-written; only
-back-links are inserted/refreshed.
-
-Files in SKIP are left completely untouched.
+Check mode (--check): changes nothing. Reports, and exits non-zero on:
+  - relative links to files that do not exist
+  - #anchors (local or in another .md file) that do not match a heading
+  - TOC blocks or back-links that fix mode would change
 
 Usage:
-    # Process a specific guide set (relative to cwd, or absolute)
-    python tools/process_toc.py guide/nft
-    python tools/process_toc.py guide/ebb-and-flow
-    python tools/process_toc.py guide/compare
-
-    # Process ALL known guide sets (default when no argument given)
-    python tools/process_toc.py
+    python3 tools/process_toc.py            # fix every .md file in the repo
+    python3 tools/process_toc.py --check    # verify only
+    python3 tools/process_toc.py guide/nft  # fix one folder (or one file)
 """
 
-import re
 import os
+import re
 import sys
 
-# Resolve the repo root as the directory containing this script's parent.
-# i.e. if the script is at  <repo>/tools/process_toc.py  then repo root = <repo>
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 
-# Guide sets to process when no argument is supplied
-DEFAULT_GUIDE_DIRS = [
-    os.path.join(REPO_ROOT, "guide", "nft"),
-    os.path.join(REPO_ROOT, "guide", "ebb-and-flow"),
-    os.path.join(REPO_ROOT, "guide", "compare"),
-]
+BACK_LINK = "[↑ Back to TOC](#table-of-contents)"
+TOC_HEADING = "## Table of Contents"
+SKIP_DIRS = {".git", "node_modules", ".venv", "venv"}
+# Files whose format is fixed by convention: never rewritten.
+SKIP_FILES = {"CLAUDE.md", "MEMORY.md", "CHANGELOG.md"}
 
-BACK_LINK_LINE = "[↑ Back to TOC](#table-of-contents)"
-
-# Files to skip entirely — already fully formatted; do not touch
-SKIP = {
-    "00-system-overview.md",
-}
-
-# Files that already have a hand-written TOC (only insert back-links).
-# Includes all compare/ guide files (01–04) which have rich hand-written TOCs.
-# NOTE: files 10–13 were previously listed here but they do NOT have hand-written
-# TOCs — they need auto-generated ones, so they are NOT in this set.
-HAS_TOC = {
-    # compare/ files — all have hand-written TOCs
-    "01-nutrients.md",
-    "02-crops.md",
-    "03-automation.md",
-    "04-cost.md",
-}
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+LINK_RE = re.compile(r"(?<!!)\[(?:[^\]\[]|\[[^\]]*\])*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 
-def heading_to_anchor(heading_text):
-    """Convert a heading string to a GitHub-style anchor."""
-    anchor = heading_text.lower()
-    anchor = re.sub(r"[^\w\s-]", "", anchor)
-    anchor = re.sub(r"\s+", "-", anchor.strip())
-    anchor = re.sub(r"-+", "-", anchor)
-    return anchor
+# ---------------------------------------------------------------- anchors
+
+def heading_plain_text(text):
+    """Strip inline Markdown the way GitHub renders heading text."""
+    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)      # images
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)       # links
+    text = re.sub(r"<[^>]+>", "", text)                       # html tags
+    text = text.replace("`", "")
+    text = re.sub(r"(\*\*|__)(.+?)\1", r"\2", text)
+    text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", text)
+    return text
 
 
-def build_toc(headings):
-    """Build a TOC block from a list of (level, text) tuples."""
-    lines = ["## Table of Contents", ""]
-    for level, text in headings:
-        anchor = heading_to_anchor(text)
-        indent = "  " * (level - 2)  # ## = 0 indent, ### = 2 spaces
-        lines.append(f"{indent}- [{text}](#{anchor})")
-    lines.append("")
-    return "\n".join(lines)
+def github_slug(text):
+    """GitHub anchor slug: lowercase, drop punctuation, spaces -> '-'.
 
-
-def strip_back_links_only(content):
+    Hyphens are NOT collapsed: 'A — B & C' -> 'a--b--c'.
     """
-    Remove only auto-inserted back-link lines, leaving any hand-written TOC
-    block intact.  Used for HAS_TOC files where we only manage back-links.
-    """
-    content = re.sub(
-        r"\n[ \t]*\[↑ Back to TOC\]\(#table-of-contents\)[ \t]*(?=\n)",
-        "",
-        content,
-    )
-    content = re.sub(r"\n{4,}", "\n\n\n", content)
-    return content
+    slug = heading_plain_text(text).strip().lower()
+    slug = re.sub(r"[^\w\- ]", "", slug)
+    slug = slug.replace(" ", "-")
+    return slug
 
 
-def strip_existing(content):
-    """
-    Remove all previously-inserted TOC blocks and back-link lines so the
-    script can rebuild them cleanly.  Operates on the raw string.
-
-    A TOC block looks like:
-        ## Table of Contents
-        <lines that are NOT a blank line followed by ##>
-        <blank line>
-
-    We also strip every line that is exactly the back-link pattern.
-    """
-    # --- Strip all back-link lines (with surrounding blank lines) ---
-    # We want to remove the pattern:  \n[↑ Back to TOC…]\n  (with optional blanks)
-    content = re.sub(
-        r"\n[ \t]*\[↑ Back to TOC\]\(#table-of-contents\)[ \t]*(?=\n)",
-        "",
-        content,
-    )
-
-    # --- Strip all '## Table of Contents' blocks ---
-    # Match from '## Table of Contents' up to (but not including) the next '##' heading
-    # or end of string.
-    content = re.sub(
-        r"## Table of Contents\n.*?(?=\n## |\Z)",
-        "",
-        content,
-        flags=re.DOTALL,
-    )
-
-    # Clean up any triple+ blank lines that stripping may have created
-    content = re.sub(r"\n{4,}", "\n\n\n", content)
-
-    return content
-
-
-def process_file(filepath, needs_toc):
-    with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    # ----------------------------------------------------------------
-    # Step 0: Strip existing content — strategy differs by file type.
-    #   needs_toc=True  → full strip (removes generated TOC + back-links)
-    #   needs_toc=False → back-links only (preserves hand-written TOC)
-    # ----------------------------------------------------------------
-    if needs_toc:
-        content = strip_existing(content)
-    else:
-        content = strip_back_links_only(content)
-    lines = content.split("\n")
-
-    # ----------------------------------------------------------------
-    # Step 1: Collect section headings for the TOC
-    #   Skip:  line 0 (# Title), line 1 (## Subtitle)
-    # ----------------------------------------------------------------
-    toc_headings = []
+def parse_headings(lines):
+    """Return [(line_index, level, text, anchor)] outside code fences."""
+    out, seen, in_fence = [], {}, False
     for i, line in enumerate(lines):
-        if i <= 1:
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
             continue
-        m = re.match(r"^(#{2,})\s+(.+)$", line)
-        if m:
-            level = len(m.group(1))
-            text = m.group(2).strip()
-            toc_headings.append((level, text))
+        if in_fence:
+            continue
+        m = HEADING_RE.match(line)
+        if not m:
+            continue
+        level, text = len(m.group(1)), m.group(2).strip()
+        base = github_slug(text)
+        n = seen.get(base, 0)
+        anchor = base if n == 0 else f"{base}-{n}"
+        seen[base] = n + 1
+        out.append((i, level, text, anchor))
+    return out
 
-    # ----------------------------------------------------------------
-    # Step 2: Insert TOC (for files that need it)
-    # ----------------------------------------------------------------
-    if needs_toc:
-        result = []
-        first_hr_seen = False
-        toc_inserted = False
-        for line in lines:
-            result.append(line)
-            if not toc_inserted and not first_hr_seen and line.strip() == "---":
-                first_hr_seen = True
-                toc_block = build_toc(toc_headings)
-                result.append("")
-                result.append(toc_block)
-                result.append("")
-                result.append("---")
-                # The '---' we just added is the separator AFTER the TOC;
-                # remove the blank we added after the TOC block.
-                result.pop()   # remove the extra ---
-                result.pop()   # remove the extra blank
-                toc_inserted = True
-        lines = result
 
-    # ----------------------------------------------------------------
-    # Step 3: Insert one back-link before each eligible ## heading.
-    #
-    # Some files have a ## Subtitle immediately after the # Title (line 2).
-    # Others (files 10–13) have no subtitle — prose follows the # Title.
-    # We detect the subtitle by checking whether a ## heading appears as
-    # the second non-empty line of the file (right after the # Title).
-    # ----------------------------------------------------------------
+# ---------------------------------------------------------------- TOC fix
 
-    # Identify subtitle text (if present) so we can skip it below.
-    subtitle_text = None
-    non_empty_count = 0
-    for line in lines:
-        if line.strip():
-            non_empty_count += 1
-            if non_empty_count == 2:
-                m2 = re.match(r"^##\s+(.+)$", line)
-                if m2:
-                    subtitle_text = m2.group(1).strip()
-                break
+def listed_headings(headings):
+    """Headings that belong in the TOC (## and ###, minus title/subtitle/TOC)."""
+    result = []
+    for idx, (i, level, text, anchor) in enumerate(headings):
+        if level == 1 or level > 3:
+            continue
+        if text == "Table of Contents":
+            continue
+        # A '## Subtitle' directly after the H1 title is not a section.
+        if level == 2 and idx > 0 and headings[idx - 1][1] == 1 and headings[idx - 1][0] == i - 1:
+            continue
+        result.append((i, level, text, anchor))
+    return result
 
-    result2 = []
-    for line in lines:
-        m = re.match(r"^(##)\s+(.+)$", line)
-        if m:
-            text = m.group(2).strip()
-            # Never add a back-link before the ## Subtitle or the ## TOC heading
-            if text == subtitle_text or text == "Table of Contents":
-                result2.append(line)
+
+def fix_text(content):
+    lines = content.split("\n")
+    headings = parse_headings(lines)
+    toc_idx = next((h[0] for h in headings if h[2] == "Table of Contents" and h[1] == 2), None)
+    if toc_idx is None:
+        return content
+
+    listed = listed_headings(headings)
+    sections = [h for h in listed if h[0] > toc_idx]
+
+    # --- 1. rebuild TOC body: from after the heading up to the first '---'
+    # or next heading.
+    end = toc_idx + 1
+    while end < len(lines) and lines[end].strip() != "---" and not HEADING_RE.match(lines[end]):
+        end += 1
+    body = [""]
+    for _, level, text, anchor in sections:
+        body.append(f"{'  ' * (level - 2)}- [{heading_plain_text(text)}](#{anchor})")
+    body.append("")
+    lines = lines[: toc_idx + 1] + body + lines[end:]
+
+    # --- 2. back-links: add one to every listed ## section that has none.
+    # Existing back-links are kept where they are. A missing one goes right
+    # before the next heading (after any '---' rule), or, in the last section,
+    # before the closing navigation/footer block.
+    headings = parse_headings(lines)
+    listed = listed_headings(headings)
+    h2_starts = [h[0] for h in listed if h[1] == 2 and h[0] > toc_idx]
+    all_h2 = [h[0] for h in headings if h[1] <= 2 and h[0] > toc_idx]
+    tail_re = re.compile(r"^(> \*\*(Previous|Next):\*\*|\*(Previous|Next):|<!-- copyright -->)")
+    inserts = []
+    for start in h2_starts:
+        nxt = next((j for j in all_h2 if j > start), None)
+        stop = nxt if nxt is not None else len(lines)
+        if any(lines[j].strip() == BACK_LINK for j in range(start + 1, stop)):
+            continue
+        if nxt is None:
+            # last section: before the nav/footer block and its '---' rules
+            k = next((j for j in range(start + 1, len(lines)) if tail_re.match(lines[j])), len(lines))
+            while k - 1 > start and lines[k - 1].strip() in ("", "---"):
+                k -= 1
+            inserts.append((k, ["", BACK_LINK, ""]))
+        else:
+            k = nxt
+            while k - 1 > start and lines[k - 1].strip() == "":
+                k -= 1
+            inserts.append((k, ["", BACK_LINK, ""]))
+    for k, block in sorted(inserts, reverse=True):
+        lines[k:k] = block
+    text = "\n".join(lines)
+    text = re.sub(r"\n{4,}", "\n\n\n", text)
+    return text
+
+
+# ---------------------------------------------------------------- link check
+
+def anchors_of(path, cache={}):
+    if path not in cache:
+        with open(path, encoding="utf-8") as f:
+            cache[path] = {h[3] for h in parse_headings(f.read().split("\n"))}
+    return cache[path]
+
+
+def check_links(path):
+    errors = []
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    in_fence = False
+    for n, line in enumerate(lines, 1):
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for target in LINK_RE.findall(re.sub(r"`[^`]*`", "", line)):
+            if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
+                continue  # http:, https:, mailto:
+            file_part, _, anchor = target.partition("#")
+            dest = path if not file_part else os.path.normpath(
+                os.path.join(os.path.dirname(path), file_part))
+            if not os.path.exists(dest):
+                errors.append(f"{rel(path)}:{n}: missing file {target}")
                 continue
-            # Ensure there's a blank line above the back-link
-            if result2 and result2[-1].strip() != "":
-                result2.append("")
-            result2.append(BACK_LINK_LINE)
-            result2.append("")
-            result2.append(line)
-            continue
-        result2.append(line)
-
-    final_content = "\n".join(result2)
-
-    # Step 4: Insert back-link before the final navigation line.
-    # Handles both formats:
-    #   *Next: ...          (ebb-and-flow style)
-    #   > **Next:** ...     (nft style blockquote)
-    final_content = re.sub(
-        r"\n(\*Next:|> \*\*Next:\*\*)",
-        r"\n\n" + BACK_LINK_LINE + r"\n\n\1",
-        final_content,
-    )
-
-    # Step 5: Normalise — collapse triple+ blank lines
-    final_content = re.sub(r"\n{4,}", "\n\n\n", final_content)
-
-    with open(filepath, "w", encoding="utf-8") as f:
-        f.write(final_content)
-
-    print(f"  ✓ {os.path.basename(filepath)}")
+            if anchor and dest.endswith(".md") and anchor not in anchors_of(dest):
+                errors.append(f"{rel(path)}:{n}: missing anchor {target}")
+    return errors
 
 
-def process_dir(guide_dir):
-    if not os.path.isdir(guide_dir):
-        print(f"  ERROR: directory not found: {guide_dir}", file=sys.stderr)
+# ---------------------------------------------------------------- driver
+
+def rel(p):
+    return os.path.relpath(p, REPO_ROOT)
+
+
+def md_files(target):
+    if os.path.isfile(target):
+        yield target
         return
-    files = sorted(os.listdir(guide_dir))
-    for fname in files:
-        if not fname.endswith(".md"):
-            continue
-        if fname in SKIP:
-            print(f"  — skipping {fname} (already fully formatted)")
-            continue
-        fpath = os.path.join(guide_dir, fname)
-        needs_toc = fname not in HAS_TOC
-        action = "TOC + back-links" if needs_toc else "back-links only (hand-written TOC)"
-        print(f"  Processing {fname} ({action})...")
-        process_file(fpath, needs_toc)
+    for root, dirs, files in os.walk(target):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        for name in sorted(files):
+            if name.endswith(".md") and name not in SKIP_FILES:
+                yield os.path.join(root, name)
 
 
-def main():
-    if len(sys.argv) > 1:
-        # Argument may be relative (to cwd) or absolute
-        arg = sys.argv[1]
-        guide_dir = arg if os.path.isabs(arg) else os.path.join(os.getcwd(), arg)
-        print(f"\n=== {guide_dir} ===")
-        process_dir(guide_dir)
-    else:
-        for guide_dir in DEFAULT_GUIDE_DIRS:
-            print(f"\n=== {guide_dir} ===")
-            process_dir(guide_dir)
+def main(argv):
+    if argv and argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    check = "--check" in argv
+    args = [a for a in argv if a != "--check"]
+    target = os.path.abspath(args[0]) if args else REPO_ROOT
 
-    print("\nDone!")
+    problems, changed = [], 0
+    for path in md_files(target):
+        with open(path, encoding="utf-8") as f:
+            original = f.read()
+        fixed = fix_text(original)
+        if fixed != original:
+            if check:
+                problems.append(f"{rel(path)}: TOC/back-links out of date")
+            else:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(fixed)
+                changed += 1
+                print(f"  updated {rel(path)}")
+        if check:
+            problems += check_links(path)
+
+    if check:
+        for p in problems:
+            print(p)
+        print(f"{len(problems)} problem(s)")
+        return 1 if problems else 0
+    print(f"Done: {changed} file(s) updated.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))

@@ -10,14 +10,14 @@
 ## Table of Contents
 
 - [1. The Outdoor E&F Vulnerability Profile](#1-the-outdoor-ef-vulnerability-profile)
-  - [E&F vs NFT — Risk Comparison](#ef-vs-nft-risk-comparison)
+  - [E&F vs NFT — Risk Comparison](#ef-vs-nft--risk-comparison)
   - [The Three Primary Risks in E&F](#the-three-primary-risks-in-ef)
 - [2. Integrated Pest Management (IPM) Framework](#2-integrated-pest-management-ipm-framework)
   - [The IPM Hierarchy](#the-ipm-hierarchy)
   - [Monitoring Schedule](#monitoring-schedule)
   - [Action Thresholds](#action-thresholds)
 - [3. Common Pests](#3-common-pests)
-  - [Fungus Gnats — Priority Pest #1 in E&F](#fungus-gnats-priority-pest-1-in-ef)
+  - [Fungus Gnats — Priority Pest #1 in E&F](#fungus-gnats--priority-pest-1-in-ef)
   - [Aphids](#aphids)
   - [Whitefly](#whitefly)
   - [Spider Mites](#spider-mites)
@@ -33,17 +33,14 @@
   - [Damping Off](#damping-off)
 - [5. Pesticide PHI Reference](#5-pesticide-phi-reference)
   - [Understanding PHI (Pre-Harvest Interval)](#understanding-phi-pre-harvest-interval)
-  - [PHI Table — Common Products](#phi-table-common-products)
+  - [PHI Table — Common Products](#phi-table--common-products)
 - [6. Beneficial Insects](#6-beneficial-insects)
   - [Encouraging Beneficials Outdoors](#encouraging-beneficials-outdoors)
   - [Purchased Beneficial Insects](#purchased-beneficial-insects)
 - [7. Sterilization Protocol After Disease Outbreak](#7-sterilization-protocol-after-disease-outbreak)
   - [When Full Sterilization Is Required](#when-full-sterilization-is-required)
-  - [Complete System Sterilization — Step by Step](#complete-system-sterilization-step-by-step)
+  - [Complete System Sterilization — Step by Step](#complete-system-sterilization--step-by-step)
   - [Post-Outbreak Replanting Rules](#post-outbreak-replanting-rules)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. The Outdoor E&F Vulnerability Profile
 
@@ -206,24 +203,34 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
   ─ Control algae on LECA surface (algae = larval food source)
   ─ Yellow sticky traps at canopy level for early detection
 
+  HOW TO DRENCH A FLOOD TABLE (Bti, nematodes, neem, soap):
+  ─ Drench right AFTER a flood has fully drained, never before one
+  ─ Close that table's 1 in fill/drain ball valve first, so the drench
+    soaks into the bed instead of running back to the shared tank
+  ─ Use only enough to wet the top 2–3 in (5–7 cm), about 1–2 US qt
+    (1–2 L) per table
+  ─ Leave the valve closed for 2–4 hours, then open it fully before the
+    next flood. Skipping one flood on that table is fine: moist LECA
+    buffers 8–24 hours
+
   LEVEL 2 — BIOLOGICAL CONTROL:
   ─ Bacillus thuringiensis var. israelensis (Bti) — apply as drench to media
     Commercial product: Gnatrol, Vectobac
-    How: Mix to label rate, pour over media surface before a flood cycle
+    How: Mix to label rate, drench the media surface after a drain (above)
     Bti produces toxins that kill fungus gnat larvae when ingested
     Not harmful to plants, beneficial insects, or humans
     Reapply every 7–10 days for 3–4 weeks to break the cycle
   ─ Beneficial nematodes (Steinernema feltiae):
     Apply as media drench — nematodes parasitize larvae in the media
-    Effective at media temperatures above 57°F (14°C)
+    Effective at media temperatures above 54°F (12°C)
     Single application can suppress population for 4–6 weeks
 
   LEVEL 3 — PHYSICAL/CHEMICAL CONTROL:
   ─ Sticky yellow cards at media level (in addition to canopy-level cards)
     catches adults before they lay eggs
-  ─ Neem oil drench (azadirachtin):
-    Mix 1 tsp (5 ml) neem oil + ¼ tsp (1 ml) dish soap per 1 US qt (0.95 L) of pH-adjusted water
-    Apply as media drench; azadirachtin disrupts larval development
+  ─ Neem oil drench (azadirachtin), 0.5–1%:
+    Mix 1–2 tsp (5–10 ml) neem oil + ¼ tsp (1 ml) dish soap per 1 US gal (3.8 L) of pH-adjusted water
+    Apply as media drench after a drain, valve closed (above); azadirachtin disrupts larval development
     Repeat weekly for 3–4 weeks
   ─ Pyrethrin spray (contact insecticide for adults):
     Spray media surface and air above table at dusk when adults are active
@@ -264,9 +271,9 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
     Kills by contact — covers insects in soapy film
     Apply to all leaf surfaces; repeat every 3–4 days for 2–3 weeks
     Not harmful to most beneficials once dry
-  ─ Neem oil spray (2% dilution):
-    Systemic deterrent — aphids avoid treated plants
-    Also kills by contact
+  ─ Neem oil spray (0.5–1% dilution):
+    Contact action and a feeding/egg-laying deterrent. It is not systemic
+    Spray at dusk, not in full sun or above 90°F (32°C)
   ─ Pyrethrin spray: last resort for severe infestation (see PHI table)
 
   BIOLOGICAL:
@@ -334,7 +341,7 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
   ─ Neoseiulus californicus: works at slightly lower temperatures, 59–82°F (15–28°C)
 
   CHEMICAL:
-  ─ Neem oil spray (2%) on leaf undersides — highly effective
+  ─ Neem oil spray (0.5–1%) on leaf undersides — effective by contact; repeat every 5–7 days
   ─ Insecticidal soap spray
   ─ Avoid pyrethrins — these kill the natural predatory mites that suppress spider mites
 ```
@@ -436,12 +443,13 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
   CONDITIONS THAT CREATE PYTHIUM IN E&F:
 
   1. OVER-FLOODING (most common cause):
-     ─ Flood duration too long (>30–45 minutes)
+     ─ Flood duration too long (more than 30 minutes, counted from
+       when the overflow starts running)
      ─ Media not draining completely between floods
      ─ Result: root zone spends too long anaerobic between floods
 
   2. BLOCKED DRAIN:
-     ─ Partial blockage of drain fitting or overflow standpipe
+     ─ Partial blockage of the 1 in fill/drain fitting, its strainer, or the pump
      ─ Table does not fully empty after flood cycle
      ─ Standing water in lower media layer = permanent anaerobic zone
 
@@ -456,10 +464,14 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
      ─ Any wound on stem at media surface is a Pythium entry point
 
   DRAIN CONFIRMATION CHECK — do this weekly, and automate it:
-  ─ After a flood cycle, observe the 1 in (25 mm) drain on each table
-  ─ Flow should be STRONG for the first 3–5 minutes, then trickle to nothing
-  ─ Table should be visually dry (no standing water visible) within 10 minutes
-  ─ If the drain takes more than 15 minutes: blockage risk — clean the drain fitting immediately
+  ─ After a flood cycle, watch each table drain back down its 1 in (25 mm)
+    fill/drain line
+  ─ Most of the water leaves in the first 5–10 minutes
+  ─ Each table must be empty within 20 minutes of pump-off
+  ─ Slower than 20 minutes: clean the fill/drain fitting, its strainer, and
+    the pump intake the same day, and check that no ball valve is part-closed
+  ─ A float still up 45 minutes after pump-off is the stuck-ON or
+    blocked-drain alarm
   ─ Guide 13 is the prevention for an over-flood: if any table float is still up
     after the pump should be off, open the pump relay. That stuck-ON cutoff
     is what stops a failed timer from holding roots under water.
@@ -477,17 +489,19 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
   IMMEDIATE RESPONSE:
   1. Remove affected plant from table immediately — do not leave it in place
   2. Identify and fix the cause (flood duration, drain blockage, temp)
-  3. Treat remaining plants in the table with:
-     ─ A 3% hydrogen-peroxide flush is a cleaning step. Remove the plants,
-       or hand-water them on a tray, before the flush. Do not run that dose
-       through a live root zone.
-       Kills Pythium zoospores in the water column
-       Wait 24 hours before returning to normal nutrient solution
-     ─ Or: Trichoderma-based biocontrol product (RootShield, Plant Doctor)
-       Apply as drench according to label — Trichoderma colonizes roots
-       and outcompetes Pythium
-  4. Inspect drain and overflow fittings — clean and unblock
-  5. Monitor closely for 7–10 days — if spread continues, consider
+  3. Do a full reservoir change. Bring the solution to 64–72°F (18–22°C)
+  4. The plants that stay are live root zones, so they do NOT get a 3%
+     hydrogen-peroxide flush. Protect them instead with:
+     ─ A root-zone biological in the fresh tank: Hydroguard or a similar
+       Bacillus product at label rate, about 2 ml per US gal (0.5 ml/L)
+     ─ Or a Trichoderma-based product (RootShield, Plant Doctor) as a
+       drench after a drain, valve closed (Section 3, fungus gnats)
+  5. If the whole table has to be cleaned, lift every plant out first (or
+     hand-water them on a tray). Only then run the 3% peroxide flush through
+     the empty bed. Wait 24–48 hours after any peroxide step before adding
+     a biological
+  6. Inspect fill/drain and overflow fittings — clean and unblock
+  7. Monitor closely for 7–10 days — if spread continues, consider
      full table sterilization (Section 7)
 
   PREVENTION MEASURES:
@@ -497,8 +511,9 @@ Fungus gnats (*Sciaridae* species — primarily *Bradysia* spp.) are 1/16–1/8 
   ─ Confirm drain completion after every flood cycle (especially in summer).
     Guide 13 float × 3 + relay opens the pump relay if the table is still flooded
     after the pump should be off.
-  ─ Add beneficial bacteria (Bacillus subtilis products) to the reservoir monthly
-    as a preventive — they compete with Pythium in the water
+  ─ Add a root-zone biological (Hydroguard or a similar Bacillus product, about
+    2 ml per US gal / 0.5 ml/L, label rate) at each reservoir change as a
+    preventive. Not within 24–48 hours of a peroxide step
 ```
 
 ---
@@ -526,7 +541,8 @@ In E&F, Fusarium can enter via:
   RESPONSE:
   1. Remove infected plant and net pot immediately — bag and dispose
   2. Do NOT return the LECA from that pot to the table without sterilization
-  3. Disinfect the empty net pot position with 10% bleach solution
+  3. Disinfect the empty net pot with bleach at the label dilution (gloves,
+     eye protection; rinse until there is no smell before the table floods)
   4. Fusarium-resistant varieties: where available, use resistant tomato/pepper
      varieties (labeled 'F' in seed catalogs)
 
@@ -569,12 +585,14 @@ Zucchini (courgette) and cucumbers grown in E&F flood tables are particularly su
     Spray upper and lower leaf surfaces; repeat weekly
   ─ Potassium bicarbonate spray: more effective than baking soda;
     commercially available as Armicarb, Kaligreen
-  ─ Neem oil spray (2%): anti-fungal properties; repeat weekly
+  ─ Neem oil spray (0.5–1%): anti-fungal properties; repeat weekly
 
   ESTABLISHED INFECTION (>10% leaf area):
   ─ Remove and bag severely infected leaves (do not compost)
   ─ Apply sulfur-based fungicide: Kumulus, Thiovit
     Note: do not apply sulfur when temperatures exceed 86°F (30°C) — phytotoxic
+  ─ Do not rotate sulfur with neem or any other oil spray. Sulfur within
+    about 2 weeks of an oil burns leaves. Pick sulfur OR oil for the run
   ─ Bicarbonate sprays continue in rotation with sulfur
 
   RESISTANT VARIETIES:
@@ -656,11 +674,13 @@ Algae growth on the moist, exposed LECA surface is not a disease in the traditio
   ─ Cover immediately with black weed fabric (light exclusion kills it within 2 weeks)
   ─ A 3% hydrogen-peroxide flood kills algae on contact. Lift the plants out,
     or hand-water them on a tray, before that flush. Do not run 3% through a live root zone.
+    Never mix peroxide with bleach, and do not use them in the same water
 
   SIGNIFICANT ALGAE (thick mat, blue-green present):
   ─ Remove and clean affected LECA sections manually
-  ─ Scrub overflow fitting and drain area with 10% bleach solution
-  ─ Rinse thoroughly before next flood cycle
+  ─ Scrub the overflow fitting and fill/drain area with bleach at the label
+    dilution (gloves, eye protection; no acid or peroxide in the same water)
+  ─ Rinse until there is no bleach smell before the next flood cycle
   ─ Apply black cover to entire table surface
   ─ Consider partial LECA sterilization if blue-green algae is persistent
 ```
@@ -775,7 +795,7 @@ When natural populations are insufficient or an infestation is established, comm
 | *Neoseiulus californicus* | Spider mites | 59–82°F (15–28°C) | Sachets or loose on foliage |
 | *Encarsia formosa* | Whitefly | 64–77°F (18–25°C), good light | Hanging cards near plants |
 | *Aphidius colemani* | Aphids | 59–77°F (15–25°C) | Sachets on plants; release early |
-| *Steinernema feltiae* | Fungus gnats | Above 54°F (12°C) media temp | Media drench — billions per pack |
+| *Steinernema feltiae* | Fungus gnats | Above 54°F (12°C) media temp, best 59–77°F (15–25°C) | Media drench — billions per pack |
 | *Amblyseius cucumeris* | Thrips, spider mites | 59–82°F (15–28°C) | Sachets on plants |
 | Lacewing eggs/larvae | Aphids, whitefly | Outdoor temps | Bottle or sachet release |
 
@@ -815,19 +835,20 @@ Not every pest or disease event requires full system sterilization. Use this dec
 flowchart TD
     A["DECISION: Full sterilization required"]
     B["Step 1 — Remove all plants<br/>Pull all net pots; bag diseased material<br/>Dispose — do not compost"]
-    C["Step 2 — Drain reservoir completely<br/>Pump all solution to drain (do not reuse diseased solution)"]
+    C["Step 2 — Drain reservoir completely<br/>Pump the solution to a house drain (sanitary sewer), not a storm drain<br/>Do not reuse diseased solution"]
     D["Step 3 — Remove all LECA from flood table<br/>Scoop into buckets; note — LECA is sterilized separately"]
-    E["Step 4 — Disassemble overflow and drain fittings<br/>Unscrew standpipes and fittings<br/>These are primary disease vectors — must be cleaned individually"]
-    F["Step 5 — Scrub flood table<br/>Wash inside with warm soapy water<br/>Apply 10% bleach solution — let sit 15 minutes<br/>Rinse × 3 with clean water"]
-    G["Step 6 — Sterilize fittings<br/>Soak overflow and drain fittings in 10% bleach for 30 min<br/>Scrub all internal surfaces with bottle brush<br/>Rinse × 3"]
-    H["Step 7 — Sterilize reservoir<br/>Empty and scrub interior with 10% bleach<br/>Pay attention to reservoir lid, pump inlet, and corners<br/>Rinse × 5 — bleach in reservoir will re-enter system on next flood"]
-    I["Step 8 — Sterilize LECA<br/>Follow full protocol (Guide 05 Section 12):<br/>10% bleach soak 30–60 min<br/>Triple rinse<br/>pH 5.5 re-conditioning soak 12–24h"]
-    J["Step 9 — Sterilize pump<br/>Submerge pump in 5% bleach solution for 30 min<br/>Run briefly in clean water to flush internal passages<br/>Inspect impeller for root debris"]
+    S["SAFETY for every bleach step<br/>Gloves and eye protection, ventilated spot<br/>Never mix bleach with acid (pH Down), peroxide, vinegar, or ammonia<br/>Rinse until there is no bleach smell before acid touches anything<br/>Dispose of bleach water to a house drain"]
+    E["Step 4 — Disassemble overflow and fill/drain fittings<br/>Unscrew standpipes and fittings<br/>These are primary disease vectors — must be cleaned individually"]
+    F["Step 5 — Scrub flood table<br/>Wash inside with warm soapy water<br/>Apply bleach at the label dilution — let sit 15 minutes<br/>Rinse × 3 with clean water"]
+    G["Step 6 — Sterilize fittings<br/>Soak overflow and fill/drain fittings in label-dilution bleach for 30 min<br/>Scrub all internal surfaces with bottle brush<br/>Rinse × 3"]
+    H["Step 7 — Sterilize reservoir<br/>Empty and scrub interior with label-dilution bleach<br/>Pay attention to reservoir lid, pump inlet, and corners<br/>Rinse × 5 — bleach in reservoir will re-enter system on next flood"]
+    I["Step 8 — Sterilize LECA<br/>Follow full protocol (Guide 05 Section 12):<br/>Label-dilution bleach soak 30–60 min<br/>Triple rinse until no bleach smell<br/>Then the pH 5.8 re-conditioning soak 12–24h"]
+    J["Step 9 — Sterilize pump<br/>Submerge pump in label-dilution bleach for 30 min<br/>Run briefly in clean water to flush internal passages<br/>Inspect impeller for root debris"]
     K["Step 10 — Dry and inspect all components<br/>Allow 24–48 hours drying time<br/>Inspect fittings for cracks, wear, or embedded biofilm<br/>Replace any fittings that cannot be fully cleaned"]
     L["Step 11 — Rebuild system<br/>Reassemble fittings<br/>Refill with sterilized LECA<br/>Fill reservoir with fresh water — check pH and EC before planting"]
     M["Step 12 — Wait 24 hours before replanting<br/>Run 2–3 flush flood cycles with plain pH-adjusted water<br/>Confirm drain is functioning correctly<br/>Plant new transplants only — do not reuse plants from outbreak"]
 
-    A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L --> M
+    A --> S --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L --> M
 ```
 
 **Overflow fittings — why they are critical disease vectors:**

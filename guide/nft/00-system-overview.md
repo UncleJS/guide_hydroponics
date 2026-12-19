@@ -11,17 +11,17 @@
 
 - [System Summary](#system-summary)
 - [Zone Design](#zone-design)
-  - [Zone A — NFT Channel Array](#zone-a-nft-channel-array)
-  - [Zone B — Microgreens Station](#zone-b-microgreens-station)
-  - [Zone C — Root Veg Grow Bags](#zone-c-root-veg-grow-bags)
+  - [Zone A — NFT Channel Array](#zone-a--nft-channel-array)
+  - [Zone B — Microgreens Station](#zone-b--microgreens-station)
+  - [Zone C — Root Veg Grow Bags](#zone-c--root-veg-grow-bags)
 - [System Architecture Diagrams](#system-architecture-diagrams)
 - [Component Inventory](#component-inventory)
 - [Seasonal Grow Calendar](#seasonal-grow-calendar)
 - [4-Week Build Timeline](#4-week-build-timeline)
-  - [Week 1 — Procurement & Preparation](#week-1-procurement-preparation)
-  - [Week 2 — Build Frame & Channels](#week-2-build-frame-channels)
-  - [Week 3 — Plumbing, Testing & Zones B/C](#week-3-plumbing-testing-zones-bc)
-  - [Week 4 — Nutrients, Seeds & First Plants](#week-4-nutrients-seeds-first-plants)
+  - [Week 1 — Procurement & Preparation](#week-1--procurement--preparation)
+  - [Week 2 — Build Frame & Channels](#week-2--build-frame--channels)
+  - [Week 3 — Plumbing, Testing & Zones B/C](#week-3--plumbing-testing--zones-bc)
+  - [Week 4 — Nutrients, Seeds & First Plants](#week-4--nutrients-seeds--first-plants)
 - [Daily Quick-Start Checklist](#daily-quick-start-checklist)
 - [Success Criteria](#success-criteria)
 - [Guide Index](#guide-index)
@@ -90,7 +90,7 @@ Both pumps run **24 hours a day**. There is no overnight off, and no 15 minutes 
 
 | Property | Value |
 |----------|-------|
-| Shelf | 24 in × 20 in (61 cm × 51 cm), two tiers, about 36 in (91 cm) tall |
+| Shelf | 24 in × 20 in (61 cm × 51 cm), three tiers, about 48 in (122 cm) tall, two trays per tier |
 | Trays | 6 × 10 in × 20 in (25 cm × 50 cm) standard grow trays |
 | Media | Coco coir, 1–1¼ in (2.5–3 cm) deep |
 | Watering | Manual misting, twice a day |
@@ -140,7 +140,7 @@ flowchart TD
     end
 
     subgraph ZoneB["ZONE B — MICROGREENS"]
-        B["Tiered tray shelf, 6 trays, 2 levels"]
+        B["Tiered tray shelf, 6 trays, 3 levels"]
     end
 
     subgraph ZoneC["ZONE C — ROOT VEG BAGS"]
@@ -204,7 +204,7 @@ Costs for this list are in [Guide 12 — Budget and Sourcing](12-budget-and-sour
 | Standard grow trays, 10 in × 20 in (25 cm × 50 cm) | 6 | Zone B microgreens |
 | Microgreen seeds (variety pack) | — | See [Guide 06 — Crops](06-crops.md) |
 | Nutrients (Masterblend trio or GH Flora) | — | See [Guide 02 — Nutrients](02-nutrient-solution.md) |
-| pH meter | 1 | Calibrate monthly |
+| pH meter | 1 | Calibrate weekly in season |
 | EC/TDS meter | 1 | Calibrate monthly |
 | pH Up (KOH solution) | 1 bottle | |
 | pH Down (phosphoric acid) | 1 bottle | |
@@ -225,13 +225,13 @@ Worked climate: inland mid-USA, about 38°N, USDA 6b–7a. The month in brackets
 |-------|----------|----------------|
 | **January (SA: July)** | System stays shut down. Review last season and order long-lead parts | — |
 | **February (SA: August)** | Still shut down outdoors. Start pepper seeds indoors late in the month if you want ripe fruit before frost | Peppers, indoors |
-| **March (SA: September)** | Build and test if the site is workable. Germinate lettuce and herbs indoors | Lettuce, herbs (indoor germination) |
-| **April (SA: October)** | Last spring frost about April 15 (SA: October 15). Transplant greens and herbs after that date | Lettuce, spinach, basil, cilantro |
-| **April–May (SA: October–November)** | Start tomatoes under shelter and move CH4 out after frost risk passes | Cherry tomatoes, peppers |
+| **March (SA: September)** | Build and test if the site is workable. Germinate lettuce and herbs indoors. Sow tomatoes indoors mid-March (SA: mid-September) | Lettuce, herbs, tomatoes (indoor germination) |
+| **April (SA: October)** | Last spring frost about April 15 (SA: October 15). Transplant cool-season greens and herbs after that date. Basil waits for warm nights | Lettuce, spinach, cilantro, parsley |
+| **Early–mid May (SA: early–mid November)** | Transplant tomato, pepper, and basil once nights hold above 50°F (10°C) | Cherry tomatoes, peppers (CH4); basil (CH2) |
 | **May (SA: November)** | Full system operational | CH1 lettuce; CH2 herbs; CH3 greens and strawberries |
 | **June (SA: December)** | Succession planting. Summer highs 90–100°F (32–38°C). Deploy 40% shade when highs hold above 85°F (29°C) | Radishes, carrots, beet (beetroot) in grow bags |
 | **July (SA: January)** | Peak production and heat management | Heat-tolerant varieties; watch for bolting |
-| **August (SA: February)** | Continue harvests; watch for late-season bolting | Late summer succession |
+| **August (SA: February)** | Continue harvests; watch for late-season bolting. Sow fall lettuce and greens mid-August (SA: mid-February) | Fall lettuce, spinach, kale |
 | **September (SA: March)** | Shoulder season. Remove shade as highs fall. Harvest root veg as it matures | Root vegetable harvest |
 | **October (SA: April)** | First fall frost about October 20 (SA: April 20). Final tomato and pepper harvest by mid-October (SA: mid-April) | — |
 | **November (SA: May)** | System winterization, deep clean, storage | — |
@@ -312,7 +312,7 @@ Once the system is running, use this each morning:
 
 By the end of the first growing season (mid-April through mid-October; SA: mid-October through mid-April):
 
-1. Regular harvests of at least **4 lettuce heads per week** from CH1
+1. Regular harvests of about **2 lettuce heads per week** from CH1 (11 sites ÷ about 6 weeks from transplant to harvest)
 2. Continuous fresh herb supply (cut-and-come-again from CH2)
 3. **4–6 lb (1.8–2.7 kg) of cherry tomatoes per CH4 plant**
 4. **3–4 full microgreens tray harvests** per month from Zone B

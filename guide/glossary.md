@@ -130,11 +130,23 @@ The percentage of moisture in the air relative to the maximum it could hold at t
 
 ## Systems and Methods
 
+**Air Gap / Air Roots**
+In Kratky, the space between the lid and the falling solution. Roots in the gap (air roots) take oxygen; roots below it (water roots) take water and nutrients. Refilling to the first-fill line drowns the air roots, so top-ups never go above half the tote depth. See [Kratky 01](kratky/01-kratky-basics.md).
+
+**Bato Bucket (Dutch Bucket)**
+A square drip-fed bucket of about 3 US gal (11 L), filled with coarse perlite, that drains through a siphon elbow into a shared drain rail. This guide's Dutch bucket Zone A uses **12 buckets in 2 rows of 6**, a 40 US gal (151 L) reservoir, and a 400 US gph pump on a timer. See [Dutch Bucket 00](dutch-bucket/00-system-overview.md).
+
 **DWC — Deep Water Culture**
 A hydroponic method where plant roots are suspended in a constantly aerated, nutrient-rich reservoir. Referenced in comparison tables as a contrast to NFT and Ebb & Flow.
 
+**Drain Rail**
+The 1½ in (40 mm) PVC pipe under each row of Dutch buckets that catches runoff from the siphon elbows and returns it to the reservoir by gravity, falling 1:100 (about 1 in over 8 ft).
+
+**Drip Emitter (Dripper)**
+A fitting at the end of a ¼ in (6 mm) spaghetti line that meters solution into a bucket. Dutch buckets use two 2 US gph (8 L/h) pressure-compensating drippers each. Check output with a catch-cup, because rated flow is not delivered at every pump pressure.
+
 **E&F — Ebb & Flow (Flood-and-Drain)**
-A hydroponic method where a grow table or tray is periodically flooded with nutrient solution from a reservoir below, then drained back by gravity. Plants sit in an inert growing medium (typically LECA). The flood-drain cycle is controlled by a timer. This guide’s Ebb and Flow Zone A uses **three** 4 ft × 2 ft tables and a single **45 US gal (170 L)** reservoir (acceptable range 40–50 US gal). Stuck-ON cutoff is required safety. This is one of the two primary systems covered in this guide.
+A hydroponic method where a grow table or tray is periodically flooded with nutrient solution from a reservoir below, then drained back by gravity. Plants sit in an inert growing medium (typically LECA). The flood-drain cycle is controlled by a timer. This guide’s Ebb and Flow Zone A uses **three** 4 ft × 2 ft tables and a single **45 US gal (170 L)** reservoir (acceptable range 40–50 US gal). Stuck-ON cutoff is required safety. This is one of the four systems covered in this guide.
 
 **Flood Cycle**
 One complete flood-and-drain event: the pump runs 15–30 minutes, solution stops about 3/4 in (2 cm) below the LECA surface, the pump stops, and the table drains back by gravity. Vegetative crops are flooded 3 times a day. Fruiting crops 4 times a day. Four is the ceiling.
@@ -142,14 +154,26 @@ One complete flood-and-drain event: the pump runs 15–30 minutes, solution stop
 **IPM — Integrated Pest Management**
 A systematic approach to pest and disease control that combines prevention, monitoring, and targeted intervention, using the least disruptive methods first (physical barriers → biological controls → organic treatments → chemical pesticides as a last resort).
 
+**Kratky**
+A passive hydroponic method: an opaque tote is filled once with nutrient solution, plants sit in net pots in the lid, and the level falls as they drink, opening an air gap. No pump, no power. This guide's Kratky Zone A uses **6 totes** on the 9 × 4 ft (2.7 × 1.2 m) footprint: 4 greens totes and 2 deep fruiting totes. See [Kratky 00](kratky/00-system-overview.md).
+
+**Kratky Top-Up**
+The only refill Kratky allows: on fruiting totes, half-strength solution to no more than half the tote depth, via the capped check port. Never refill to the first-fill line. Greens totes get a top-up only if the level falls below one-third before harvest, to the same half-depth limit.
+
 **NFT — Nutrient Film Technique**
-A hydroponic method where a continuous thin film of nutrient solution flows along the bottom of slightly sloped channels, bathing the roots of plants held in net pots with a little clay pebble. This build uses two loops that never share solution: a greens tank **20 US gal (76 L)** for CH1–CH3, and a fruiting tank **10 US gal (38 L)** for CH4 only. CH4 is not teed into the greens manifold. Both pumps run 24 hours a day. This is one of the two primary systems covered in this guide.
+A hydroponic method where a continuous thin film of nutrient solution flows along the bottom of slightly sloped channels, bathing the roots of plants held in net pots with a little clay pebble. This build uses two loops that never share solution: a greens tank **20 US gal (76 L)** for CH1–CH3, and a fruiting tank **10 US gal (38 L)** for CH4 only. CH4 is not teed into the greens manifold. Both pumps run 24 hours a day. This is one of the four systems covered in this guide.
 
 **RDWC — Recirculating Deep Water Culture**
 A variant of DWC where the nutrient solution is circulated between multiple buckets or containers. Mentioned in these guides in the context of organic hydroponic compatibility.
 
 **RO — Reverse Osmosis**
 A water purification process that forces water through a semi-permeable membrane to remove dissolved solids, minerals, and contaminants. Produces very pure, near-zero-EC water. Useful when tap water has high EC (>0.4 mS/cm) or problematic mineral content.
+
+**Runoff**
+In Dutch buckets, the share of each drip cycle that drains out to the rail. Target 10–20%; 10% is the minimum, to keep salts from building in the perlite.
+
+**Siphon Elbow**
+A short bent tube in the base of a Bato bucket. It holds about 1 in (25 mm) of solution as a reserve and siphons the excess into the drain rail.
 
 [↑ Back to TOC](#table-of-contents)
 
@@ -218,7 +242,7 @@ A circuit that converts a continuous analog voltage signal (such as from a pH pr
 A defined way for software systems to communicate with each other. In these guides: the Google Sheets API can receive data pushed from an ESP32 over WiFi, enabling cloud-based data logging without a dedicated server.
 
 **Drain Confirmation**
-An Ebb and Flow safety check that verifies each flood table has fully drained after a flood cycle, via **float × 3** (one float switch per table, mounted low on the table wall) plus a pump cutoff relay. If any table is still holding water about 30–45 minutes after pump-off, treat that as stuck-ON or a blocked drain: **open the pump relay (cut power)**, alert, and hold further floods until the table is empty. Tier 1 also requires a smart plug that cuts pump power on >35 min continuous draw. Pausing only the next cycle is not enough while the pump is still running. See [Guide 13 — Automation (E&F)](ebb-and-flow/13-automation.md) and [Compare 03 — Automation](compare/03-automation.md).
+An Ebb and Flow safety check that verifies each flood table has fully drained after a flood cycle, via **float × 3** (one float switch per table, mounted low on the table wall) plus a pump cutoff relay. If any table is still holding water 45 minutes after pump-off (a normal drain finishes within 20), treat that as stuck-ON or a blocked drain: **open the pump relay (cut power)**, alert, and hold further floods until the table is empty. Tier 1 also requires a smart plug that cuts pump power after 50 min of continuous draw. Pausing only the next cycle is not enough while the pump is still running. See [Guide 13 — Automation (E&F)](ebb-and-flow/13-automation.md) and [Compare 03 — Automation](compare/03-automation.md).
 
 **ESP32 / ESP8266**
 Low-cost microcontroller boards with built-in WiFi (and Bluetooth on the ESP32) made by Espressif. The primary recommended automation platform in this guide. The ESP32 is the more capable successor with more GPIO pins, faster processor, and built-in Bluetooth.
@@ -280,7 +304,7 @@ The earth-leakage breaker used in South Africa and much of the world. A 30 mA de
 ## General
 
 **DIY — Do It Yourself**
-Building or assembling something without professional help. Prices in this guide are US dollars with South African rand in brackets, at a planning rate of $1 = R18 (3 October 2026). Hardware totals live in each system’s Guide 12.
+Building or assembling something without professional help. Prices in this guide are US dollars with South African rand in brackets, at a planning rate of $1 = R18 (2026-10-03). Hardware totals live in each system’s Guide 12.
 
 **CSV — Comma-Separated Values**
 A simple text file format for storing tabular data (rows and columns separated by commas). Used in automation logging — sensor readings can be saved or exported as a CSV file for analysis in a spreadsheet.

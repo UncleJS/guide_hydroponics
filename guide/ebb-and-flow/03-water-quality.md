@@ -15,10 +15,10 @@
   - [Why Source EC Matters](#why-source-ec-matters)
   - [Interpreting Your Local Water Report](#interpreting-your-local-water-report)
 - [3. Tap Water: Chlorine, Chloramine, and Hardness](#3-tap-water-chlorine-chloramine-and-hardness)
-  - [Chlorine vs Chloramine — Critical Difference](#chlorine-vs-chloramine-critical-difference)
+  - [Chlorine vs Chloramine — Critical Difference](#chlorine-vs-chloramine--critical-difference)
   - [Hard Water Management in E&F](#hard-water-management-in-ef)
 - [4. Well Water Issues](#4-well-water-issues)
-- [5. Reverse Osmosis (RO) — When It's Worth It](#5-reverse-osmosis-ro-when-its-worth-it)
+- [5. Reverse Osmosis (RO) — When It's Worth It](#5-reverse-osmosis-ro--when-its-worth-it)
   - [What RO Does](#what-ro-does)
   - [Is RO Worth It for This System?](#is-ro-worth-it-for-this-system)
 - [6. Rainwater Harvesting](#6-rainwater-harvesting)
@@ -30,7 +30,7 @@
 - [8. EC Meters: Types, Calibration, and Use](#8-ec-meters-types-calibration-and-use)
   - [EC Meter Types](#ec-meter-types)
   - [Testing in E&F: Reservoir vs Media EC](#testing-in-ef-reservoir-vs-media-ec)
-- [9. pH Up and pH Down — Safe Handling](#9-ph-up-and-ph-down-safe-handling)
+- [9. pH Up and pH Down — Safe Handling](#9-ph-up-and-ph-down--safe-handling)
   - [pH Adjustment Protocol for E&F](#ph-adjustment-protocol-for-ef)
 - [10. Water Temperature Management Outdoors](#10-water-temperature-management-outdoors)
   - [The Outdoor Heat Problem](#the-outdoor-heat-problem)
@@ -44,9 +44,6 @@
   - [EC Monitoring Protocol](#ec-monitoring-protocol)
 - [13. Full Water Change Protocol](#13-full-water-change-protocol)
   - [Step-by-Step Reservoir Change](#step-by-step-reservoir-change)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. Why Starting Water Quality Matters
 
@@ -185,6 +182,9 @@ Hard water causes the same problems as in NFT (pH creep, scale, excess Ca/Mg) bu
   Strategy 5 — End-of-season acid soak:
   Soak clay pebbles in pH 4.0–4.5 water for 24h to dissolve calcium carbonate.
   Follow with thorough rinsing and standard pH re-conditioning.
+  If the pebbles were bleached, rinse until there is no bleach smell BEFORE
+  the acid soak. Bleach plus acid releases chlorine gas. Wear gloves and eye
+  protection, and work outdoors.
 ```
 
 
@@ -331,11 +331,15 @@ flowchart TD
   5. Rinse with distilled water before each measurement
   6. Return to storage solution after use
 
-  Calibrate: weekly during active growing season
+  Check: dip in pH 7.0 buffer weekly during the growing season
+  Calibrate: full two-point calibration monthly, or sooner if the weekly
+             check is off by more than 0.1
   Replace electrode: every 12–18 months (or when calibration drifts >0.3 pH)
 
   E&F NOTE: Test reservoir pH AND media pH separately.
-  Media pH test: press the probe 2 in (5 cm) into moist LECA immediately after a flood.
+  Media pH test: immediately after a flood, draw solution from a sampling
+  tube in the LECA, or catch the first drain-back water, and test it in a cup.
+  NEVER push the glass pH probe into LECA. The pebbles crack the bulb.
   Media pH often reads 0.2–0.5 higher than the reservoir. The working window is still 5.8–6.2.
 ```
 
@@ -369,12 +373,15 @@ This is unique to media-based systems. Your management routine should include bo
   Test 1 — RESERVOIR (daily):
   ─ Dip probe directly into reservoir
   ─ This is your nutrient solution concentration
-  ─ Target: crop-specific EC range (see Guide 02, Section 4)
+  ─ Target: one tank EC set by the crop combination (Guide 02, Section 4,
+    "Tank EC by Crop Combination")
 
   Test 2 — MEDIA EC (weekly):
   ─ Immediately after a flood (media fully wet)
-  ─ Push the EC probe 2 in (5 cm) into the LECA
-  ─ Read while the probe is in wet media
+  ─ Draw a sample from a sampling tube set in the LECA (a 1 in / 25 mm
+    perforated pipe pushed to the table floor), or catch the first
+    drain-back water as the table empties
+  ─ Read the sample in a cup. Do not push a probe into the LECA
   ─ Compare with the reservoir
 
   INTERPRETING MEDIA EC:
@@ -396,16 +403,22 @@ This is unique to media-based systems. Your management routine should include bo
 **pH Down (Acid)** — most commonly **phosphoric acid (H₃PO₄)**, sold as pH Down or pH Minus.
 
 ```
-  Concentration: Typically 25–81% solution — corrosive; dilute before skin contact.
+  Concentration: Typically 75–85% phosphoric acid in hydroponic pH Down (some
+  brands sell 25%). Corrosive.
 
   Safe use:
   ─ Wear gloves, eye protection, and a dust mask. Phosphoric acid is in the same PPE rule as the dry salts (Guide 02)
   ─ Always add acid TO WATER, never water to acid
-  ─ Start with about 1 ml per 1 US gal (3.8 L), stir, wait 30 seconds, remeasure
+  ─ Start at 0.1–0.25 ml per US gal (0.03–0.07 ml/L), or pre-dilute 1:10 in
+    water. For the 45 US gal (170 L) tank that is about 5–11 ml. Stir, wait
+    5 minutes, remeasure, repeat
+  ─ NEVER mix pH Down with bleach. Bleach plus acid releases chlorine gas.
+    Store bleach in its own container, not open in the acid box
   ─ Rinse skin immediately if it gets on you
   ─ Store the bottle in a latched box, away from children and pets
 
-  Citric acid: natural, safe, used by organic growers — gentler and less corrosive.
+  Citric acid: used by organic growers — gentler and less corrosive, but
+  still an acid: never near bleach.
   Not recommended for E&F: citric acid can feed bacterial growth in warm reservoirs.
 ```
 
@@ -416,7 +429,7 @@ This is unique to media-based systems. Your management routine should include bo
 
   Safe use:
   ─ Wear gloves, eye protection, and a dust mask. Potassium hydroxide is caustic
-  ─ Add about 1 ml per 1 US gal (3.8 L), stir, remeasure
+  ─ Start at about 0.25 ml per US gal (0.07 ml/L), stir, wait 5 minutes, remeasure
   ─ Store upright, in the same latched box as the acid and the dry salts, away from children and pets
   ─ Rinse skin immediately if it gets on you
 
@@ -431,8 +444,10 @@ This is unique to media-based systems. Your management routine should include bo
 
   1. Mix complete nutrient solution first (nutrients change pH significantly)
   2. Measure pH
-  3. pH > 6.5: add pH Down 1ml at a time, stir, wait 30 seconds, remeasure
-  4. pH < 5.5: add pH Up 1ml at a time, stir, wait 30 seconds, remeasure
+  3. pH above 6.2: add pH Down at 0.1–0.25 ml per US gal (about 5–11 ml
+     for the 45 US gal tank), or pre-dilute 1:10. Stir, wait 5 minutes,
+     remeasure
+  4. pH below 5.8: add pH Up the same way, a small dose at a time
   5. Repeat until within target range
   6. Final check after 5 minutes
   7. Run first flood cycle — then test media pH immediately after flood
@@ -515,7 +530,7 @@ Algae requires two things: **light** and **nutrients**. Your reservoir and flood
 
 **Consequences in E&F:**
 - Algae mat on clay pebble surface can block air exchange into the media
-- Algae in overflow fittings partially blocks the drain — flood levels rise unexpectedly
+- Algae in overflow fittings partially blocks the standpipe — flood levels rise unexpectedly
 - Algae in the reservoir depletes dissolved oxygen at night, stressing roots during the overnight period between flood cycles
 
 ### Prevention Checklist
@@ -578,10 +593,10 @@ The most important water management practice unique to E&F is **monitoring and m
   Day and timing: Any day, immediately after a flood cycle ends
 
   Step 1: Test RESERVOIR EC → record value
-  Step 2: Push the EC probe 2 in (5 cm) into the LECA in several places
-          (at least 3 spots: near the inlet, middle of the table, near that table's drain)
-          Record each value
-  Step 3: Calculate average media EC
+  Step 2: Draw a sample from each table's sampling tube (or catch the first
+          drain-back water from each table). Test each in a cup.
+          Do not push a probe into the LECA. Record each value
+  Step 3: Compare each table with the reservoir
 
   DECISION TABLE:
   ────────────────────────────────────────────────────────────────────
@@ -616,11 +631,17 @@ The most important water management practice unique to E&F is **monitoring and m
   ─ Siphon hose or small submersible utility pump
   ─ Bucket for old solution disposal
   ─ Scrub brush / sponge / microfiber cloth
-  ─ 10% bleach solution (1 part bleach : 9 parts water)
+  ─ Bleach diluted to the sanitizing rate on the product label
+    (often about 1 part bleach : 9 parts water for a hard-surface soak)
   ─ Fresh water supply (tap, RO, or rainwater)
   ─ Nutrient concentrates and pH adjustment chemicals
   ─ Calibrated EC and pH meters
-  ─ Gloves and eye protection
+  ─ Gloves and eye protection (bleach and acid splash both)
+
+  SAFETY: NEVER mix bleach with acid (pH Down), hydrogen peroxide,
+  vinegar, or ammonia cleaners. Bleach plus acid releases chlorine gas.
+  Rinse the bleach out until there is no smell before any pH Down or
+  acid goes into the same tank. Work in open air.
 
   STEPS:
   1.  Turn off the pump (prevent dry-running during drain)
@@ -628,19 +649,25 @@ The most important water management practice unique to E&F is **monitoring and m
   3.  Siphon or pump out all old nutrient solution
   4.  Wipe interior walls and floor of reservoir with a cloth
       ─ Remove biofilm, algae patches, and mineral deposits
-  5.  Add about 0.5–0.8 US gal (2–3 L) of 10% bleach solution, swirl to coat all surfaces
+  5.  Add about 0.5–0.8 US gal (2–3 L) of the label-rate bleach solution, swirl to coat all surfaces
   6.  Leave 10–15 minutes (sterilization contact time)
-  7.  Drain bleach solution completely
+  7.  Drain bleach solution completely. Pour it down a house drain (sanitary
+      sewer), not onto soil or into a storm drain
   8.  Triple rinse: fill with fresh water, slosh, drain — repeat 3 times
-      (No bleach residue must remain — it kills plant roots and beneficial microbes)
+      until there is no bleach smell
+      (No bleach residue must remain — it kills plant roots and beneficial
+      microbes, and it gasses if acid follows it)
   9.  Clean pump filter/strainer — remove accumulated debris
   10. Inspect all fittings and drain lines — clear any partial blockages
   11. If this is also a media flush day (see Guide 02, Section 10):
       ─ Fill reservoir with plain pH-adjusted water
-      ─ Run 3–4 flood cycles before adding nutrients
+      ─ Run 3–4 short floods, each only until the overflow starts,
+        45–60 minutes apart, before adding nutrients
       ─ Drain reservoir after flush cycles
-  12. Refill reservoir with fresh source water
-  13. Add nutrients (Masterblend or Flora Series) to target EC
+  12. Refill reservoir with fresh source water to 45 US gal (170 L). Never
+      below the 40 US gal (151 L) minimum line with the tables drained
+  13. Add nutrients (Masterblend or Flora Series) to the tank EC for the
+      crop combination
   14. Adjust pH to 5.8–6.2
   15. Verify final EC and pH before restarting pump
   16. Restart pump — confirm flow reaching all tables

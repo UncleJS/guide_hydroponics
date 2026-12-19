@@ -18,11 +18,11 @@
   - [A5: SOLUTION TURNS BROWN, GREEN, OR SLIMY](#a5-solution-turns-brown-green-or-slimy)
 - [SECTION B: Plant Problems](#section-b-plant-problems)
   - [B1: YELLOWING LEAVES](#b1-yellowing-leaves)
-  - [B2: BROWN OR CRISPY LEAF EDGES / TIP BURN](#b2-brown-or-crispy-leaf-edges-tip-burn)
+  - [B2: BROWN OR CRISPY LEAF EDGES / TIP BURN](#b2-brown-or-crispy-leaf-edges--tip-burn)
   - [B3: WILTING](#b3-wilting)
   - [B4: STUNTED GROWTH](#b4-stunted-growth)
-  - [B5: BOLTING (PREMATURE FLOWERING — GREENS/HERBS)](#b5-bolting-premature-flowering-greensherbs)
-  - [B6: BLOSSOM DROP (TOMATOES / PEPPERS)](#b6-blossom-drop-tomatoes-peppers)
+  - [B5: BOLTING (PREMATURE FLOWERING — GREENS/HERBS)](#b5-bolting-premature-flowering--greensherbs)
+  - [B6: BLOSSOM DROP (TOMATOES / PEPPERS)](#b6-blossom-drop-tomatoes--peppers)
   - [B7: PURPLE LEAVES](#b7-purple-leaves)
   - [B8: WHITE CRUSTY DEPOSITS ON CHANNELS OR NET POTS](#b8-white-crusty-deposits-on-channels-or-net-pots)
 - [SECTION C: System and Equipment Problems](#section-c-system-and-equipment-problems)
@@ -33,15 +33,12 @@
   - [C5: FITTINGS LEAKING](#c5-fittings-leaking)
 - [SECTION D: Multiple Simultaneous Symptoms](#section-d-multiple-simultaneous-symptoms)
   - [Key Principle](#key-principle)
-  - [D1: Yellowing + Wilting (Multiple Plants)](#d1-yellowing-wilting-multiple-plants)
-  - [D2: Brown Leaf Edges + Stunted Growth](#d2-brown-leaf-edges-stunted-growth)
-  - [D3: Yellowing + Stunted Growth + Brown Edges (The Triad)](#d3-yellowing-stunted-growth-brown-edges-the-triad)
+  - [D1: Yellowing + Wilting (Multiple Plants)](#d1-yellowing--wilting-multiple-plants)
+  - [D2: Brown Leaf Edges + Stunted Growth](#d2-brown-leaf-edges--stunted-growth)
+  - [D3: Yellowing + Stunted Growth + Brown Edges (The Triad)](#d3-yellowing--stunted-growth--brown-edges-the-triad)
   - [D4: Multiple Plants Affected Simultaneously vs One Plant](#d4-multiple-plants-affected-simultaneously-vs-one-plant)
   - [D5: Rapid Onset (Problem Appeared Overnight or Within Hours)](#d5-rapid-onset-problem-appeared-overnight-or-within-hours)
 - [SECTION E: Master Decision Flowchart](#section-e-master-decision-flowchart)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## How to Use This Guide
 
@@ -81,7 +78,7 @@ Find your symptom in the relevant section. Follow the decision tree to identify 
      Bicarbonate (HCO₃⁻) in tap water buffers the solution back up after you add pH Down.
      Sign: You need large amounts of pH Down to hold pH at target.
      FIX: (a) Add more pH Down as needed — hard water just requires more. 
-          (b) Use RO or rainwater (lower bicarbonate, holds pH better).
+          (b) Use RO water (lower bicarbonate, holds pH better). Not untreated rainwater: the greens are eaten raw (Guide 03).
           (c) Acidify tap water before using for top-ups.
 
   3. UNCONDITIONED ROCKWOOL OR CLAY PEBBLES
@@ -176,8 +173,10 @@ Find your symptom in the relevant section. Follow the decision tree to identify 
   1. TOPPING UP WITH NUTRIENT SOLUTION INSTEAD OF PLAIN WATER
      If you add nutrient solution for top-ups (instead of plain pH water),
      EC accumulates as water evaporates but nutrients stay.
-     FIX: TOP UP WITH PLAIN pH-ADJUSTED WATER ONLY. Nutrients don't evaporate —
-          only water does. Adding more nutrients on top-up spikes EC.
+     FIX: Choose the top-up by the reading. If EC is at or above target, top up
+          with plain water, pH-adjusted to 5.8–6.2. Only if EC is below target
+          does the top-up get nutrient stock. Nutrients don't evaporate — only
+          water does, so a full-strength top-up on a rising tank spikes EC.
 
   2. SALT ACCUMULATION (solution is old)
      As plants absorb water, the remaining nutrient solution becomes more concentrated.
@@ -187,7 +186,7 @@ Find your symptom in the relevant section. Follow the decision tree to identify 
 
   3. HARD WATER TOP-UPS
      Hard tap water adds minerals each time you top up.
-     FIX: Use RO or rainwater for top-ups.
+     FIX: Use RO water for top-ups (not untreated rainwater for raw-eaten greens).
 ```
 
 ---
@@ -265,7 +264,7 @@ flowchart TD
     New --> S[Uniform pale yellow in newest growth<br/>Sulfur deficiency<br/>FIX: Rare with Masterblend, check EC,<br/>may need Epsom salt]
 
     All --> Pythium[Root rot Pythium<br/>roots cannot supply nutrients<br/>FIX: Inspect roots, see Guide 07]
-    All --> pHOut[pH severely out of range<br/>below 4.5 or above 8.0<br/>FIX: Urgent pH correction,<br/>change reservoir solution]
+    All --> pHOut[pH severely out of range<br/>below 5.0 or above 7.0<br/>FIX: Urgent pH correction,<br/>change reservoir solution]
     All --> PumpFail[Pump failure<br/>plants starving from no nutrient flow<br/>FIX: Restore pump immediately]
 ```
 
@@ -313,9 +312,9 @@ flowchart TD
 flowchart TD
     Start([Plants wilting])
 
-    Start --> Overnight{Overnight wilting only?<br/>Plants wilt in morning}
-    Overnight -->|Recovers by evening| Normal[NORMAL — temporary heat stress<br/>No action needed]
-    Overnight -->|Stays wilted all day| Pump
+    Start --> When{When do they wilt?}
+    When -->|Afternoon only, recovers by evening| Normal[NORMAL — afternoon heat stress<br/>Shade if it happens daily]
+    When -->|Already wilted in the morning,<br/>or does not recover| Pump
 
     Start --> Pump{Is the pump running?}
     Pump -->|NO| PumpFix[Pump failure<br/>See Section C1<br/>Restore flow immediately]
@@ -335,7 +334,7 @@ flowchart TD
 
     Wind{Windy and hot outside?}
     Wind -->|YES| Transpiration[Transpiration exceeding uptake<br/>Consider windbreak, shade cloth]
-    Wind -->|NO| Unusual[Check unusual causes:<br/>Root mat blocking channel flow<br/>Blocked inlet tube<br/>pH extremely out of range below 4.5]
+    Wind -->|NO| Unusual[Check unusual causes:<br/>Root mat blocking channel flow<br/>Blocked inlet tube<br/>pH severely out of range,<br/>below 5.0 or above 7.0]
 ```
 
 ---
@@ -354,9 +353,9 @@ flowchart TD
     FIX: Add nutrients to reach target EC.
 
   STEP 3: Check pH
-  - pH above 7.0: nutrient lockout of iron, manganese, zinc
+  - pH above 7.0 (severe): lockout of iron, manganese, zinc, phosphorus
     FIX: Lower pH to 5.8–6.2.
-  - pH below 5.0: nutrient lockout of Ca, Mg, and others
+  - pH below 5.0 (severe): lockout of Ca, Mg, and others
     FIX: Raise pH.
 
   STEP 4: Check temperature
@@ -455,8 +454,10 @@ flowchart TD
   CAUSE 1 — Phosphorus deficiency
   Phosphorus is involved in energy transfer (ATP). Deficiency causes purple/red
   pigmentation (anthocyanins) as sugars accumulate in leaves.
-  Most common cause: pH below 5.5 (P locks out in acidic conditions) or pH above 7.0.
-  FIX: Check pH — if below 5.5, raise to 5.8–6.2. P availability improves immediately.
+  Most common cause: pH too HIGH. Above about 6.5, phosphorus binds with calcium
+  and drops out of solution; above 7.0 it is badly locked out. Cold roots also
+  cut P uptake.
+  FIX: Check pH — if above 6.2, lower it to 5.8–6.2. P availability improves within days.
 
   CAUSE 2 — Cold stress
   Air below 50°F (10°C) causes anthocyanin accumulation — the same purple appearance.
@@ -488,7 +489,7 @@ flowchart TD
      dissolves calcium carbonate deposits)
   3. Rinse thoroughly with plain water after vinegar treatment
   4. Reduce salt buildup: do more frequent full reservoir changes (every 7 vs 14 days)
-  5. Use lower-mineral source water (RO or rainwater reduces scaling)
+  5. Use lower-mineral source water (RO water reduces scaling; untreated rainwater only for a fruiting-only tank)
 ```
 
 
@@ -521,7 +522,7 @@ flowchart TD
   NO (completely silent) → MECHANICAL FAILURE or POWER ISSUE
   - Test pump in a bucket of plain water
   - If silent: that motor has failed. Replace it. Keep a spare greens pump and a spare
-    fruiting pump. A basic spare is about $15 (R270) at the 3 October 2026 planning rate ($1 = R18).
+    fruiting pump. A basic spare is about $15 (R270) at the 2026-10-03 planning rate ($1 = R18).
 
   STEP 3: Pump runs but flow is weak?
   - CHECK FILTER SPONGE: if clogged, reduces flow dramatically
@@ -621,9 +622,11 @@ flowchart TD
 
   LONGER FIXES:
   6. Bury a tank up to about one-third of its depth if the site allows it
-  7. An inline aquarium chiller is about $60–$150 (R1,080–R2,700) at the
-     3 October 2026 planning rate ($1 = R18). Fit it on that loop's return,
-     before the water falls back into its own tank. Summer afternoons at this
+  7. An inline aquarium chiller, about 1/10 hp, is about $300–$500 (R5,400–R9,000)
+     at the 2026-10-03 planning rate ($1 = R18). It needs pumped, pressurized
+     flow through it: a gravity return will not push water through the coil.
+     Run it on its own small pump from the tank and back (a side loop), sized
+     to the chiller's flow rating. Summer afternoons at this
      site run 90–100°F (32–38°C) in June–August (SA: December–February).
      Do not turn either NFT pump off to "rest" it in the heat. Both run 24 hours.
 ```
@@ -679,7 +682,7 @@ Multiple symptoms appearing **simultaneously across multiple plants** almost alw
                              Remove plants or hand-water them before any peroxide flush.
   3. Which tank is hot?   → Above 77°F (25°C): heat stress and low dissolved oxygen.
                              Shade that tank. Black body, white exterior.
-  4. pH in range?         → Below 4.5 or above 7.5: severe lockout.
+  4. pH in range?         → Below 5.0 or above 7.0: severe lockout.
                              Several elements drop out together.
   5. EC high for THAT tank? → Greens above 1.8 mS/cm, or CH4 above its fruiting
                              ceiling (3.5 tomato, 3.0 pepper): osmotic stress.
@@ -722,7 +725,7 @@ Multiple symptoms appearing **simultaneously across multiple plants** almost alw
      → Inspect roots immediately. Brown and slimy means Pythium. See [Guide 07 — Pests and Disease](07-pests-and-disease.md).
         Do not flush 3% H₂O₂ through a live crop.
 
-  2. pH SEVERELY OUT OF RANGE — below 4.5 or above 8.0.
+  2. pH SEVERELY OUT OF RANGE — below 5.0 or above 7.0.
      → Most nutrients become unavailable. Fix pH, do full reservoir change.
 
   3. PUMP FAILURE (partial) — flow reduced but not stopped.
