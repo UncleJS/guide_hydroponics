@@ -16,12 +16,12 @@ Reservoir volumes, temperatures, and prices follow [Design Constants](../design-
   - [Why Source EC Matters](#why-source-ec-matters)
   - [Interpreting Your Local Water Report](#interpreting-your-local-water-report)
 - [3. Tap Water: Chlorine, Chloramine, and Hardness](#3-tap-water-chlorine-chloramine-and-hardness)
-  - [Chlorine vs Chloramine — Critical Difference](#chlorine-vs-chloramine-critical-difference)
+  - [Chlorine vs Chloramine — Critical Difference](#chlorine-vs-chloramine--critical-difference)
   - [How to Identify Which Your Water Uses](#how-to-identify-which-your-water-uses)
   - [Chloramine Removal](#chloramine-removal)
   - [Hard Water Management](#hard-water-management)
 - [4. Well Water Issues](#4-well-water-issues)
-- [5. Reverse Osmosis (RO) — When It's Worth It](#5-reverse-osmosis-ro-when-its-worth-it)
+- [5. Reverse Osmosis (RO) — When It's Worth It](#5-reverse-osmosis-ro--when-its-worth-it)
   - [What RO Does](#what-ro-does)
   - [Pros and Cons](#pros-and-cons)
   - [Is RO Worth It for This System?](#is-ro-worth-it-for-this-system)
@@ -32,7 +32,7 @@ Reservoir volumes, temperatures, and prices follow [Design Constants](../design-
   - [Legality Note](#legality-note)
   - [Using Rainwater in the System](#using-rainwater-in-the-system)
 - [7. pH Testing Methods Compared](#7-ph-testing-methods-compared)
-  - [pH Drops / Test Kits (Liquid)](#ph-drops-test-kits-liquid)
+  - [pH Drops / Test Kits (Liquid)](#ph-drops--test-kits-liquid)
   - [pH Test Strips](#ph-test-strips)
   - [Digital pH Meters (Recommended)](#digital-ph-meters-recommended)
   - [Calibrating a pH Meter](#calibrating-a-ph-meter)
@@ -40,7 +40,7 @@ Reservoir volumes, temperatures, and prices follow [Design Constants](../design-
   - [EC Meter Types](#ec-meter-types)
   - [Calibration](#calibration)
   - [Temperature Compensation](#temperature-compensation)
-- [9. pH Up and pH Down — Safe Handling](#9-ph-up-and-ph-down-safe-handling)
+- [9. pH Up and pH Down — Safe Handling](#9-ph-up-and-ph-down--safe-handling)
   - [pH Down (Acid)](#ph-down-acid)
   - [pH Up (Base)](#ph-up-base)
   - [pH Adjustment Protocol](#ph-adjustment-protocol)
@@ -54,9 +54,6 @@ Reservoir volumes, temperatures, and prices follow [Design Constants](../design-
   - [Minimum Volume per Plant Site](#minimum-volume-per-plant-site)
 - [13. Full Water Change Protocol](#13-full-water-change-protocol)
   - [Step-by-Step Reservoir Change](#step-by-step-reservoir-change)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. Why Starting Water Quality Matters
 
@@ -246,7 +243,7 @@ Reverse osmosis forces water through a semi-permeable membrane that removes 95�
 
 ### RO Setup for This System
 
-A countertop or under-sink RO unit with a storage tank of 2.6–5.3 US gal (10–20 L) covers the two NFT reservoirs: the greens tank is 20 US gal (76 L) and changes every 7 days, and the fruiting tank is 10 US gal (38 L) and changes every 5–7 days. You do not fill both on the same hour unless you choose to.
+A countertop or under-sink RO unit (50–75 US gal (190–280 L) a day) covers the two NFT reservoirs: the greens tank is 20 US gal (76 L) and changes every 7 days, and the fruiting tank is 10 US gal (38 L) and changes every 5–7 days. The unit's own 2.6–5.3 US gal (10–20 L) pressure tank is too small to fill the greens tank in one go. Run the RO outlet into a covered 20–30 US gal (76–114 L) holding drum the day before a change, or fill the reservoir slowly straight from the RO line. You do not fill both on the same hour unless you choose to.
 
 - Fill reservoir with RO water
 - Add nutrients from scratch (EC starts at ~0.0)
@@ -295,6 +292,7 @@ In the inland mid-USA worked climate, domestic rainwater collection is generally
 - Test pH (usually 5.5–6.5 — may need little or no adjustment)
 - Test EC (should be <0.1 mS/cm — excellent baseline)
 - If collected from a roof, filter through a fine mesh before use
+- **Food safety:** roof runoff carries bird and rodent droppings, and *E. coli* in a solution can enter lettuce through the roots, where washing cannot reach it. Do not put untreated roof rainwater in the greens tank. Use it in the fruiting (CH4) tank only, or treat it first (first-flush diverter, 5 micron filter, UV). See [Harvest and Food Safety — Rainwater risk](../shared/03-harvest-and-food-safety.md#rainwater-risk)
 - Mix with tap water if you run low during dry periods
 
 
@@ -425,7 +423,13 @@ Most commonly: **Phosphoric acid (H₃PO₄)** — sold as pH Down or pH Minus
   Safe use:
   - Wear gloves and eye protection
   - Always add to WATER, never water to acid
-  - Start with small doses: 1 ml per 1 US gal (3.8 L), stir, measure, repeat
+  - Start small: 0.1–0.25 ml per 1 US gal (0.03–0.07 ml/L), or pre-dilute
+    1:10 in water first. Stir, wait 5 minutes, measure, repeat
+    (20 US gal greens tank: start with 2–5 ml of concentrate)
+  - NEVER mix with bleach, hydrogen peroxide, vinegar, or ammonia cleaners.
+    Bleach plus acid releases chlorine gas. Rinse bleach out of any tank
+    until there is no smell before pH Down touches it. Store bleach in its
+    own container, not open in the same box as acid
   - Rinse skin immediately if contact occurs
 
   Other pH down options:
@@ -447,7 +451,7 @@ Most commonly: **Potassium hydroxide (KOH)** — sold as pH Up or pH Plus
   Safe use:
   - Wear gloves and eye protection
   - Very caustic — corrosive to skin and eyes
-  - Add small drops only: 1 ml per 1 US gal (3.8 L), stir, measure, repeat
+  - Start small: 0.1–0.25 ml per 1 US gal (0.03–0.07 ml/L), stir, wait 5 minutes, measure, repeat
   - Store upright in a cool, dark place
   - Rinse skin immediately if contact occurs
 
@@ -462,8 +466,10 @@ Most commonly: **Potassium hydroxide (KOH)** — sold as pH Up or pH Plus
 
   1. Mix nutrient solution first (nutrients affect pH)
   2. Measure pH
-  3. If pH > 6.5: add pH Down 1ml at a time, stir, wait 30 seconds, remeasure
-  4. If pH < 5.5: add pH Up 1ml at a time, stir, wait 30 seconds, remeasure
+  3. If pH is above 6.2: add pH Down at 0.1–0.25 ml per US gal (pre-diluted
+     1:10 is easier to control), stir, wait 5 minutes, remeasure
+  4. If pH is below 5.8: add pH Up in the same small steps, stir, wait
+     5 minutes, remeasure
   5. Repeat until target achieved
   6. Final check after 5 minutes (pH can drift slightly after initial adjustment)
 
@@ -518,8 +524,10 @@ The aim is **64–72°F (18–22°C)** in both tanks.
   Replace them daily in peak summer. This buys time. It is not a
   substitute for shade and the white exterior.
 
-  STRATEGY 5 — AQUARIUM CHILLER, about $50–$200 (R900–R3,600):
-  An inline chiller holds a set temperature.
+  STRATEGY 5 — AQUARIUM CHILLER, about $300–$500 (R5,400–R9,000):
+  An inline chiller (about 1/10 hp) holds a set temperature. It needs
+  pumped flow through it, on its own small pump from the tank and back.
+  A gravity return will not push water through the coil.
   Consider it when shade, the white exterior, and insulation cannot
   keep the solution at or below 77°F (25°C).
 ```
@@ -646,7 +654,9 @@ If algae is already present:
   - Pump-out pump or siphon hose
   - Bucket for old solution
   - Scrub brush or sponge
-  - 10% bleach (1 part bleach to 9 parts water) OR 3% hydrogen peroxide
+  - Bleach at the dilution on the product label OR 3% hydrogen peroxide.
+    Never both, and never bleach with pH Down, vinegar, or ammonia
+    cleaners: bleach plus acid releases chlorine gas
   - Fresh water
   - Nutrient salts and pH adjustment for THAT tank's recipe
   - Calibrated EC and pH meters
@@ -660,12 +670,14 @@ If algae is already present:
   3. Lift that pump out of the reservoir so it cannot run dry
   4. Siphon or pump out the old solution
   5. Wipe the interior. Remove biofilm and sediment
-  6. Add 0.5–0.8 US gal (2–3 L) of 10% bleach, or use the peroxide dose
+  6. Add 0.5–0.8 US gal (2–3 L) of label-dilution bleach, or use the peroxide dose
      in Section 11. Swirl to coat the walls
   7. Leave 10–15 minutes of contact time. Plants are already out
-  8. Drain and triple-rinse. No bleach smell may remain
+  8. Drain to the sanitary sewer (house drain), not to soil or a storm
+     drain. Triple-rinse. No bleach smell may remain before any pH Down
+     goes in
   9. Clean or replace the pump sponge. Clear the return inlet
-  10. Refill with fresh source water, RO water, or rainwater
+  10. Refill with fresh source water or RO water (rainwater only if treated; see Using Rainwater in the System)
   11. Add nutrients for this tank and set pH to 5.8–6.2
   12. Confirm EC is inside this tank's target before the pump starts
   13. Restart the pump, confirm flow, then put the plants back

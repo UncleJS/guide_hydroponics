@@ -11,9 +11,9 @@ The worked climate, DLI bands, and shade rule follow [Design Constants](../desig
 ## Table of Contents
 
 - [1. The Language of Plant Light](#1-the-language-of-plant-light)
-  - [PAR — Photosynthetically Active Radiation](#par-photosynthetically-active-radiation)
-  - [PPFD — Photosynthetic Photon Flux Density](#ppfd-photosynthetic-photon-flux-density)
-  - [DLI — Daily Light Integral](#dli-daily-light-integral)
+  - [PAR — Photosynthetically Active Radiation](#par--photosynthetically-active-radiation)
+  - [PPFD — Photosynthetic Photon Flux Density](#ppfd--photosynthetic-photon-flux-density)
+  - [DLI — Daily Light Integral](#dli--daily-light-integral)
 - [2. DLI Targets by Crop](#2-dli-targets-by-crop)
   - [Seasonal DLI in the Worked Climate](#seasonal-dli-in-the-worked-climate)
 - [3. Minimum Sun Hours Per Crop](#3-minimum-sun-hours-per-crop)
@@ -30,21 +30,18 @@ The worked climate, DLI bands, and shade rule follow [Design Constants](../desig
   - [Crop Categories](#crop-categories)
   - [Implications for Your System](#implications-for-your-system)
 - [8. Seasonal Light Strategy](#8-seasonal-light-strategy)
-  - [Spring (March–May; SA: September–November) — Establishment](#spring-marchmay-sa-septembernovember-establishment)
-  - [Summer (June–August; SA: December–February) — Peak Light and Heat](#summer-juneaugust-sa-decemberfebruary-peak-light-and-heat)
-  - [Fall (September–October; SA: March–April) — Second Season](#fall-septemberoctober-sa-marchapril-second-season)
-  - [Winter (November–February; SA: May–August) — Shutdown](#winter-novemberfebruary-sa-mayaugust-shutdown)
+  - [Spring (March–May; SA: September–November) — Establishment](#spring-marchmay-sa-septembernovember--establishment)
+  - [Summer (June–August; SA: December–February) — Peak Light and Heat](#summer-juneaugust-sa-decemberfebruary--peak-light-and-heat)
+  - [Fall (September–October; SA: March–April) — Second Season](#fall-septemberoctober-sa-marchapril--second-season)
+  - [Winter (November–February; SA: May–August) — Shutdown](#winter-novemberfebruary-sa-mayaugust--shutdown)
 - [9. Supplemental Lighting for Season Extension](#9-supplemental-lighting-for-season-extension)
   - [When It Makes Sense](#when-it-makes-sense)
   - [Options](#options)
   - [Target PPFD for Supplemental Lighting](#target-ppfd-for-supplemental-lighting)
-  - [Wattage & Hanging Height Per Channel](#wattage-hanging-height-per-channel)
+  - [Wattage & Hanging Height Per Channel](#wattage--hanging-height-per-channel)
   - [Photoperiod Recommendations](#photoperiod-recommendations)
   - [Cost-Benefit Summary](#cost-benefit-summary)
 - [10. Microgreens Lighting (Zone B)](#10-microgreens-lighting-zone-b)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. The Language of Plant Light
 
@@ -208,7 +205,7 @@ While DLI is more accurate, a simple sun hours estimate works for practical plan
 | Strawberries | 6–8 hours |
 | Radishes/carrots | 6–8 hours |
 
-> **Site selection rule:** The worked build faces **south (SA: north)** and wants unobstructed sky in that direction for at least 8 hours. The site is 13 ft × 10 ft (4.0 m × 3.0 m). Avoid shade from buildings, walls, or large trees between 10am and 4pm. The wind break sits on the north edge (SA: the south edge), about 12 in (30 cm) clear of the frame.
+> **Site selection rule:** The worked build faces **south (SA: north)** and wants unobstructed sky in that direction for at least 8 hours. The site is 13 ft × 10 ft (4.0 m × 3.0 m). Avoid shade from buildings, walls, or large trees between 10:00 and 16:00. The wind break sits on the north edge (SA: the south edge), about 12 in (30 cm) clear of the frame.
 
 
 ---
@@ -220,7 +217,7 @@ While DLI is more accurate, a simple sun hours estimate works for practical plan
 
 ### Southern Exposure (Northern Hemisphere)
 
-In the worked climate the sun moves from east to west across the southern sky. Face the long axis **south**. Keep the south, southeast, and southwest open from 10am to 4pm. A South African site faces **north** instead, and the open sky is the north, northeast, and northwest. The wind break stays on the poleward edge: north in the worked example, south in South Africa.
+In the worked climate the sun moves from east to west across the southern sky. Face the long axis **south**. Keep the south, southeast, and southwest open from 10:00 to 16:00. A South African site faces **north** instead, and the open sky is the north, northeast, and northwest. The wind break stays on the poleward edge: north in the worked example, south in South Africa.
 
 ```mermaid
 flowchart TD
@@ -241,17 +238,17 @@ flowchart TD
 ### Obstruction Mapping
 
 Walk your site at:
-- **9am** (spring equinox): Note what is in shadow
-- **12pm**: Note what is in shadow
-- **3pm**: Note what is in shadow
+- **09:00** (spring equinox): Note what is in shadow
+- **12:00**: Note what is in shadow
+- **15:00**: Note what is in shadow
 
-If your site is in shadow at 12pm due to a building or tall fence, you either need to move the system or accept reduced yields.
+If your site is in shadow at 12:00 due to a building or tall fence, you either need to move the system or accept reduced yields.
 
-**Height rule of thumb:** A wall or fence at a distance D from the system casts a shadow about **D × (1/tan(sun altitude))**. At about **38°N**:
+**Height rule of thumb:** A wall or fence of height H casts a shadow about **H ÷ tan(sun altitude)** long, measured out from its base. If that length is greater than the distance from the fence to the bed, the bed is in shade. At about **38°N**, for a 6 ft (1.8 m) fence:
 
-- Summer noon (June), sun altitude is about 75°. Shadow length is about **0.26 × D**. A 6 ft (1.8 m) fence set 10 ft (3.0 m) to the south throws a shadow of roughly 2.6 ft (0.8 m), which a south-facing bed can clear.
-- Equinox noon, altitude is about 52°. Shadow length is about **0.8 × D**.
-- Winter noon (December), altitude is about 29°. Shadow length is about **1.8 × D**. A fence 10 ft (3.0 m) away throws a shadow near 18 ft (5.5 m). That is one reason outdoor NFT is shut down December–February (SA: June–August), not a reason to squeeze the summer bed against a tall south wall.
+- Summer noon (June), sun altitude is about 75°. Shadow length is about **0.27 × H**, about **1.6 ft (0.5 m)**. A bed 10 ft (3.0 m) north of the fence is in full sun.
+- Equinox noon, altitude is about 52°. Shadow length is about **0.8 × H**, about 4.7 ft (1.4 m).
+- Winter noon (December), altitude is about 29°. Shadow length is about **1.8 × H**, about **10.8 ft (3.3 m)**. The same bed 10 ft (3.0 m) away is now in shade at noon. That is one reason outdoor NFT is shut down December–February (SA: June–August), not a reason to squeeze the summer bed against a tall south wall.
 
 In South Africa, mirror the diagram: the low winter sun is to the north, so the wall you measure is on the north side of a north-facing bed.
 
@@ -286,12 +283,12 @@ Shade cloth reduces PPFD to a level that maximizes photosynthesis without heat s
 ```mermaid
 block-beta
   columns 1
-  cloth["40% shade cloth<br/>4 corner posts, 4 ft tall, outside the channel frame"]
+  cloth["40% shade cloth<br/>4 corner posts, 7 ft tall, outside the channel frame"]
   gap["12-20 in air gap<br/>clearance above plant tops, for airflow"]
   channels["NFT CHANNELS — ZONE A"]
 ```
 
-Install 4 posts at the corners of Zone A, about 4 ft (1.2 m) tall, which is taller than the channel posts (36 in / 91 cm at the high end). Stretch 40% shade cloth over the top and secure it with clips or wire. Leave 12–20 in (30–50 cm) between the cloth and the plant tops so air can move. The cloth rolls up and stores. Bamboo or conduit is enough for the shade frame. These posts are not the channel-support posts.
+Install 4 posts at the corners of Zone A, **7 ft (2.13 m)** above grade. The channel posts are 36 in (91 cm) at the high end and greens grow about 12–18 in (30–46 cm) above the channel, so 7 ft leaves the 12–20 in (30–51 cm) air gap over CH1–CH3. Stretch 40% shade cloth over the top and secure it with clips or wire. CH4 tomatoes and peppers grow taller: keep CH4 outside the cloth (it is the heat-tolerant loop), or top the plants 12 in (30 cm) below the cloth. Leave 12–20 in (30–51 cm) between the cloth and the plant tops so air can move. The cloth rolls up and stores. Bamboo or conduit is enough for the shade frame. These posts are not the channel-support posts.
 
 ### When to Deploy and Remove
 
@@ -348,8 +345,8 @@ Many plants respond to the **length of the dark period** (night length) rather t
 
 | Category | What Triggers It | Crops |
 |----------|-----------------|-------|
-| **Short-day plants** | Flower when nights are LONG (late summer/fall) | Strawberries, some basil varieties, Cannabis |
-| **Long-day plants** | Flower when nights are SHORT (summer) | Spinach, lettuce, cilantro, dill |
+| **Short-day plants** | Flower when nights are LONG (late summer/fall) | June-bearing strawberries, chrysanthemum |
+| **Long-day plants** | Flower when nights are SHORT (summer) | Spinach, lettuce, cilantro, dill. Basil also flowers sooner in long, hot days: pinch the tips |
 | **Day-neutral plants** | Flower regardless of day length | Cherry tomatoes, most peppers, mint, kale |
 
 ### Implications for Your System
@@ -383,8 +380,9 @@ Many plants respond to the **length of the dark period** (night length) rather t
   Action:
   - Last frost for planning is April 15 (SA: October 15)
   - Germinate indoors in March (SA: September) while nights are still cold
-  - Transplant greens and herbs from mid-April (SA: mid-October),
-    after that frost date
+  - Transplant greens and cool herbs from mid-April (SA: mid-October),
+    after that frost date. Basil, tomato, and pepper wait until
+    early–mid May (SA: early–mid November)
   - No shade cloth yet
   - Fleece on a late frost night. This is plant cover, not a pump timer.
     Both NFT pumps stay on 24 hours a day
@@ -402,7 +400,11 @@ Many plants respond to the **length of the dark period** (night length) rather t
   - CH4 (tomato or pepper) is the heat-tolerant fruiting loop, on its
     own tank and its own EC
   - Kale and mint on CH3 tolerate the heat better than spinach and lettuce
-  - Succession-sow lettuce every 2–3 weeks if you keep CH1 going
+  - Succession-sow lettuce every 2–3 weeks if you keep CH1 going.
+    Lettuce seed goes dormant above about 80°F (27°C): sow it somewhere
+    cool, or in the evening, through July (SA: January)
+  - Mid-August (SA: mid-February): sow the fall round of lettuce,
+    spinach, and herbs
   - Both reservoirs stay shaded: black body, white exterior
   - Strawberries stay on CH3 in the greens tank (EC 0.8–1.8 mS/cm).
     Do not raise them to a tomato EC
@@ -414,11 +416,12 @@ Many plants respond to the **length of the dark period** (night length) rather t
   Light: back in the spring/fall band, 25–35 mol/m²/day, with less heat
   Action:
   - Roll shade off unless a late spike holds highs above 85°F (29°C)
-  - Sow a second round of lettuce, spinach, and herbs
+  - Transplant the mid-August (SA: mid-February) sowing of lettuce,
+    spinach, and herbs
   - Finish tomatoes and peppers before the first frost, about
     October 20 (SA: April 20). The outdoor season ends mid-October
     (SA: mid-April)
-  - Nights heading below 50°F (10°C): frost fleece on the plants
+  - Nights heading below 40°F (4°C): frost fleece on the plants
   - Microgreens can continue through October (SA: April) with some
     cold tolerance. They still use pH 5.8–6.2 water
 ```
@@ -447,7 +450,7 @@ Many plants respond to the **length of the dark period** (night length) rather t
 
 ## 9. Supplemental Lighting for Season Extension
 
-Outdoor NFT stops for December–February (SA: June–August). Supplemental light is for a sheltered corner or an indoor microgreen shelf, not for keeping the outdoor channels running through a 0–15°F (−18 to −9°C) night.
+Outdoor NFT stops for December–February (SA: June–August). Supplemental light is an optional off-season extra for a sheltered corner or a few microgreen trays indoors in winter. It is not part of Zone B, which is an outdoor shelf with no light in the BOM, and it is not for keeping the outdoor channels running through a 0–15°F (−18 to −9°C) night.
 
 ### When It Makes Sense
 
@@ -545,7 +548,8 @@ Outdoor NFT stops for December–February (SA: June–August). Supplemental ligh
   FOR MICROGREENS (YES — excellent ROI):
     LED grow strips: $20–$60 (R360–R1,080)
     Electricity: negligible (10–30 W)
-    Enables year-round microgreens production indoors.
+    Optional off-season extra: a few trays indoors in winter.
+    Zone B itself is an outdoor shelf with no light.
     → Pays for itself in 2–4 weeks of production.
 
   FOR FRUITING CROPS (NO — not cost-effective):

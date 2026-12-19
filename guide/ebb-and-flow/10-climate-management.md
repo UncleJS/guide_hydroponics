@@ -9,39 +9,36 @@
 
 ## Table of Contents
 
-- [1. Why Climate Matters Differently in Ebb & Flow](#1-why-climate-matters-differently-in-ebb-flow)
-- [2. Temperature — The Critical Variable](#2-temperature-the-critical-variable)
+- [1. Why Climate Matters Differently in Ebb & Flow](#1-why-climate-matters-differently-in-ebb--flow)
+- [2. Temperature — The Critical Variable](#2-temperature--the-critical-variable)
   - [Solution Temperature Targets](#solution-temperature-targets)
   - [How E&F Tables Respond to Temperature Differently from NFT](#how-ef-tables-respond-to-temperature-differently-from-nft)
-  - [Reservoir Thermal Profile — 45 US gal Under-Table](#reservoir-thermal-profile-45-us-gal-under-table)
-- [3. Managing Heat — Summer Strategies](#3-managing-heat-summer-strategies)
+  - [Reservoir Thermal Profile — 45 US gal Under-Table](#reservoir-thermal-profile--45-us-gal-under-table)
+- [3. Managing Heat — Summer Strategies](#3-managing-heat--summer-strategies)
   - [Shade Cloth for Flood Tables](#shade-cloth-for-flood-tables)
   - [Reservoir Cooling Strategies](#reservoir-cooling-strategies)
   - [Flood Cycle Adjustments for Heat](#flood-cycle-adjustments-for-heat)
-- [4. Managing Cold — Frost Protection](#4-managing-cold-frost-protection)
+- [4. Managing Cold — Frost Protection](#4-managing-cold--frost-protection)
   - [Frost Risk Assessment](#frost-risk-assessment)
   - [Protection Measures](#protection-measures)
-  - [Reservoir Freeze Risk — 45 US gal Thermal Mass](#reservoir-freeze-risk-45-us-gal-thermal-mass)
-- [5. Wind — The Often-Overlooked Factor](#5-wind-the-often-overlooked-factor)
-  - [Wind Effects on Ebb & Flow Specifically](#wind-effects-on-ebb-flow-specifically)
+  - [Reservoir Freeze Risk — 45 US gal Thermal Mass](#reservoir-freeze-risk--45-us-gal-thermal-mass)
+- [5. Wind — The Often-Overlooked Factor](#5-wind--the-often-overlooked-factor)
+  - [Wind Effects on Ebb & Flow Specifically](#wind-effects-on-ebb--flow-specifically)
   - [Windbreak Options](#windbreak-options)
-- [6. Rain — A Unique Challenge for Open Flood Tables](#6-rain-a-unique-challenge-for-open-flood-tables)
+- [6. Rain — A Unique Challenge for Open Flood Tables](#6-rain--a-unique-challenge-for-open-flood-tables)
   - [Rain Dilution Mechanisms](#rain-dilution-mechanisms)
   - [Rain Management Strategies](#rain-management-strategies)
-- [7. Seasonal Calendar — Inland Mid-USA, about 38°N](#7-seasonal-calendar-inland-mid-usa-about-38n)
-  - [Spring — March through May (SA: September through November)](#spring-march-through-may-sa-september-through-november)
-  - [Summer — June through August (SA: December through February)](#summer-june-through-august-sa-december-through-february)
-  - [Fall — September through October (SA: March through April)](#fall-september-through-october-sa-march-through-april)
-  - [Winter — November through February (SA: May through August)](#winter-november-through-february-sa-may-through-august)
+- [7. Seasonal Calendar — Inland Mid-USA, about 38°N](#7-seasonal-calendar--inland-mid-usa-about-38n)
+  - [Spring — March through May (SA: September through November)](#spring--march-through-may-sa-september-through-november)
+  - [Summer — June through August (SA: December through February)](#summer--june-through-august-sa-december-through-february)
+  - [Fall — September through October (SA: March through April)](#fall--september-through-october-sa-march-through-april)
+  - [Winter — November through February (SA: May through August)](#winter--november-through-february-sa-may-through-august)
 - [8. Flood Cycle Frequency by Season and Temperature](#8-flood-cycle-frequency-by-season-and-temperature)
 - [9. EC and pH Management by Season](#9-ec-and-ph-management-by-season)
 - [10. Emergency Action Plans](#10-emergency-action-plans)
-  - [Heatwave Protocol (afternoons holding above 85°F / 29°C)](#heatwave-protocol-afternoons-holding-above-85f-29c)
-  - [Frost Warning Protocol (forecast below 37°F / 3°C)](#frost-warning-protocol-forecast-below-37f-3c)
-  - [Storm Protocol (Heavy Rain + Wind)](#storm-protocol-heavy-rain-wind)
-
-
-[↑ Back to TOC](#table-of-contents)
+  - [Heatwave Protocol (afternoons holding above 85°F / 29°C)](#heatwave-protocol-afternoons-holding-above-85f--29c)
+  - [Frost Warning Protocol (forecast below 37°F / 3°C)](#frost-warning-protocol-forecast-below-37f--3c)
+  - [Storm Protocol (Heavy Rain + Wind)](#storm-protocol-heavy-rain--wind)
 
 ## 1. Why Climate Matters Differently in Ebb & Flow
 
@@ -302,16 +299,20 @@ Wind has a disproportionately large impact on outdoor Ebb & Flow compared to NFT
   WIND IMPACT ON E&F — QUANTIFIED EXAMPLE:
 
   Still day (3 mph / 5 km/h), 72°F (22°C):
-  → Evaporation from two tables (about 16 sq ft / 1.5 m²): ~0.4 US gal (1.5 L)/day
-  → Total daily water loss: about 1–2 US gal (4–7 L)
+  → Evaporation from three tables (about 24 sq ft / 2.2 m²): ~0.6 US gal (2.3 L)/day
+  → Total daily water loss: about 1–2 US gal (4–8 L)
 
   Moderate wind (15 mph / 25 km/h), 72°F (22°C):
-  → Evaporation from the tables: about 1–1.3 US gal (4–5 L)/day
-  → Total daily water loss: about 3–4 US gal (11–15 L)
+  → Evaporation from the tables: about 1.5–2 US gal (6–8 L)/day
+  → Total daily water loss: about 3–5 US gal (11–19 L)
 
   Strong wind (30 mph / 50 km/h), 72°F (22°C):
-  → Evaporation from the tables: about 2–2.5 US gal (8–10 L)/day
-  → Total daily water loss: about 5–7 US gal (18–25 L)
+  → Evaporation from the tables: about 3–3.5 US gal (11–13 L)/day
+  → Total daily water loss: about 5–8 US gal (19–30 L)
+
+  For comparison, a calm 90–100°F (32–38°C) June–August day (SA:
+  December–February) loses 2–5 US gal (8–19 L). Keep the tank at or above
+  the 40 US gal (151 L) line with the tables drained.
 
   ACTION: On windy days, top up more often and watch EC.
   If the crop is fruiting, keep 4 floods and shorten them.
@@ -348,14 +349,16 @@ flowchart TD
     RAIN --> T1["Table 1, 4 ft x 2 ft<br/>Collects about 5 US gal (19 L)"]
     RAIN --> T2["Table 2, 4 ft x 2 ft<br/>Collects about 5 US gal (19 L)"]
     RAIN --> T3["Table 3, 4 ft x 2 ft<br/>Collects about 5 US gal (19 L)"]
-    T1 --> DRAIN["About 15 US gal (57 L) returns<br/>through the 1 in drains"]
+    T1 --> DRAIN["About 15 US gal (57 L) drains back<br/>down the 1 in fill/drain lines"]
     T2 --> DRAIN
     T3 --> DRAIN
     DRAIN --> DILUTE["45 US gal (170 L) reservoir<br/>receives near-zero-EC water<br/>EC can fall by about a quarter"]
     DILUTE --> ECCRASH["If EC was 1.5 mS/cm<br/>it can land near 1.1 mS/cm"]
 ```
 
-An inch of rain is a real EC event on these open tables. Two inches (50 mm) dilutes the tank further.
+An inch of rain is a real EC event on these open tables. Two inches (5 cm) adds about 30 US gal (114 L): more than the headroom above a 45 US gal (170 L) working level, so without an overflow the tank spills over its rim (or, with tables drained, overfills).
+
+**Tank overflow (fit this at build time):** fit a 1 in (25 mm) bulkhead overflow near the top of the reservoir, piped to ground well away from the tank and the tables. It caps the level and sends excess rain out of the yard instead of over the lid. Rain that leaves by the overflow takes some nutrient with it, so re-check EC after every heavy rain. The alternative is a rain cover over the tables (Strategies 2 and 3 below).
 
 ### Rain Management Strategies
 
@@ -396,7 +399,7 @@ Install permanent covers over roughly 60% of the table surface (particularly ove
 
 **Flood cycle adjustment after heavy rain:**
 
-After a heavy rain, the tables may already be at flood depth. Let them drain through the 1 in (25 mm) fittings before the next pump cycle. Skip the next flood if more than ⅜ in (10 mm) fell in an hour. Do not add a flood to "make up" for the skipped one, and do not go to 5 floods the next day.
+After a heavy rain, rain sitting in the beds drains back down the 1 in (25 mm) fill/drain lines into the tank. Let the beds empty and check the tank level before the next pump cycle. Skip the next flood if more than ⅜ in (10 mm) fell in an hour. Do not add a flood to "make up" for the skipped one, and do not go to 5 floods the next day.
 
 
 ---
@@ -523,14 +526,26 @@ Four floods a day is the ceiling. A fifth flood is not a heat strategy and not a
 ```
   EC TARGETS BY SEASON:
 
-  Season          Leafy Greens/Herbs  Fruiting Crops    Note
+  One reservoir feeds all three tables, so the tank runs ONE EC.
+  Peak-season numbers come from the tank EC by crop combination
+  (Guide 02; design-constants.md):
+    Tomato with pepper/eggplant        2.5–3.0
+    Pepper/eggplant, no tomato         2.0–2.5
+    Cucumber/zucchini                  2.0–2.4
+    Tomato with cucumber/zucchini      2.2–2.5 (compromise)
+    All leafy                          1.2–1.8
+  A leafy crop on Table 3 with a fruiting crop only when the tank is at or
+  below 2.0 (lettuce at or below 1.8).
+
+  Season          All-leafy tank      Fruiting tank       Note
   ──────────────────────────────────────────────────────────────────────
-  Spring          1.0–1.4             1.4–2.0           Young plants: keep low
-  Early Summer    1.2–1.6             2.0–2.8           Increasing demand
-  Peak Summer     1.4–1.8             2.5–3.5           Peak growth; watch EC
-                                                         spikes from evaporation
-  Late Summer     1.2–1.6             2.0–2.5           Slowing growth
-  Fall          1.0–1.4             1.4–2.0           Cool weather = lower demand
+  Spring          1.2–1.4             1.6–2.0             Young plants: keep low
+  Early Summer    1.4–1.6             2.0 up to the       Increasing demand
+                                      combination target
+  Peak Summer     1.4–1.8             Combination target  Peak growth; watch EC
+                                      (top of range 3.0)  spikes from evaporation
+  Late Summer     1.2–1.6             2.0–2.5             Slowing growth
+  Fall            1.2–1.4             1.6–2.0             Cool weather = lower demand
   ──────────────────────────────────────────────────────────────────────
   NOTE: In hot weather, EC tends to spike upward from evaporation.
   Your management is primarily DILUTION (adding water) rather than raising EC.
@@ -633,9 +648,12 @@ Four floods a day is the ceiling. A fifth flood is not a heat strategy and not a
      skip the next pump cycle. Do not switch the season to 1 flood a day.
 
   DURING STORM:
-  □ If very heavy rain: consider turning pump OFF temporarily
-     Rain alone may flood tables to overflow level → no pump needed during downpour
-  □ Monitor overflow fittings — heavy debris in rain can block overflow
+  □ If very heavy rain: consider turning pump OFF temporarily — rain is
+     already wetting the beds, and it drains back to the tank
+  □ Watch the tank level. 2 in (5 cm) of rain on three open tables adds
+     about 30 US gal (114 L). The 1 in (25 mm) tank overflow to ground must
+     be clear; without one, bail the tank down to its working level
+  □ Monitor table overflow fittings — heavy debris in rain can block overflow
 
   POST-STORM:
   □ Test EC — expect significant drop if heavy rain entered tables

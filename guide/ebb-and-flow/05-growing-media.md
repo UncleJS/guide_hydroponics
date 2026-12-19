@@ -9,27 +9,27 @@
 
 ## Table of Contents
 
-- [1. Why Ebb & Flow Needs Substantial Media](#1-why-ebb-flow-needs-substantial-media)
-- [2. Clay Pebbles (LECA) — The Primary E&F Media](#2-clay-pebbles-leca-the-primary-ef-media)
+- [1. Why Ebb & Flow Needs Substantial Media](#1-why-ebb--flow-needs-substantial-media)
+- [2. Clay Pebbles (LECA) — The Primary E&F Media](#2-clay-pebbles-leca--the-primary-ef-media)
   - [What LECA Is](#what-leca-is)
-  - [Why LECA Is Ideal for Ebb & Flow](#why-leca-is-ideal-for-ebb-flow)
+  - [Why LECA Is Ideal for Ebb & Flow](#why-leca-is-ideal-for-ebb--flow)
   - [Properties at a Glance](#properties-at-a-glance)
-- [3. Clay Pebble Preparation — Critical Step](#3-clay-pebble-preparation-critical-step)
+- [3. Clay Pebble Preparation — Critical Step](#3-clay-pebble-preparation--critical-step)
   - [The Rinse and Pre-Soak Protocol](#the-rinse-and-pre-soak-protocol)
   - [What Happens If You Skip This](#what-happens-if-you-skip-this)
 - [4. Media Depth in Flood Tables](#4-media-depth-in-flood-tables)
   - [Depth and Planting in This Build](#depth-and-planting-in-this-build)
   - [How This Depth Fills](#how-this-depth-fills)
-- [5. Coco Coir Use in Ebb & Flow](#5-coco-coir-use-in-ebb-flow)
+- [5. Coco Coir Use in Ebb & Flow](#5-coco-coir-use-in-ebb--flow)
   - [Where Coco Coir Works in E&F](#where-coco-coir-works-in-ef)
   - [Where Coco Coir Does NOT Work in E&F](#where-coco-coir-does-not-work-in-ef)
   - [Flood Frequency Adjustment with Coco](#flood-frequency-adjustment-with-coco)
 - [6. Rockwool Cubes for Germination and Seedlings](#6-rockwool-cubes-for-germination-and-seedlings)
   - [Rockwool Properties](#rockwool-properties)
-  - [pH Conditioning — Mandatory](#ph-conditioning-mandatory)
+  - [pH Conditioning — Mandatory](#ph-conditioning--mandatory)
   - [Germination Protocol](#germination-protocol)
-- [7. Perlite — Limited Use in E&F Flood Tables](#7-perlite-limited-use-in-ef-flood-tables)
-- [8. Vermiculite — Zone C Grow Bags Only](#8-vermiculite-zone-c-grow-bags-only)
+- [7. Perlite — Limited Use in E&F Flood Tables](#7-perlite--limited-use-in-ef-flood-tables)
+- [8. Vermiculite — Zone C Grow Bags Only](#8-vermiculite--zone-c-grow-bags-only)
 - [9. What NOT to Use in Flood Tables](#9-what-not-to-use-in-flood-tables)
 - [10. Germination Methods: Side-by-Side Comparison](#10-germination-methods-side-by-side-comparison)
   - [Paper Towel Method](#paper-towel-method)
@@ -45,9 +45,6 @@
   - [Full Sterilization Protocol](#full-sterilization-protocol)
   - [Assessment Before Reuse](#assessment-before-reuse)
 - [13. Quick Reference: Media Selection Guide](#13-quick-reference-media-selection-guide)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. Why Ebb & Flow Needs Substantial Media
 
@@ -125,14 +122,16 @@ LECA's behavior during the flood-and-drain cycle is nearly perfect for E&F:
 ```
   LECA BEHAVIOR DURING THE FLOOD/DRAIN CYCLE:
 
-  FLOOD PHASE (pump on, 15–20 minutes):
+  FLOOD PHASE (pump on: 9–12 minutes to fill, then 15–30 minutes
+  counted from when the overflow starts running):
   ─ Water rises through LECA column from below
   ─ LECA absorbs water rapidly — porous structure fills within minutes
   ─ Air displaced upward as water rises
   ─ Roots submerged in nutrient solution — nutrient uptake occurs
 
-  DRAIN PHASE (pump off, first 5–10 minutes):
-  ─ Free water drains rapidly through LECA pore spaces
+  DRAIN PHASE (pump off; the table is empty within 20 minutes):
+  ─ Free water drains back down the 1 in fill/drain line, through the pump
+  ─ Most of it leaves in the first 5–10 minutes
   ─ LECA drains FAST — much faster than coco or soil
   ─ Negative pressure pulls fresh air into media from above
   ─ Root zone re-oxygenated immediately
@@ -154,7 +153,7 @@ The speed of LECA's drainage is its most important property for E&F. Media that 
 | pH (raw) | ~7.0–8.0 (alkaline surface — must be pre-treated) |
 | pH (after preparation) | ~6.5–7.0 |
 | Reusable | Yes — indefinite lifespan with correct sterilization |
-| Drainage speed | Excellent — free drainage within 5 minutes |
+| Drainage speed | Excellent — the media itself sheds water in minutes. The table empties within 20 minutes, limited by the fill/drain line |
 | Water retention | Moderate (internal pores hold moisture; surface dries) |
 | Root aeration | Excellent — air gaps between pebbles |
 | Structural support | Very good — heavy plants stable in LECA |
@@ -196,10 +195,12 @@ Raw LECA from the bag has two problems that must be addressed before it goes int
     Rinse under running water, turning/agitating pebbles continuously
     Continue until water runs CLEAR (not milky or orange-brown)
     This takes 3–5 full bucket changes for new LECA
-    Do NOT skip this — clay dust will clog the 1 in (25 mm) drain
+    Do NOT skip this — clay dust will clog the 1 in (25 mm) fill/drain line
 
   STEP 2 — FIRST SOAK (pH buffering):
-    Fill the tub with water adjusted to pH 5.8 (use pH Down).
+    Fill the tub with water adjusted to pH 5.8 (use pH Down: start at
+    0.1–0.25 ml per US gal / 0.03–0.07 ml/L, or pre-dilute 1:10; stir,
+    wait 5 minutes, measure, repeat). Gloves and eye protection on.
     The acceptable soak band is 5.5–6.0. This build uses 5.8 every time.
     Submerge pebbles completely — weigh down if they float
     Soak for 12 hours minimum, 24 hours preferred
@@ -261,8 +262,10 @@ This build uses **one depth on every table: 5 in (13 cm)**. Table 1 is not the l
   Bulk LECA:           25 US gal (95 L) per table
   Flood level:         about 3/4 in (2 cm) below the LECA surface
   Standpipe:           about 4 1/4 in (11 cm) above the table floor
-  Overflow:            1 1/2 in (40 mm), one per table
-  Drain:               1 in (25 mm), one per table
+  Overflow:            1 1/2 in (40 mm), one per table. Sets the flood
+                       height and returns excess. It does not empty the bed
+  Fill/drain:          1 in (25 mm), one per table. The pump fills up it;
+                       the bed drains back down it when the pump stops
 
   TABLE 1 — one indeterminate tomato, or one cucumber
   Net pot:             3–4 in (75–100 mm)
@@ -282,14 +285,16 @@ This build uses **one depth on every table: 5 in (13 cm)**. Table 1 is not the l
 
 ### How This Depth Fills
 
-The pump is 250 US gph (950 L/h), about 35 W. Pore space in LECA is about 40%, so each table holds roughly 10 US gal (38 L) of water at full flood.
+The pump is 250 US gph (950 L/h), about 35 W. Pore space in LECA is about 40–50%, so each table holds roughly 8.5–10.6 US gal (32–40 L) of water at full flood, and the three tables together hold 26–32 US gal (98–121 L).
 
 | Item | Value |
 |------|-------|
 | Bulk LECA | 25 US gal (95 L) per table |
-| Water in the pore space | about 10 US gal (38 L) |
-| Time to move that water at 250 US gph | about 2–3 minutes, plus wetting lag |
-| Flood duration | 15–30 minutes |
+| Water in the pore space | about 8.5–10.6 US gal (32–40 L) per table |
+| Real pump output | about 150–180 US gph (570–680 L/h) at 3–4 ft (0.9–1.2 m) of head, not the 250 on the box |
+| Fill time, all three tables | about 9–12 minutes. Measure it at commissioning |
+| Flood duration | 15–30 minutes, counted from when the overflow starts running, not from pump-on |
+| Drain time | Tables empty within 20 minutes of pump-off |
 
 > **Do not vary the depth to change the flood count.** Vegetative crops get 3 floods a day. Fruiting crops get 4. In a heatwave at 90–100°F (32–38°C), keep 4 floods, shorten them if needed, and use 40% shade. A deeper bed is a different system. This one is 5 in (13 cm).
 
@@ -646,7 +651,7 @@ Signs of salt accumulation:
 - Plants showing nutrient toxicity symptoms (burnt tips, dark green leaves)
 - pH drifting upward despite regular correction
 
-**Preventive flushing:** Every 2–3 weeks during the growing season, run one flood cycle with plain pH-adjusted water (no nutrients). This dissolves surface salt deposits and carries them to the reservoir, where they can be managed through a partial water change.
+**Preventive flushing:** Flush when the media EC test says so (more than 0.5 mS/cm above the reservoir), and at least once a month in the growing season. Use the one protocol in [Guide 02 — Media Flush Protocol](02-nutrient-solution.md#media-flush-protocol): plain pH 5.8 water in the reservoir, short floods to the overflow every 45–60 minutes for 3–4 cycles (or top-water the tables by hand), then dispose of the salty water and refill with fresh solution.
 
 ### Full Sterilization Protocol
 
@@ -674,19 +679,24 @@ After removing a crop — especially after a heavy fruiting crop like tomatoes o
   ─ Remove any remaining root fragments or organic debris
 
   Step 4 — Bleach soak:
-  ─ Prepare a 10% bleach solution (100ml bleach per 1L water)
+  ─ Wear gloves and eye protection. Work outdoors or in a ventilated spot
+  ─ Use the disinfecting dilution on the bleach label, in a tub that
+    holds NO acid, pH Down, hydrogen peroxide, vinegar, or ammonia
+    cleaner. Bleach plus acid releases chlorine gas
   ─ Submerge all LECA completely in bleach solution
   ─ Soak for 30 MINUTES MINIMUM (up to 1 hour for heavily used media)
   ─ Stir/agitate halfway through to ensure even exposure
 
   Step 5 — Triple rinse:
-  ─ Drain bleach solution (do not pour down a sink near your garden — bleach
-    kills beneficial soil organisms)
+  ─ Dispose of the bleach solution to the sanitary sewer (a house drain),
+    not onto soil, the lawn, or a storm drain
   ─ Rinse LECA with clean water × 3
   ─ Between rinses: squeeze and agitate to release bleach from internal pores
   ─ Final rinse water should have no bleach odor
 
   Step 6 — pH re-conditioning soak:
+  ─ Only after the rinse water has no bleach smell. Never add pH Down
+    to a tub or to media that still smells of bleach
   ─ Soak in pH 5.8 water for 12–24 hours (bleach raises surface pH)
   ─ Test soak water pH after soaking — should be 6.0–7.0
   ─ If still above 7.0: repeat pH soak
@@ -695,7 +705,10 @@ After removing a crop — especially after a heavy fruiting crop like tomatoes o
   ─ Spread LECA in sunlight for 1–2 hours minimum (UV kills remaining pathogens)
   ─ Inspect pebbles: discard any that are cracked, significantly degraded,
     or have permanent discoloration (brown staining that won't rinse off)
-  ─ Store dry in a sealed bag or bucket
+  ─ Dry it fully before winter storage: spread it thin for 2–3 dry days
+    until no pebble feels cool or damp. Wet LECA left in a sealed bucket
+    grows mold, and wet pebbles can crack in a freeze
+  ─ Store dry in a sealed bag or bucket, out of frost if you can
 
   Note: Properly sterilized LECA can be reused indefinitely — it is one of
   the most cost-effective aspects of an E&F system over time.
@@ -727,7 +740,7 @@ Before refilling flood tables with previously used LECA:
 | Zone A — Table 1 | One indeterminate tomato or one cucumber | LECA, 5 in (13 cm), 25 US gal (95 L) | Rockwool or Rapid Rooter | 3–4 in (75–100 mm) net pot. 3× vegetative, 4× fruiting |
 | Zone A — Table 2 | Pepper, eggplant (aubergine), or zucchini (courgette), 1–2 plants | LECA, 5 in (13 cm), 25 US gal (95 L) | Rockwool or Rapid Rooter | 3–4 in (75–100 mm) net pots. Same flood ceiling |
 | Zone A — Table 3 | Lettuce, herbs, pak choi, strawberries, or a later fruiting crop | LECA, 5 in (13 cm), 25 US gal (95 L) | Rockwool cubes | 2 in (50 mm) net pots for leafy crops. 3× per day |
-| Zone B | 6 trays, 10 in × 20 in (25 cm × 50 cm), two-tier shelf | Coco, 1–1¼ in (2.5–3 cm) | None | Plain water, pH 5.8–6.2. Optional EC 0.4–0.8 only for sunflower and pea |
+| Zone B | 6 trays, 10 in × 20 in (25 cm × 50 cm), three-tier shelf | Coco, 1–1¼ in (2.5–3 cm) | None | Plain water, pH 5.8–6.2. Optional EC 0.4–0.8 only for sunflower and pea |
 | Zone C | 2 × 5 US gal radish, 1 × 5 US gal beet, 3 × 10 US gal carrot | 60% coco + 30% perlite + 10% vermiculite | None | Fertigation EC ceiling 2.0 mS/cm. Beet (beetroot) does not go higher |
 | Propagation | Germination tray | Rockwool cubes or Rapid Rooter plugs | — | Condition rockwool at pH 5.8 |
 

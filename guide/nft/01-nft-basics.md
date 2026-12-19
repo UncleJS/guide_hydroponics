@@ -23,7 +23,7 @@ Numbers in this guide follow [Design Constants](../design-constants.md). The zon
   - [Laminar vs Turbulent Flow](#laminar-vs-turbulent-flow)
 - [6. Root Zone Oxygenation](#6-root-zone-oxygenation)
 - [7. NFT vs Other Systems Comparison](#7-nft-vs-other-systems-comparison)
-- [8. Why NFT Is Ideal for Leafy Crops — and Why It Fails for Root Veg](#8-why-nft-is-ideal-for-leafy-crops-and-why-it-fails-for-root-veg)
+- [8. Why NFT Is Ideal for Leafy Crops — and Why It Fails for Root Veg](#8-why-nft-is-ideal-for-leafy-crops--and-why-it-fails-for-root-veg)
   - [Ideal for leafy crops because:](#ideal-for-leafy-crops-because)
   - [Poor for root vegetables because:](#poor-for-root-vegetables-because)
 - [9. Pump Runtime: Continuous vs Timed](#9-pump-runtime-continuous-vs-timed)
@@ -36,9 +36,6 @@ Numbers in this guide follow [Design Constants](../design-constants.md). The zon
   - [Pros](#pros)
   - [Cons](#cons)
 - [13. Key Numbers Reference Card](#13-key-numbers-reference-card)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. History and Origin
 
@@ -182,7 +179,7 @@ Flow rate determines how thick the film is and how fast nutrients are replenishe
   ─ Film becomes intermittent, dry spots develop, roots desiccate
 
   0.26–0.53 US gpm / 1–2 L/min (greens target):
-  ─ Continuous thin film, about 1/16–1/8 in (2–4 mm) deep, laminar flow
+  ─ Continuous thin film, about 1/16–1/8 in (1.5–3 mm) deep, laminar flow
   ─ Roots stay moist, air gap maintained
 
   0.8 US gpm / 3 L/min and above (too fast on a greens channel):
@@ -212,7 +209,7 @@ The greens pump feeds three channels. The fruiting pump feeds CH4 alone.
   Do not tee this pump into the 1 in (25 mm) greens manifold.
 ```
 
-**Head pressure note:** Every 3.3 ft (1 m) of vertical lift reduces effective pump output by roughly 20%. If the greens pump must lift solution 3.3 ft (1 m) to the manifold, a 160 US gph (600 L/h) pump may deliver about 125 US gph (480 L/h) at the outlet. The specified 160–210 US gph (600–800 L/h) range is there to cover that lift. The inlet posts are 36 in (91 cm), so measure the actual lift from the pump to the manifold rather than assuming the post height is the whole lift.
+**Head pressure note:** Vertical lift (head) cuts pump output, and small submersibles lose output fast. Check the flow-versus-head curve on the pump box or data sheet; there is no universal percentage. As a rough example, a pump rated 160 US gph (600 L/h) at zero head may deliver only about 100–125 US gph (380–480 L/h) at 3.3 ft (1 m) of lift, and some cheap pumps deliver far less. The specified 160–210 US gph (600–800 L/h) range is there to cover that lift. The inlet posts are 36 in (91 cm), so measure the actual lift from the pump to the manifold rather than assuming the post height is the whole lift.
 
 ### Laminar vs Turbulent Flow
 
@@ -429,7 +426,7 @@ If you later add a fifth greens channel, that is a new design, not a tee onto to
 | Fruiting channel | CH4, 4 in (102 mm) square, 7 holes at 12 in (305 mm) |
 | Total sites | 40 |
 | Greens flow | 0.26–0.53 US gpm (1–2 L/min) per channel |
-| Film depth | About 1/16–1/8 in (2–4 mm) |
+| Film depth | About 1/16–1/8 in (1.5–3 mm) |
 | Greens pump | 160–210 US gph (600–800 L/h), 24 hours a day |
 | Fruiting pump | 50–100 US gph (200–400 L/h), 24 hours a day, own reservoir |
 | Greens reservoir | 20 US gal (76 L), black body, white exterior |

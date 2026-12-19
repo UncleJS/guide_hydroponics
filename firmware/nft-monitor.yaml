@@ -1,0 +1,542 @@
+# Copyright (C) 2026 UncleJS — CC BY-NC-SA 4.0
+#
+# NFT Zone A: two-loop monitor (greens CH1–CH3 + fruiting CH4) for ESPHome.
+# Guide: guide/nft/13-automation.md (Tier 2–4).
+#
+# The two loops never share solution: greens = 20 US gal (76 L) tank with a
+# ~15 W pump; CH4 = 10 US gal (38 L) tank with a ~8 W pump. Both pumps run
+# 24 h. Bare NFT roots dry out in 15–30 min, so "no return flow" is CRITICAL.
+#
+# This node only MONITORS the pumps; it does not switch them. Pump power stays
+# GFCI (SA: 30 mA earth-leakage) -> pump, with nothing in series that can fail
+# open. Tier 4 dosing pumps are 12 V DC peristaltic pumps on a low-voltage
+# relay/MOSFET module; no mains goes into the ESP32 box.
+#
+# Pin map (ESP32 DevKit / esp32dev). No strapping pins (0, 2, 5, 12, 15),
+# no flash pins (6–11).
+#   GPIO36  ADC1 Clamp CT, greens pump (SCT-013-000, 470 Ω burden, 1.65 V bias)
+#   GPIO39  ADC1 Clamp CT, CH4 pump (same circuit)
+#   GPIO32  in   Greens return float (catch cup under CH1–CH3 outlets)
+#   GPIO33  in   CH4 return float (catch cup under CH4 outlet)
+#   GPIO27  1-W  DS18B20 x2 (greens tank, CH4 tank), one 4.7 kΩ pull-up
+#   GPIO16  out  JSN-SR04T greens trigger
+#   GPIO17  in   JSN-SR04T greens echo (5 V echo via 1 kΩ / 2 kΩ divider)
+#   GPIO18  out  JSN-SR04T CH4 trigger
+#   GPIO19  in   JSN-SR04T CH4 echo (5 V echo via 1 kΩ / 2 kΩ divider)
+#   GPIO21  I2C  SDA  -> ADS1115 (0x48) + SHT31 air sensor (0x44)
+#   GPIO22  I2C  SCL
+#   ADS1115 A0 pH greens, A1 EC greens, A2 pH CH4, A3 EC CH4
+#   Tier 4 dosing outputs (12 V peristaltic pumps, 1–5 mL/min). pH only:
+#   GPIO25  out  Doser 1: pH Down, greens
+#   GPIO26  out  Doser 2: NOT CONNECTED, held OFF (future nutrient output;
+#                Stock A and B need separate outputs, see guide 7.3)
+#   GPIO4   out  Doser 3: pH Down, CH4
+#   GPIO13  out  Doser 4: NOT CONNECTED, held OFF (as Doser 2)
+#   Each pH dose is limited on the device: ${max_dose_s} s on, then at least
+#   ${dose_cooldown_min} min before the next dose on that tank, and at most
+#   ${max_doses_day} doses per tank per local day (needs SNTP; until the
+#   clock syncs after a boot the day boundary is unknown).
+#
+# Return-flow floats (fail-safe): each catch cup has a small weep hole, so it
+# empties within a minute when flow stops. The float switch is CLOSED when
+# the cup holds water (= flow OK). No flow, a cut wire or an unplugged
+# connector all read OPEN = HIGH = "No return flow" alarm.
+#
+# Clamp CTs: clamp each SCT-013-000 over the 10x loop of its own AC line
+# splitter (never over a whole two-wire cord). With 10 turns and a 470 Ω
+# burden, 0.10 A at the pump reads about 0.235 V RMS. Calibrate each against
+# a clamp meter. Small pumps at 230 V draw so little (8 W ≈ 0.035 A) that the
+# 10x loop is required, not optional.
+#
+# Needed secrets.yaml keys (keep that file out of git):
+#   wifi_ssid, wifi_password, api_key (32-byte base64; also secures OTA)
+
+substitutions:
+  name: nft-monitor
+  friendly_name: "NFT monitor"
+  # "Pump running" thresholds. 120 V: greens 15 W ≈ 0.125 A, CH4 8 W ≈ 0.067 A.
+  # 230 V (SA): greens ≈ 0.065 A -> use 0.03; CH4 ≈ 0.035 A -> use 0.015.
+  greens_on_amps: "0.06"
+  ch4_on_amps: "0.03"
+  # Ultrasonic geometry: cm from the sensor face to the water at full and at
+  # empty. Mount the head at least 25 cm (10 in) above the full line.
+  greens_full_gap_cm: "25"
+  greens_empty_gap_cm: "65"
+  ch4_full_gap_cm: "25"
+  ch4_empty_gap_cm: "55"
+  # Hard limit for any single dose, seconds. 5 mL/min pump: 30 s ≈ 2.5 mL.
+  max_dose_s: "30"
+  # Minimum gap between doses on one tank, and the daily cap per tank.
+  dose_cooldown_min: "5"
+  max_doses_day: "10"
+  # Local time zone for the daily dose cap. SA: Africa/Johannesburg.
+  timezone: "America/New_York"
+  # Doser module logic. false = active-HIGH MOSFET board (the common case).
+  # true = active-LOW relay module (its channel LED lights with the input
+  # pulled LOW). Commission with the tubing out of the solution (guide 10.2).
+  doser_inverted: "false"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      - logger.log:
+          level: INFO
+          format: "Doser outputs: inverted = ${doser_inverted}; all held OFF at boot"
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  # Do not reboot when Home Assistant is away; keep local monitoring running.
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: ${timezone}
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+ads1115:
+  - address: 0x48
+    id: ads
+
+one_wire:
+  - platform: gpio
+    pin: GPIO27
+
+globals:
+  - id: last_dose_greens      # millis() of the last greens dose, 0 = none
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: last_dose_ch4
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: doses_today_greens
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: doses_today_ch4
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: doses_day             # local day-of-year the counts belong to
+    type: int
+    restore_value: true
+    initial_value: "0"
+
+script:
+  # Each dose: ON, fixed delay, OFF. mode: single ignores repeat requests
+  # while a dose runs, so no automation can hold a pump on. A dose is also
+  # refused with no return flow (debounced alarm or raw float), with the
+  # pump not drawing, within the cooldown, or over the daily cap.
+  # After a reboot the cooldown starts again from boot.
+  - id: dose_phdown_greens
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: |-
+              // Raw float as well: the debounced alarm lags by up to 60 s.
+              if (id(greens_no_flow).state || id(greens_cup_dry).state) return false;
+              if (!id(greens_pump_running).state) return false;
+              if (id(doses_today_greens) >= ${max_doses_day}) return false;
+              return millis() - id(last_dose_greens) >= (uint32_t) ${dose_cooldown_min} * 60000UL;
+          then:
+            - lambda: |-
+                id(last_dose_greens) = millis();
+                id(doses_today_greens) += 1;
+            - switch.turn_on: doser_phdown_greens
+            - delay: ${max_dose_s}s
+            - switch.turn_off: doser_phdown_greens
+          else:
+            - logger.log:
+                level: WARN
+                format: "Greens pH dose refused (no flow, pump stopped, cooldown or daily cap)"
+  - id: dose_phdown_ch4
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: |-
+              if (id(ch4_no_flow).state || id(ch4_cup_dry).state) return false;
+              if (!id(ch4_pump_running).state) return false;
+              if (id(doses_today_ch4) >= ${max_doses_day}) return false;
+              return millis() - id(last_dose_ch4) >= (uint32_t) ${dose_cooldown_min} * 60000UL;
+          then:
+            - lambda: |-
+                id(last_dose_ch4) = millis();
+                id(doses_today_ch4) += 1;
+            - switch.turn_on: doser_phdown_ch4
+            - delay: ${max_dose_s}s
+            - switch.turn_off: doser_phdown_ch4
+          else:
+            - logger.log:
+                level: WARN
+                format: "CH4 pH dose refused (no flow, pump stopped, cooldown or daily cap)"
+
+switch:
+  # Dosing outputs. internal: true so only the scripts above (with their
+  # hard max-on, cooldown and cap) can drive them. Polarity comes from the
+  # doser_inverted substitution (false = active-HIGH MOSFET board).
+  - platform: gpio
+    id: doser_phdown_greens
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: GPIO25
+      inverted: ${doser_inverted}
+  - platform: gpio
+    id: doser_phdown_ch4
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: GPIO4
+      inverted: ${doser_inverted}
+  # Doser 2 and 4: not connected. Held OFF so a module channel wired to
+  # them cannot float on. No script or button drives them.
+  - platform: gpio
+    id: doser2_unused
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: GPIO26
+      inverted: ${doser_inverted}
+  - platform: gpio
+    id: doser4_unused
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: GPIO13
+      inverted: ${doser_inverted}
+
+button:
+  - platform: template
+    name: "Dose pH Down, greens (${max_dose_s} s)"
+    on_press:
+      - script.execute: dose_phdown_greens
+  - platform: template
+    name: "Dose pH Down, CH4 (${max_dose_s} s)"
+    on_press:
+      - script.execute: dose_phdown_ch4
+
+sensor:
+  # ---- Pump current (clamp CTs) ----
+  - platform: adc
+    id: ct_greens_adc
+    pin: GPIO36
+    attenuation: 12db
+    update_interval: never
+  - platform: adc
+    id: ct_ch4_adc
+    pin: GPIO39
+    attenuation: 12db
+    update_interval: never
+  - platform: ct_clamp
+    id: greens_amps
+    name: "Greens pump current"
+    sensor: ct_greens_adc
+    sample_duration: 200ms
+    update_interval: 10s
+    unit_of_measurement: A
+    accuracy_decimals: 3
+    filters:
+      - calibrate_linear:
+          - 0.0 -> 0.0
+          - 0.235 -> 0.10
+  - platform: ct_clamp
+    id: ch4_amps
+    name: "CH4 pump current"
+    sensor: ct_ch4_adc
+    sample_duration: 200ms
+    update_interval: 10s
+    unit_of_measurement: A
+    accuracy_decimals: 3
+    filters:
+      - calibrate_linear:
+          - 0.0 -> 0.0
+          - 0.235 -> 0.10
+
+  # ---- Solution temperature, one probe per tank ----
+  # index works for a first boot; then copy each probe's address from the
+  # log into "address:" so the two probes can never swap.
+  - platform: dallas_temp
+    id: greens_temp
+    name: "Greens solution temperature"
+    index: 0
+    update_interval: 60s
+  - platform: dallas_temp
+    id: ch4_temp
+    name: "CH4 solution temperature"
+    index: 1
+    update_interval: 60s
+
+  # ---- Tank level (JSN-SR04T reports meters; x * 100 = cm) ----
+  - platform: ultrasonic
+    id: greens_gap
+    name: "Greens tank air gap"
+    trigger_pin: GPIO16
+    echo_pin: GPIO17
+    timeout: 3m
+    update_interval: 60s
+    unit_of_measurement: cm
+    accuracy_decimals: 1
+    filters:
+      - lambda: 'return x * 100.0;'
+      - median:
+          window_size: 5
+          send_every: 1
+  - platform: ultrasonic
+    id: ch4_gap
+    name: "CH4 tank air gap"
+    trigger_pin: GPIO18
+    echo_pin: GPIO19
+    timeout: 3m
+    update_interval: 60s
+    unit_of_measurement: cm
+    accuracy_decimals: 1
+    filters:
+      - lambda: 'return x * 100.0;'
+      - median:
+          window_size: 5
+          send_every: 1
+  - platform: template
+    id: greens_level
+    name: "Greens tank level"
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: |-
+      const float full = ${greens_full_gap_cm}, empty = ${greens_empty_gap_cm};
+      float pct = (empty - id(greens_gap).state) / (empty - full) * 100.0f;
+      return clamp(pct, 0.0f, 100.0f);
+  - platform: template
+    id: ch4_level
+    name: "CH4 tank level"
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: |-
+      const float full = ${ch4_full_gap_cm}, empty = ${ch4_empty_gap_cm};
+      float pct = (empty - id(ch4_gap).state) / (empty - full) * 100.0f;
+      return clamp(pct, 0.0f, 100.0f);
+
+  # ---- pH (DFRobot SEN0161-V2 via ADS1115) ----
+  # Two-point calibration in pH 7 and pH 4 buffer. Typical: pH 7 ≈ 1.50 V,
+  # pH 4 ≈ 2.03 V. Replace both voltages with your own buffer readings.
+  - platform: ads1115
+    multiplexer: A0_GND
+    gain: 4.096
+    id: greens_ph
+    name: "Greens pH"
+    update_interval: 30s
+    unit_of_measurement: pH
+    accuracy_decimals: 2
+    filters:
+      - calibrate_linear:
+          - 1.50 -> 7.0
+          - 2.03 -> 4.0
+      - sliding_window_moving_average:
+          window_size: 6
+          send_every: 2
+  - platform: ads1115
+    multiplexer: A2_GND
+    gain: 4.096
+    id: ch4_ph
+    name: "CH4 pH"
+    update_interval: 30s
+    unit_of_measurement: pH
+    accuracy_decimals: 2
+    filters:
+      - calibrate_linear:
+          - 1.50 -> 7.0
+          - 2.03 -> 4.0
+      - sliding_window_moving_average:
+          window_size: 6
+          send_every: 2
+
+  # ---- EC (analog K=1 EC board via ADS1115), raw at solution temperature ----
+  # Two-point calibration: 0 in air, then the 1.413 mS/cm buffer. Replace
+  # 0.70 V with your reading in the buffer.
+  - platform: ads1115
+    multiplexer: A1_GND
+    gain: 4.096
+    id: greens_ec_raw
+    name: "Greens EC (raw)"
+    update_interval: 30s
+    unit_of_measurement: mS/cm
+    accuracy_decimals: 2
+    filters:
+      - calibrate_linear:
+          - 0.0 -> 0.0
+          - 0.70 -> 1.413
+  - platform: ads1115
+    multiplexer: A3_GND
+    gain: 4.096
+    id: ch4_ec_raw
+    name: "CH4 EC (raw)"
+    update_interval: 30s
+    unit_of_measurement: mS/cm
+    accuracy_decimals: 2
+    filters:
+      - calibrate_linear:
+          - 0.0 -> 0.0
+          - 0.70 -> 1.413
+  # Temperature compensation to 25 °C: EC25 = EC / (1 + 0.02 (T − 25)).
+  - platform: template
+    name: "Greens EC25"
+    unit_of_measurement: mS/cm
+    accuracy_decimals: 2
+    update_interval: 30s
+    lambda: |-
+      const float t = id(greens_temp).state;
+      if (isnan(t)) return id(greens_ec_raw).state;
+      return id(greens_ec_raw).state / (1.0f + 0.02f * (t - 25.0f));
+  - platform: template
+    name: "CH4 EC25"
+    unit_of_measurement: mS/cm
+    accuracy_decimals: 2
+    update_interval: 30s
+    lambda: |-
+      const float t = id(ch4_temp).state;
+      if (isnan(t)) return id(ch4_ec_raw).state;
+      return id(ch4_ec_raw).state / (1.0f + 0.02f * (t - 25.0f));
+
+  # ---- Air (SHT31 on the shared I2C bus; no DHT, no extra GPIO) ----
+  - platform: sht3xd
+    address: 0x44
+    temperature:
+      name: "Air temperature"
+    humidity:
+      name: "Air humidity"
+    update_interval: 60s
+
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+
+binary_sensor:
+  # Return flow: float closed (LOW) when the catch cup holds water = OK.
+  # HIGH (open) = no flow, cut wire or unplugged = CRITICAL.
+  - platform: gpio
+    id: greens_no_flow
+    name: "Greens NO RETURN FLOW"
+    device_class: problem
+    pin:
+      number: GPIO32
+      allow_other_uses: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 60s
+      - delayed_off: 5s
+  # Raw (unfiltered) catch-cup float, read by the dose scripts only.
+  - platform: gpio
+    id: greens_cup_dry
+    internal: true
+    pin:
+      number: GPIO32
+      allow_other_uses: true
+      mode:
+        input: true
+        pullup: true
+  - platform: gpio
+    id: ch4_no_flow
+    name: "CH4 NO RETURN FLOW"
+    device_class: problem
+    pin:
+      number: GPIO33
+      allow_other_uses: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 60s
+      - delayed_off: 5s
+  # Raw (unfiltered) catch-cup float, read by the dose scripts only.
+  - platform: gpio
+    id: ch4_cup_dry
+    internal: true
+    pin:
+      number: GPIO33
+      allow_other_uses: true
+      mode:
+        input: true
+        pullup: true
+
+  # Pump draw. "Stopped" with flow also missing = pump failure.
+  - platform: template
+    id: greens_pump_running
+    name: "Greens pump running"
+    device_class: running
+    lambda: 'return id(greens_amps).state > ${greens_on_amps};'
+    filters:
+      - delayed_off: 30s
+  - platform: template
+    id: ch4_pump_running
+    name: "CH4 pump running"
+    device_class: running
+    lambda: 'return id(ch4_amps).state > ${ch4_on_amps};'
+    filters:
+      - delayed_off: 30s
+
+  - platform: status
+    name: "Node online"
+
+text_sensor:
+  # One-line status per loop for dashboards and notifications.
+  - platform: template
+    name: "Greens loop state"
+    update_interval: 15s
+    lambda: |-
+      if (id(greens_no_flow).state && !id(greens_pump_running).state)
+        return {"CRITICAL: pump stopped, no return flow"};
+      if (id(greens_no_flow).state)
+        return {"CRITICAL: pump draws power but no return flow (blockage or leak)"};
+      return {"OK"};
+  - platform: template
+    name: "CH4 loop state"
+    update_interval: 15s
+    lambda: |-
+      if (id(ch4_no_flow).state && !id(ch4_pump_running).state)
+        return {"CRITICAL: pump stopped, no return flow"};
+      if (id(ch4_no_flow).state)
+        return {"CRITICAL: pump draws power but no return flow (blockage or leak)"};
+      return {"OK"};
+
+interval:
+  # Daily dose cap: reset the counts when the local date changes.
+  - interval: 60s
+    then:
+      - lambda: |-
+          auto t = id(sntp_time).now();
+          if (!t.is_valid()) return;
+          if (t.day_of_year != id(doses_day)) {
+            id(doses_day) = t.day_of_year;
+            id(doses_today_greens) = 0;
+            id(doses_today_ch4) = 0;
+          }

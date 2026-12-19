@@ -11,40 +11,37 @@ Channels, EC, bags, and yields follow [Design Constants](../design-constants.md)
 ## Table of Contents
 
 - [How to Use This Guide](#how-to-use-this-guide)
-- [Quick Reference — Zone, Channel & Crop Map](#quick-reference-zone-channel-crop-map)
-- [LEAFY GREENS & HERBS (Zone A — NFT Channels)](#leafy-greens-herbs-zone-a-nft-channels)
-  - [LETTUCE — Butter, Romaine, Loose-Leaf](#lettuce-butter-romaine-loose-leaf)
+- [Quick Reference — Zone, Channel & Crop Map](#quick-reference--zone-channel--crop-map)
+- [LEAFY GREENS & HERBS (Zone A — NFT Channels)](#leafy-greens--herbs-zone-a--nft-channels)
+  - [LETTUCE — Butter, Romaine, Loose-Leaf](#lettuce--butter-romaine-loose-leaf)
   - [SPINACH](#spinach)
   - [KALE](#kale)
-  - [BASIL (Sweet / Thai / Purple)](#basil-sweet-thai-purple)
+  - [BASIL (Sweet / Thai / Purple)](#basil-sweet--thai--purple)
   - [CILANTRO](#cilantro)
   - [MINT](#mint)
   - [CHIVES](#chives)
-  - [PARSLEY (Flat-Leaf / Curly)](#parsley-flat-leaf-curly)
-- [FRUITING CROPS (Zone A — CH4 Only)](#fruiting-crops-zone-a-ch4-only)
+  - [PARSLEY (Flat-Leaf / Curly)](#parsley-flat-leaf--curly)
+- [FRUITING CROPS (Zone A — CH4 Only)](#fruiting-crops-zone-a--ch4-only)
   - [CHERRY TOMATOES](#cherry-tomatoes)
-  - [PEPPERS (Sweet Bell / Chili)](#peppers-sweet-bell-chili)
-- [STRAWBERRIES (Zone A — CH3, Greens Tank)](#strawberries-zone-a-ch3-greens-tank)
+  - [PEPPERS (Sweet Bell / Chili)](#peppers-sweet-bell--chili)
+- [STRAWBERRIES (Zone A — CH3, Greens Tank)](#strawberries-zone-a--ch3-greens-tank)
   - [STRAWBERRIES](#strawberries)
-- [MICROGREENS (Zone B — Tray Station)](#microgreens-zone-b-tray-station)
-  - [MICROGREENS — General Protocol](#microgreens-general-protocol)
-  - [Equipment & Supplies](#equipment-supplies)
+- [MICROGREENS (Zone B — Tray Station)](#microgreens-zone-b--tray-station)
+  - [MICROGREENS — General Protocol](#microgreens--general-protocol)
+  - [Equipment & Supplies](#equipment--supplies)
   - [Individual Crop Profiles](#individual-crop-profiles)
   - [Per-Tray Yield Estimates](#per-tray-yield-estimates)
-  - [Succession Schedule — Staggered Production](#succession-schedule-staggered-production)
+  - [Succession Schedule — Staggered Production](#succession-schedule--staggered-production)
   - [Harvest](#harvest)
   - [Microgreens Troubleshooting](#microgreens-troubleshooting)
-- [ROOT VEGETABLES (Zone C — Grow Bags)](#root-vegetables-zone-c-grow-bags)
+- [ROOT VEGETABLES (Zone C — Grow Bags)](#root-vegetables-zone-c--grow-bags)
   - [RADISHES](#radishes)
   - [CARROTS](#carrots)
   - [BEET (beetroot)](#beet-beetroot)
 - [Crop Rotation and Succession Planning](#crop-rotation-and-succession-planning)
-  - [Zone C — Root Vegetable Succession Planting](#zone-c-root-vegetable-succession-planting)
-  - [Succession Planting Schedule (CH1 — Lettuce Example)](#succession-planting-schedule-ch1-lettuce-example)
+  - [Zone C — Root Vegetable Succession Planting](#zone-c--root-vegetable-succession-planting)
+  - [Succession Planting Schedule (CH1 — Lettuce Example)](#succession-planting-schedule-ch1--lettuce-example)
   - [NFT Channel Rotation Between Seasons](#nft-channel-rotation-between-seasons)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## How to Use This Guide
 
@@ -103,7 +100,10 @@ Each crop entry includes:
 
 **Timeline:**
 ```
-  Germination:    3–7 days at 68°F (20°C), in the dark
+  Germination:    3–7 days at 60–68°F (16–20°C). Lettuce seed needs LIGHT
+                  to germinate: sow on the surface of the cube, press it
+                  in, do not bury it. Above about 80°F (27°C) the seed goes
+                  dormant (thermal dormancy) and will not sprout
   Seedling ready: 10–14 days after germination (2–3 true leaves, roots emerging)
   Transplant → harvest: 21–35 days (loose-leaf) / 35–50 days (head lettuce)
   Total seed-to-harvest: 5–8 weeks
@@ -121,7 +121,7 @@ Each crop entry includes:
 - **Loose-leaf:** Cut outer leaves at ¾–1¼ in (2–3 cm) from the stem base so the plant regrows. Harvest every 5–7 days.
 - **Head lettuce:** Pull entire plant (roots and all) when head is firm. Replace net pot immediately with a new seedling.
 
-**Succession planting:** Start new seeds every 2–3 weeks to maintain continuous supply. Stagger 4–6 plants at different stages at all times.
+**Succession planting:** Start new seeds every 2–3 weeks to maintain continuous supply. Stagger 4–6 plants at different stages at all times. For June–August (SA: December–February) sowings, germinate somewhere below 80°F (27°C), such as indoors or a shaded north wall, or sow in the evening. Hot seed stays dormant.
 
 **Common problems:**
 - **Bolting** (a seed stalk): Triggered by air above 75°F (24°C) and by long days. Use bolt-resistant varieties, or the 40% shade cloth when highs hold above 85°F (29°C). Bolted lettuce is bitter. Harvest as the stalk starts.
@@ -156,7 +156,7 @@ Each crop entry includes:
 
 **Harvest:** Outer leaves cut-and-come-again, or full plant. Responds well to cut-and-come-again.
 
-**Season:** Spring and fall inside the outdoor season. Spinach handles a light frost and bolts fast once air holds above 75°F (24°C). Best windows: March–May (SA: September–November) and September through mid-October (SA: March through mid-April). Do not run the outdoor channels through December–February (SA: June–August).
+**Season:** Spring and fall inside the outdoor season. Spinach handles a light frost and bolts fast once air holds above 75°F (24°C). Best windows: start indoors in March (SA: September), transplant mid-April through May (SA: mid-October through November), and again from a mid-August (SA: mid-February) sowing through mid-October (SA: mid-April). Do not run the outdoor channels through December–February (SA: June–August).
 
 **Common problems:**
 - **Bolting in heat:** Spinach is extremely sensitive to heat and long days. Do not carry it through June–August (SA: December–February) without the 40% shade, and expect it to bolt anyway if highs sit at 90–100°F (32–38°C).
@@ -237,7 +237,7 @@ flowchart TD
     LP1 --> GT
 ```
 
-**Season:** After the last frost, April 15 (SA: October 15), through the warm months, and finished before the first frost on about October 20 (SA: April 20). Damage below 50°F (10°C), death below 41°F (5°C). Start indoors in April (SA: October) and transplant after that frost date.
+**Season:** After the last frost, April 15 (SA: October 15), through the warm months, and finished before the first frost on about October 20 (SA: April 20). Damage below 50°F (10°C), death below 41°F (5°C). Start indoors in April (SA: October) and transplant in early–mid May (SA: early–mid November), once nights hold above 50°F (10°C). The April 15 frost date is too early for basil.
 
 **Common problems:**
 - **Cold damage:** A night below 50°F (10°C) blackens and wilts leaves. Cover the plants, or wait for warmer nights. The pump still runs.
@@ -272,7 +272,7 @@ flowchart TD
 
 **Harvest:** Cut top 1/3 of plant for leaf harvest. Succession planting is essential — cilantro has a short harvestable window before it bolts.
 
-**Season:** Spring and fall are the reliable windows: March–May (SA: September–November) and September to mid-October (SA: March to mid-April). Summer plants need the 40% shade and a bolt-resistant variety (Leisure, Calypso), and they still race to flower in 90–100°F (32–38°C) afternoons.
+**Season:** Spring and fall are the reliable windows: transplant mid-April through May (SA: mid-October through November) from an indoor March (SA: September) start, and again from a mid-August (SA: mid-February) sowing through mid-October (SA: mid-April). Summer plants need the 40% shade and a bolt-resistant variety (Leisure, Calypso), and they still race to flower in 90–100°F (32–38°C) afternoons.
 
 **Uses for bolted plants:** When cilantro bolts, it produces seed sold as coriander. Let one or two plants finish and harvest the dried seed heads.
 
@@ -344,7 +344,7 @@ flowchart TD
 
 **Harvest:** Cut leaves at 2 in (5 cm) above the base. Regrowth takes 2–3 weeks. Low maintenance.
 
-**Season:** Cold-tolerant inside the outdoor season, March through mid-October (SA: September through mid-April). The channels themselves are not run through December–February (SA: June–August).
+**Season:** Cold-tolerant inside the outdoor season, mid-April through mid-October (SA: mid-October through mid-April). Start seed indoors in March (SA: September). The channels themselves are not run through December–February (SA: June–August).
 
 ---
 
@@ -410,8 +410,11 @@ Cherry tomato and pepper share this channel only if you accept one EC. Tomato fr
 
 **Timeline:**
 ```
+  Sow indoors:    mid-March (SA: mid-September)
   Germination:    5–10 days. Needs 72–77°F (22–25°C)
   Seedling ready: 21–28 days
+  Transplant:     early–mid May (SA: early–mid November), once nights
+                  hold above 50°F (10°C)
   First flowers:  5–7 weeks from transplant
   First fruit:    10–14 weeks from seed
   Harvest season: 3–4 months continuous harvest
@@ -428,7 +431,7 @@ Cherry tomato and pepper share this channel only if you accept one EC. Tomato fr
 **Support system:**
 ```mermaid
 flowchart TD
-    POST["6.5 ft post anchored to the channel frame"]
+    POST["6.5 ft post anchored to the channel frame<br/>CH4 sits outside the 7 ft shade cloth, or top the plants 12 in below it"]
     STRING["string / jute twine"]
     STEM["plant stem wound around string"]
     POT["net pot in channel"]
@@ -641,16 +644,15 @@ Microgreens are harvested at the seedling stage (7–14 days) when cotyledons ar
   Run 4–6 trays in rotation, staggered by 3–4 days:
 
   Day 1:  Sow Tray 1 (radish) — blackout
+  Day 3:  Tray 1 → move to light
   Day 4:  Sow Tray 2 (pea shoots) — blackout
-          Tray 1 → move to light
+  Day 6:  Tray 2 → move to light
   Day 7:  Sow Tray 3 (sunflower) — blackout
-          Tray 2 → move to light
-          Tray 1 → harvest (radish, 6–8 day crop)
-  Day 10: Sow Tray 4 (broccoli) — blackout
+  Day 9:  Tray 1 → harvest (radish, 8 days). Clean and resow
           Tray 3 → move to light
-          Tray 2 → harvest (pea shoots, 8–10 day crop)
-  Day 14: Tray 3 → harvest (sunflower, 10–14 day crop)
-          Clean and resow Trays 1 & 2
+  Day 10: Sow Tray 4 (broccoli) — blackout
+  Day 14: Tray 2 → harvest (pea shoots, 10 days). Clean and resow
+  Day 18: Tray 3 → harvest (sunflower, 11 days). Clean and resow
 
   Result: Harvesting every 3–4 days once the rotation is established.
   Ramp up slowly — start with 2 trays and add more as you build confidence.
@@ -667,7 +669,7 @@ After harvest, remove spent root mat from tray, compost, clean tray, and resow.
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | **White fuzzy mold on surface** | Too much moisture + poor airflow during blackout phase | Reduce misting frequency; ensure humidity dome is cracked slightly for airflow; spray with dilute hydrogen peroxide (3%, 1:10 with water) if mold appears |
-| **Leggy, pale, stretched seedlings** | Blackout phase too long, or insufficient light after uncovering | Move to light promptly after 3–4 days; if growing indoors, use a grow light 6–8 in (15–20 cm) above the trays |
+| **Leggy, pale, stretched seedlings** | Blackout phase too long, or insufficient light after uncovering | Move to light promptly after 3–4 days. Zone B is an outdoor shelf: if the shelf sits in shade, move it to brighter light, or swap the tiers so each tray gets time on the top tier |
 | **Uneven germination (patchy tray)** | Uneven seed distribution, dry spots, or old seed | Spread seeds evenly by hand; ensure media is uniformly moist before sowing; test seed viability — old seeds germinate poorly |
 | **Seeds rotting instead of germinating** | Waterlogged media, especially with large seeds (sunflower, pea) | Use drain trays to prevent standing water; pre-soak large seeds but do not submerge media; ensure good drainage |
 | **Bitter or strong off-flavor** | Harvested too late (true leaves well developed) or heat stress | Harvest when cotyledons are fully open and true leaves are still under ⅜ in (1 cm). Keep trays under 77°F (25°C) |
@@ -691,8 +693,8 @@ After harvest, remove spent root mat from tray, compost, clean tray, and resow.
 
 | Parameter | Value |
 |-----------|-------|
-| EC | 1.2–2.0 mS/cm. Ceiling 2.0 |
-| pH | Working window 5.8–6.2 (acceptable 5.5–6.5) |
+| EC | Seedling 0.8–1.0, vegetative 1.2–1.6, root fill 1.6–2.0 mS/cm. Ceiling 2.0 |
+| pH | 6.0–6.5 (Zone C coco mix) |
 | Air Temperature | 50–73°F (10–23°C). Cool-season crop |
 | Light (DLI) | 15–20 mol/m²/day |
 | Min Sun Hours | 6–8 hours |
@@ -705,7 +707,7 @@ After harvest, remove spent root mat from tray, compost, clean tray, and resow.
   Best seasons:  March–May (SA: September–November) and September to mid-October (SA: March to mid-April)
 ```
 
-**Spacing:** 2 in (5 cm) between plants, sown 2–3 in (5–8 cm) deep
+**Spacing:** 2 in (5 cm) between plants, sown ½ in (1–1.5 cm) deep
 
 **Varieties:** Cherry Belle (round, classic), French Breakfast (elongated, mild), Watermelon (pink interior). Daikon is too long for a 5 US gal (19 L) bag. Keep it out of this pair of bags.
 
@@ -726,8 +728,8 @@ After harvest, remove spent root mat from tray, compost, clean tray, and resow.
 
 | Parameter | Value |
 |-----------|-------|
-| EC | 1.0–1.8 mS/cm. Ceiling 2.0 |
-| pH | Working window 5.8–6.2 (acceptable 5.5–6.5) |
+| EC | Seedling 0.8–1.0, vegetative 1.2–1.6, root fill 1.6–2.0 mS/cm. Ceiling 2.0 |
+| pH | 6.0–6.5 (Zone C coco mix) |
 | Air Temperature | 59–77°F (15–25°C), ideal 64–68°F (18–20°C) |
 | Light (DLI) | 15–20 mol/m²/day |
 | Min Sun Hours | 6 hours |
@@ -756,7 +758,7 @@ After harvest, remove spent root mat from tray, compost, clean tray, and resow.
 
 **Fertigation:** As listed in [zones.md](../../zones.md). Water when the top ¾–1¼ in (2–3 cm) of media starts to dry. Keep EC at or below 2.0 mS/cm.
 
-**Harvest:** Check once the shoulder shows. Pull a test root. Chantenay is ready around ½–¾ in (1–2 cm) across. A Nantes, if you grew one, is ready around 1¼–2 in (3–5 cm). Past that they crack and go pithy. Planning yield for the three bags is 20 lb (9.1 kg).
+**Harvest:** Check once the shoulder shows. Pull a test root. Chantenay is ready around 1½–2½ in (4–6 cm) across at the shoulder. A Nantes, if you grew one, is ready around ¾–1¼ in (2–3 cm). Past that they crack and go pithy. Planning yield for the three bags is 20 lb (9.1 kg).
 
 **Common problems:**
 - **Forked/split roots:** Obstacle in media (rock, compacted zone), inconsistent watering, or late-season dry spell. Use fine, uniform coco mix and water consistently.
@@ -771,8 +773,8 @@ After harvest, remove spent root mat from tray, compost, clean tray, and resow.
 
 | Parameter | Value |
 |-----------|-------|
-| EC | 1.4–2.0 mS/cm. Ceiling 2.0. Beet (beetroot) does not get a higher target |
-| pH | Working window 5.8–6.2 (acceptable 5.5–6.5) |
+| EC | Seedling 0.8–1.0, vegetative 1.2–1.6, root fill 1.6–2.0 mS/cm. Ceiling 2.0. Beet (beetroot) does not get a higher target |
+| pH | 6.0–6.5 (Zone C coco mix) |
 | Air Temperature | 59–77°F (15–25°C) |
 | Light (DLI) | 15–20 mol/m²/day |
 | Min Sun Hours | 6 hours |
@@ -847,7 +849,7 @@ Root vegetables in grow bags benefit from staggered sowing to maintain a continu
 ### Succession Planting Schedule (CH1 — Lettuce Example)
 
 ```
-  GOAL: 4+ lettuce heads per week continuously through the season
+  GOAL: about 2 lettuce heads per week continuously through the season
 
   SETUP: 11 sites in CH1, staggered. There is no 12th site.
 
@@ -860,9 +862,10 @@ Root vegetables in grow bags benefit from staggered sowing to maintain a continu
   Week 11: Harvest Group C → replant
   ...through mid-October (SA: mid-April).
 
-  Result: about 4 heads every two weeks from the groups of four,
-  which matches the season success target of 4 lettuce heads a week
-  once two groups overlap. Do not add a 12th hole to force even groups.
+  Result: about 4 heads every two weeks from the groups of four, so
+  about 2 heads a week (11 sites ÷ about 6 weeks from transplant to
+  harvest). That is the season success target. Do not add a 12th hole
+  to force even groups.
 ```
 
 ### NFT Channel Rotation Between Seasons

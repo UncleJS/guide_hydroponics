@@ -10,43 +10,41 @@
 ## Table of Contents
 
 - [How to Use This Guide](#how-to-use-this-guide)
-- [Quick Reference — Zone, Table & Crop Map](#quick-reference-zone-table-crop-map)
-- [LEAFY GREENS & HERBS — Zone A, Table 3](#leafy-greens-herbs-zone-a-table-3)
-  - [Lettuce — Butterhead](#lettuce-butterhead)
-  - [Lettuce — Romaine / Cos](#lettuce-romaine-cos)
-  - [Lettuce — Loose-Leaf / Cut-and-Come-Again](#lettuce-loose-leaf-cut-and-come-again)
+- [Quick Reference — Zone, Table & Crop Map](#quick-reference--zone-table--crop-map)
+- [LEAFY GREENS & HERBS — Zone A, Table 3](#leafy-greens--herbs--zone-a-table-3)
+  - [Lettuce — Butterhead](#lettuce--butterhead)
+  - [Lettuce — Romaine / Cos](#lettuce--romaine--cos)
+  - [Lettuce — Loose-Leaf / Cut-and-Come-Again](#lettuce--loose-leaf--cut-and-come-again)
   - [Spinach](#spinach)
   - [Kale](#kale)
   - [Basil](#basil)
-  - [Cilantro / Coriander](#cilantro-coriander)
+  - [Cilantro / Coriander](#cilantro--coriander)
   - [Mint](#mint)
   - [Chives](#chives)
   - [Parsley](#parsley)
-- [FRUITING CROPS — Zone A, Tables 1 & 2](#fruiting-crops-zone-a-tables-1-2)
+  - [Pak choi](#pak-choi)
+- [FRUITING CROPS — Zone A, Tables 1 & 2](#fruiting-crops--zone-a-tables-1--2)
   - [Cherry Tomatoes](#cherry-tomatoes)
-  - [Peppers — Sweet Bell](#peppers-sweet-bell)
-  - [Peppers — Chili](#peppers-chili)
+  - [Peppers — Sweet Bell](#peppers--sweet-bell)
+  - [Peppers — Chili](#peppers--chili)
   - [Strawberries](#strawberries)
   - [Cucumbers](#cucumbers)
   - [Zucchini (courgette)](#zucchini-courgette)
   - [Eggplant (aubergine)](#eggplant-aubergine)
-- [MICROGREENS — Zone B, Tray Station](#microgreens-zone-b-tray-station)
+- [MICROGREENS — Zone B, Tray Station](#microgreens--zone-b-tray-station)
   - [Sunflower Shoots](#sunflower-shoots)
   - [Radish Microgreens](#radish-microgreens)
   - [Peas (Pea Shoots)](#peas-pea-shoots)
   - [Broccoli Microgreens](#broccoli-microgreens)
   - [Wheatgrass](#wheatgrass)
-- [ROOT VEGETABLES — Zone C, Grow Bags](#root-vegetables-zone-c-grow-bags)
+- [ROOT VEGETABLES — Zone C, Grow Bags](#root-vegetables--zone-c-grow-bags)
   - [Radishes](#radishes)
   - [Carrots](#carrots)
   - [Beet (beetroot)](#beet-beetroot)
 - [Crop Rotation and Succession Planning](#crop-rotation-and-succession-planning)
-  - [Table 3 — Leafy Greens Rotation Strategy](#table-3-leafy-greens-rotation-strategy)
-  - [Tables 1 & 2 — Fruiting Crop Rotation and Seasonal Planning](#tables-1-2-fruiting-crop-rotation-and-seasonal-planning)
+  - [Table 3 — Leafy Greens Rotation Strategy](#table-3--leafy-greens-rotation-strategy)
+  - [Tables 1 & 2 — Fruiting Crop Rotation and Seasonal Planning](#tables-1--2--fruiting-crop-rotation-and-seasonal-planning)
   - [LECA Sterilization Between Heavy Fruiting Crops](#leca-sterilization-between-heavy-fruiting-crops)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## How to Use This Guide
 
@@ -63,7 +61,20 @@ Each crop entry includes:
 - **Harvest method** — how to harvest without damaging adjacent plants
 - **E&F-specific tips** — notes particular to Ebb & Flow flood table growing
 
-> **EC and pH values are for the shared reservoir.** Working pH is **5.8–6.2** (acceptable band 5.5–6.5). All three tables share the 45 US gal (170 L) tank, so they share one EC. Media can run saltier than the reservoir. Flush when media EC is more than 0.5 mS/cm above the reservoir; treat +1.0 as urgent (Guide 02, Section 10). Probe depth is 2 in (5 cm). Guide 05 Section 12 is the end-of-season sterilization, not the weekly flush.
+> **EC and pH values are for the shared reservoir.** Working pH is **5.8–6.2** (acceptable band 5.5–6.5). All three tables share the 45 US gal (170 L) tank, so they share one EC. Media can run saltier than the reservoir. Flush when media EC is more than 0.5 mS/cm above the reservoir; treat +1.0 as urgent (Guide 02, Section 10). Test media EC on drain-back water or a sampling tube, never by pushing a glass probe into LECA (Guide 02, Section 10). Guide 05 Section 12 is the end-of-season sterilization, not the routine flush.
+
+**Pick the tank EC from the combination, not from one crop.** The per-crop EC ranges below tell you which crops can share the tank. Run the tank at one value from this table ([design constants](../design-constants.md#tank-ec-by-crop-combination)):
+
+| Planted together | Tank EC (mS/cm) |
+|------------------|-----------------|
+| Tomato with pepper and/or eggplant (aubergine) | 2.5–3.0 |
+| Pepper and/or eggplant (aubergine), no tomato | 2.0–2.5 |
+| Cucumber and/or zucchini (courgette) | 2.0–2.4 |
+| Tomato with cucumber or zucchini (courgette) | 2.2–2.5, a compromise |
+| Leafy crops on Table 3 with any fruiting crop | Only when the tank is at or below 2.0. Lettuce stays at or below 1.8. Above 2.0, move the leafy crop to NFT, Kratky, or a second season |
+| All leafy (lettuce, herbs, pak choi) | 1.2–1.8 |
+
+Tomato 2.5–3.5 is the NFT CH4 range for a dedicated 10 US gal tank. It is not an Ebb and Flow tank target.
 
 
 ---
@@ -83,7 +94,8 @@ Each crop entry includes:
 | Mint | A | Table 3 | 1.2–1.8 | 5.8–6.2 | 3 | 28–35 days |
 | Chives | A | Table 3 | 1.2–1.8 | 5.8–6.2 | 3 | 30–40 days |
 | Parsley | A | Table 3 | 0.8–1.6 | 5.8–6.2 | 3 | 35–60 days |
-| Cherry tomatoes | A | Table 1, 1 plant | 2.0–3.5 | 5.8–6.2 | 3 veg, 4 fruit | 60–80 days |
+| Pak choi | A | Table 3 | 1.2–1.8 | 5.8–6.2 | 3, or 4 in heat | 30–45 days |
+| Cherry tomatoes | A | Table 1, 1 plant | 2.0–3.0 | 5.8–6.2 | 3 veg, 4 fruit | 60–80 days |
 | Peppers (sweet) | A | Table 2, 1–2 plants | 1.8–3.0 | 5.8–6.2 | 3 veg, 4 fruit | 70–90 days |
 | Peppers (chili) | A | Table 2, 1–2 plants | 2.0–3.0 | 5.8–6.2 | 3 veg, 4 fruit | 65–85 days |
 | Strawberries | A | Table 3, later fruiting crop | 1.0–1.8 | 5.8–6.2 | 3 | 60–90 days from plant |
@@ -95,9 +107,9 @@ Each crop entry includes:
 | Pea shoots | B | Tray | 0.4–0.8 optional | 5.8–6.2 | Mist twice a day | 8–12 days |
 | Broccoli microgreens | B | Tray | plain water | 5.8–6.2 | Mist twice a day | 7–10 days |
 | Wheatgrass | B | Tray | plain water | 5.8–6.2 | Mist twice a day | 7–10 days |
-| Radishes (root) | C | 2 × 5 US gal bags | 0.8–1.4 | 5.8–6.2 | Manual | 22–35 days |
-| Carrots | C | 3 × 10 US gal bags | 1.0–1.8 | 5.8–6.2 | Manual | 70–90 days |
-| Beet (beetroot) | C | 1 × 5 US gal bag | 1.4–2.0 max | 5.8–6.2 | Manual | 50–70 days |
+| Radishes (root) | C | 2 × 5 US gal bags | 0.8–1.4 | 6.0–6.5 | Manual | 22–35 days |
+| Carrots | C | 3 × 10 US gal bags | 1.0–1.8 | 6.0–6.5 | Manual | 70–90 days |
+| Beet (beetroot) | C | 1 × 5 US gal bag | 1.4–2.0 max | 6.0–6.5 | Manual | 50–70 days |
 
 
 ---
@@ -106,6 +118,8 @@ Each crop entry includes:
 [↑ Back to TOC](#table-of-contents)
 
 ## LEAFY GREENS & HERBS — Zone A, Table 3
+
+> **Shared tank:** Leafy crops share Table 3 with a fruiting crop only while the tank runs at or below 2.0 mS/cm (lettuce at or below 1.8). Once Tables 1 and 2 need a tank above 2.0, move the leafy crop to NFT or Kratky, or turn Table 3 into a later fruiting crop.
 
 ---
 
@@ -212,7 +226,7 @@ Each crop entry includes:
 | **Temperature** | Day 59–77°F (15–25°C) / Night 46–64°F (8–18°C) (frost tolerant — handles light frost) |
 | **Light (DLI)** | Minimum 10; optimal 15–20 mol/m²/day |
 | **Seed-to-harvest** | 55–70 days (slower than lettuce — worth it for repeated harvesting) |
-| **Spacing** | 12–14 in (30–35 cm) on center; large plant — 4–6 per table |
+| **Spacing** | 12–14 in (30–35 cm) on center; large plant — 4 per 4 ft × 2 ft table |
 | **Harvest method** | Remove outer/lower leaves; central growing tip kept — continuous harvest for months |
 | **Net pot** | 2 in (51 mm) (3 in / 76 mm for large varieties like Nero di Toscana) |
 
@@ -340,6 +354,29 @@ Each crop entry includes:
 - Parsley is biennial — in its second season it will bolt and set seed in spring; treat as an annual and replant each season for best leaf production
 - Parsley's taproot has room in the 5 in (13 cm) LECA bed. An NFT channel does not give that taproot anywhere to go, which is why parsley is a Table 3 crop here
 
+---
+
+### Pak choi
+
+| Parameter | Value |
+|-----------|-------|
+| **Zone & System** | Zone A, Table 3, Ebb & Flow flood table |
+| **EC range** | 1.2–1.8 mS/cm. Table 3 only while the shared tank is at or below 2.0 |
+| **pH range** | 5.8–6.2 (acceptable 5.5–6.5) |
+| **Flood frequency** | 3× per day (vegetative default); up to 4× in heat; never a 5th |
+| **Temperature** | Day 59–72°F (15–22°C) / Night 46–61°F (8–16°C) (cool-season crop) |
+| **Light (DLI)** | Minimum 10; optimal 12–17 mol/m²/day |
+| **Seed-to-harvest** | 30–45 days (baby pak choi from about 25 days) |
+| **Spacing** | 8–10 in (20–25 cm) on center for full heads; 6 in (15 cm) for baby |
+| **Harvest method** | Cut the whole head at the base, or take outer leaves from baby plants |
+| **Net pot** | 2 in (51 mm) |
+
+**E&F-specific tips:**
+- Pak choi bolts in long, hot days. Grow it in spring (March–May, SA: September–November) and again from late August (SA: late February). Use a slow-bolt variety for anything that runs into June
+- It is fast and shallow-rooted. The 5 in (13 cm) LECA bed is more than enough
+- Flea beetles and aphids find it quickly. Check leaf undersides at every harvest (Guide 07)
+- Like lettuce, it needs a low tank EC. If the fruiting tables push the tank above 2.0, grow it in NFT or Kratky instead
+
 
 ---
 
@@ -357,7 +394,7 @@ Each crop entry includes:
 | Parameter | Value |
 |-----------|-------|
 | **Zone & System** | Zone A, Table 1, Ebb & Flow flood table |
-| **EC range** | 2.0–2.5 mS/cm (vegetative) → 2.5–3.5 mS/cm (fruiting) |
+| **EC range** | 2.0–2.5 mS/cm (vegetative) → 2.5–3.0 mS/cm (fruiting, tank with pepper or eggplant). 2.2–2.5 if Table 2 is zucchini (courgette). See the tank EC table above |
 | **pH range** | 5.8–6.2 (acceptable 5.5–6.5) |
 | **Flood frequency** | 3× per day (vegetative); 4× per day (fruiting, hot weather) |
 | **Temperature** | Day 68–82°F (20–28°C) / Night 59–68°F (15–20°C) |
@@ -369,10 +406,11 @@ Each crop entry includes:
 | **Media depth** | 5 in (13 cm), same as the other tables |
 
 **E&F-specific tips:**
+- Table 1 carries the tallest plant, so set it on the north side of the group (SA: south side). Its shadow then falls away from Tables 2 and 3
 - Start seeds indoors in February (SA: August), 8–10 weeks before the 15 April last frost (SA: 15 October). Transplant the one plant to Table 1 after that frost, at about 6–8 in (15–20 cm), once flower buds show. May (SA: November) is the safer month if nights are still cold in late April
 - Train to a single stem (cordon/indeterminate varieties): remove all side shoots (suckers) from leaf axils every 3–5 days. Let 2 side shoots develop on determinate varieties
 - Support with a vertical string or bamboo cane anchored to a post above the table — in E&F, the LECA anchors the root ball but the stem needs support above media level
-- High EC during fruiting (2.5–3.5 mS/cm) increases sugar content and flavor — do not dilute EC to 2.0 during fruiting phase
+- A higher tank EC during fruiting (2.5–3.0 mS/cm with pepper or eggplant on Table 2) increases sugar content and flavor. Do not dilute the tank to 2.0 during fruiting just for the tomato. If Table 3 holds lettuce, the tank cannot also run at 2.5+; choose one (see the tank EC table above)
 - In July–August (SA: January–February), fruiting floods stay at 4 per day. That is the ceiling. Blossom end rot is often a missed flood or a hot root zone, not a reason to add a 5th flood. At 90–100°F (32–38°C), keep 4 floods, shorten them if needed, and use 40% shade
 - Blossom end rot in E&F is often a flood frequency problem, not a nutrient deficiency — check flood schedule before adjusting nutrients
 
@@ -454,7 +492,7 @@ Each crop entry includes:
 | Parameter | Value |
 |-----------|-------|
 | **Zone & System** | Zone A, Table 1, Ebb & Flow flood table |
-| **EC range** | 1.8–2.2 mS/cm (vegetative) → 2.0–2.8 mS/cm (fruiting) |
+| **EC range** | 1.8–2.2 mS/cm (vegetative) → 2.0–2.4 mS/cm (fruiting, tank with zucchini). 2.2–2.5 if Table 2 is pepper or eggplant. See the tank EC table above |
 | **pH range** | 5.8–6.2 (acceptable 5.5–6.5) |
 | **Flood frequency** | 3× per day vegetative; 4× per day fruiting. 4× is the ceiling, including the hottest days |
 | **Temperature** | Day 72–82°F (22–28°C) / Night 61–72°F (16–22°C) |
@@ -531,7 +569,7 @@ Each crop entry includes:
 
 ## MICROGREENS — Zone B, Tray Station
 
-Zone B is a 24 in × 20 in (61 cm × 51 cm) shelf, two tiers, about 36 in (91 cm) tall, with 6 trays of 10 in × 20 in (25 cm × 50 cm). Coco is **1–1¼ in (2.5–3 cm)** deep. Mist twice a day. There is no flood fitting and no timer.
+Zone B is a 24 in × 20 in (61 cm × 51 cm) shelf, three tiers, about 48 in (122 cm) tall, with 6 trays of 10 in × 20 in (25 cm × 50 cm). Coco is **1–1¼ in (2.5–3 cm)** deep. Mist twice a day. There is no flood fitting and no timer.
 
 Standard crops get **plain water at pH 5.8–6.2**. No nutrients. **Sunflower and pea only** may take an optional EC of **0.4–0.8 mS/cm** if the grow runs long. Radish, broccoli, and wheatgrass stay on plain water.
 
@@ -633,7 +671,7 @@ Standard crops get **plain water at pH 5.8–6.2**. No nutrients. **Sunflower an
 
 ## ROOT VEGETABLES — Zone C, Grow Bags
 
-Zone C is six bags, hand-fertigated, no flood fittings. Media by volume: 60% coco, 30% perlite, 10% vermiculite. No garden soil. Fertigation EC ceiling is **2.0 mS/cm**. Beet (beetroot) does not get a higher target. Working pH is **5.8–6.2**.
+Zone C is six bags, hand-fertigated, no flood fittings. Media by volume: 60% coco, 30% perlite, 10% vermiculite. No garden soil. Fertigation EC ceiling is **2.0 mS/cm**. Beet (beetroot) does not get a higher target. Working pH is **6.0–6.5**.
 
 | Bag | Count | Crop | Planning yield, one season |
 |-----|-------|------|----------------------------|
@@ -651,7 +689,7 @@ Zone C total: 43 lb (20 kg).
 |-----------|-------|
 | **Zone & System** | Zone C, two 5 US gal (19 L) bags |
 | **EC range** | 0.8–1.4 mS/cm. Ceiling 2.0 mS/cm |
-| **pH range** | 5.8–6.2 (acceptable 5.5–6.5) |
+| **pH range** | 6.0–6.5 (acceptable 5.5–6.8) |
 | **Irrigation** | Manual fertigation 1–2× per day |
 | **Temperature** | Day 54–72°F (12–22°C) |
 | **Light (DLI)** | Minimum 10; optimal 15–20 mol/m²/day |
@@ -670,7 +708,7 @@ Zone C total: 43 lb (20 kg).
 |-----------|-------|
 | **Zone & System** | Zone C, three 10 US gal (38 L) bags |
 | **EC range** | 1.0–1.8 mS/cm. Ceiling 2.0 mS/cm |
-| **pH range** | 5.8–6.2 (acceptable 5.5–6.5) |
+| **pH range** | 6.0–6.5 (acceptable 5.5–6.8) |
 | **Irrigation** | Manual fertigation 1× per day (carrots tolerate a drier bag than radish) |
 | **Temperature** | Day 59–72°F (15–22°C) |
 | **Light (DLI)** | Minimum 10; optimal 15–20 mol/m²/day |
@@ -689,7 +727,7 @@ Zone C total: 43 lb (20 kg).
 |-----------|-------|
 | **Zone & System** | Zone C, one 5 US gal (19 L) bag |
 | **EC range** | 1.4–2.0 mS/cm. 2.0 is the ceiling. Do not run beet (beetroot) hotter than the other bags |
-| **pH range** | 5.8–6.2 (acceptable 5.5–6.5) |
+| **pH range** | 6.0–6.5 (acceptable 5.5–6.8) |
 | **Irrigation** | Manual fertigation 1–2× per day |
 | **Temperature** | Day 59–75°F (15–24°C) |
 | **Light (DLI)** | Minimum 10; optimal 15–20 mol/m²/day |
@@ -719,6 +757,7 @@ The key principle for Table 3 is **succession planting** — ensuring the table 
   ─ Plant: Lettuce (mixed types), spinach, parsley, chives
   ─ Spinach before lettuce: spinach prefers cooler temperatures
   ─ Kale: plant one or two permanent positions early — will be harvested all season
+  ─ Leafy crops here only while the shared tank is at or below 2.0 mS/cm
 
   SPRING (April–May):
   ─ Transplant first lettuce succession to fill Table 3
@@ -781,7 +820,7 @@ Tables 1 and 2 run a single long-season crop cycle per year, not succession plan
 
   By 20 October (SA: 20 April):
   ─ Final fruit off. Plants out. LECA sterilization (Guide 05, Section 12)
-  ─ That section is the bleach soak. The weekly media-EC flush is Guide 02
+  ─ That section is the bleach soak. The routine media-EC flush is Guide 02
 ```
 
 ### LECA Sterilization Between Heavy Fruiting Crops
@@ -799,9 +838,11 @@ After a season of tomatoes, cucumbers, or zucchinis (courgettes), the LECA in th
   1. Remove all plants — pull root balls from the net pots
      (A tomato or cucumber root mass may be 8–16 in / 20–40 cm across)
   2. Remove all LECA from the table
-  3. Clean that table's own 1 in (25 mm) drain and its own 1½ in (40 mm) overflow
+  3. Clean that table's own 1 in (25 mm) fill/drain fitting and its own 1½ in (40 mm) overflow
      (Biofilm and roots collect there. Scrub with a bottle brush)
-  4. Wash the empty flood table with 5% bleach solution
+  4. Wash the empty flood table with bleach at the label dilution. Gloves and
+     eye protection. Never with acid, pH Down, or peroxide in the same water.
+     Rinse until there is no smell; dispose to a house drain, not soil
   5. Follow full LECA sterilization protocol (Guide 05, Section 12)
   6. Sun-dry LECA for 24–48 hours if possible
   7. Store dry until next season

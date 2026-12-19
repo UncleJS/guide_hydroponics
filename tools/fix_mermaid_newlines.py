@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 UncleJS. Licensed under CC BY-NC-SA 4.0.
 """
 Fix \n inside Mermaid diagram node labels.
 Replaces literal backslash-n with <br/> only within ```mermaid ... ``` blocks.
@@ -12,8 +13,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 
 GUIDE_DIRS = [
-    os.path.join(REPO_ROOT, "guide", "nft"),
-    os.path.join(REPO_ROOT, "guide", "ebb-and-flow"),
+    os.path.join(REPO_ROOT, "guide", d)
+    for d in ("nft", "ebb-and-flow", "dutch-bucket", "kratky", "compare", "shared")
 ]
 
 def fix_mermaid_newlines(content):
@@ -60,6 +61,8 @@ def process_file(filepath):
 def main():
     total = 0
     for guide_dir in GUIDE_DIRS:
+        if not os.path.isdir(guide_dir):
+            continue
         print(f"\n{guide_dir}/")
         for fname in sorted(os.listdir(guide_dir)):
             if fname.endswith(".md"):

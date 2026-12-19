@@ -1,0 +1,497 @@
+# Copyright (C) 2026 UncleJS — CC BY-NC-SA 4.0
+#
+# Dutch bucket Zone A: cycle monitor node (ESPHome). MONITORING ONLY.
+# Guide: guide/dutch-bucket/13-automation.md (Tier 2).
+#
+# What this node does
+#   It watches the pump and the tank. It switches nothing. The digital timer
+#   still runs the cycles, and the Tier 1 parts stay in the power chain:
+#
+#     GFCI (SA: 30 mA earth-leakage) -> power-monitoring smart plug
+#       -> digital timer -> low-level float switch -> pump
+#
+#   The clamp CT sits on that chain (over a line splitter) and sees each
+#   cycle as pump current. The node raises:
+#     - "Missed cycles": no pump draw for 2 scheduled intervals (plus slack)
+#       inside the daytime window. This is the main Dutch bucket risk: dry
+#       buckets in 6–12 h on a 90–100°F (32–38°C) afternoon.
+#     - "Pump short-cycling": more than 2 x 60 / cycle_interval_min + 2 pump
+#       starts in an hour (6 in summer). Timer stuck ON with the float
+#       switching the pump off and on: each run is short, so neither
+#       "Cycle too long" nor "Missed cycles" fires.
+#     - "Cycle too long": pump draw for longer than ${max_run_min} min without
+#       a break. Low root risk (buckets keep draining), but the timer is stuck
+#       ON and the pump will run dry if the tank keeps falling. LATCHED: it
+#       stays on (even after the float stops the pump) until you press the
+#       "Reset cycle-too-long alert" button.
+#     - Level alerts use the SETTLED level only: readings taken while the
+#       pump runs, and for ${settle_min} min after it stops (drain-back), are
+#       ignored, and the last settled value is held.
+#       "Reservoir low (top up today)" under res_warn_gal (28 US gal) settled.
+#       "Reservoir low (float cuts cycles short)" under res_urgent_gal
+#       (25 US gal) settled. Why not 20: the float opens at 20 US gal (76 L)
+#       of water IN THE TANK and closes again only at about 22–23 US gal
+#       (83–87 L). A cycle pulls the tank down 2.4–4 US gal (out in the
+#       buckets and rails). So cycles are cut short below a settled level
+#       of about 24 US gal, and stop entirely below about 22–23 US gal.
+#     - "Solution hot" above 25°C (77°F), the action line.
+#     - "Temperature probe fault" and "Level sensor fault" when a sensor
+#       stops returning readings (the other alerts cannot fire then).
+#     - An unplugged or broken clamp CT reads about 0 A, the same as a
+#       stopped pump. It shows up as "Missed cycles", not as a separate fault.
+#     - Optional: "No runoff last cycle" from a tipping cup under one rail
+#       outlet (set runoff_cup_fitted to "true").
+#   It does not replace the Tier 1 smart-plug alert. That alert keeps working
+#   if this node, WiFi or Home Assistant fails.
+#
+# Board: an ESP32-WROOM-32 DevKit. Not a WROVER board: its PSRAM uses
+# GPIO16/17, which this node needs for the level sensor.
+#
+# Pin map (ESP32 DevKit / esp32dev). ADC1 only for analog. No strapping pins
+# (0, 2, 5, 12, 15), no flash pins (6–11).
+#   GPIO36  ADC1 SCT-013-000 clamp CT (burden + 1.65 V bias), input only
+#   GPIO27  1-W  DS18B20 solution probe (4.7 kΩ pull-up to 3.3 V)
+#   GPIO16  out  JSN-SR04T trigger
+#   GPIO17  in   JSN-SR04T echo (5 V echo through 1 kΩ / 2 kΩ divider)
+#   GPIO33  in   Optional tipping-cup reed switch to GND (pull-up)
+#   GPIO21/22    I2C (SDA/SCL), reserved for Tier 3 ADS1115 (pH/EC) + SHT31
+#
+# Clamp CT (SCT-013-000, 100 A : 50 mA, current output): clamp it over the
+# 10x loop of an AC line splitter (never over a whole two-wire cord), with a
+# 220 Ω burden across the CT and a 10 kΩ / 10 kΩ divider + 10 µF to bias the
+# signal at 1.65 V. No mains conductor enters the ESP32 box. Never use an
+# ACS712 or a hobby relay board on mains.
+#
+# Needed secrets.yaml keys (keep that file out of git):
+#   wifi_ssid, wifi_password, api_key (32-byte base64; also secures OTA)
+#
+# Check the config in rootless Podman (stdin, no mounts; stub secrets):
+#   podman run --rm -i --entrypoint sh ghcr.io/esphome/esphome:stable -c \
+#     'mkdir -p /w && cd /w && cat > c.yaml && printf "wifi_ssid: x\nwifi_password: xxxxxxxx\napi_key: \"MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=\"\n" > secrets.yaml && esphome config c.yaml' \
+#     < firmware/dutch-monitor.yaml
+#   Edit only the substitutions below; commissioning sets all of them.
+
+substitutions:
+  name: dutch-monitor
+  friendly_name: "Dutch bucket monitor"
+  # Commissioning: run the pump, read "Pump current", and set this to
+  # 30–40% of that running current. 120 V pump ~25 W = about 0.2 A, so 0.08
+  # is a start. 230 V (SA): about 0.1 A, so 0.04.
+  pump_on_amps: "0.08"
+  # Clamp calibration: CT volts RMS (after ct_clamp) for 1.0 A at the pump.
+  # 10x loop + 220 Ω burden: about 1.10. Commissioning: run the pump, read
+  # the real current with a clamp meter (loop reading ÷ 10) or a power
+  # meter (watts ÷ volts). New value = old value x "Pump current" ÷ real
+  # current (node 0.22 A, meter 0.20 A: 1.10 x 0.22 / 0.20 = 1.21).
+  ct_volts_per_amp: "1.10"
+  # Timer interval between cycle starts. Summer 30, spring and fall 60.
+  cycle_interval_min: "30"
+  # Alert after 2 missed intervals plus this slack.
+  missed_slack_min: "5"
+  # Normal cycle 3–5 min. Longer than this without a break = timer stuck ON.
+  max_run_min: "10"
+  # Daytime window (local hours) when cycles must happen. Summer 07–19.
+  # Spring and fall: 1 h after sunrise to 1 h before sunset; set by season.
+  day_start_hour: "7"
+  day_end_hour: "19"
+  timezone: "America/New_York"
+  # Reservoir geometry. full_gap_cm: air gap at the 40 US gal (151 L) fill
+  # mark (at least 25 cm, the JSN-SR04T blind zone). gal_per_cm: take out
+  # (or pour in) a measured 5–10 US gal (19–38 L) and divide by the change
+  # in gap (cm). 1 US gal moves the gap under 2 cm: too small to measure.
+  res_full_gap_cm: "25"
+  res_full_gal: "40"
+  res_gal_per_cm: "0.60"
+  # Settled-level alert lines. The float opens at 20 US gal in the tank and
+  # closes at about 22–23 US gal; a cycle draws the tank down 2.4–4 US gal.
+  # Cycles are cut short below about 24 settled and stop below 22–23.
+  # Warn (28) is a day's summer use (6–10 US gal) above that, and well
+  # under the 40 US gal full line.
+  res_warn_gal: "28"
+  res_urgent_gal: "25"
+  # Minutes after the pump stops before level readings count (drain-back).
+  # At least 5 (the median window) and longer than your drain-back. Upper
+  # bound: less than cycle_interval_min - cycle length - about 3 (30 - 5 -
+  # 3 = 22 in summer), or the settled level never updates.
+  settle_min: "10"
+  # Set to "true" if a tipping cup is fitted under one rail outlet.
+  runoff_cup_fitted: "false"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      # Count the first interval from boot, so a reboot does not raise a
+      # false missed-cycle alert at once.
+      # Level readings count only settle_min after boot, so the median is
+      # full and no drain-back reading is taken as settled.
+      - lambda: |-
+          id(last_start_ms) = millis();
+          id(last_stop_ms) = millis();
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+  # Never reboot because Home Assistant is away: the node keeps logging.
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    # Bare encryption block: OTA uses the same key as the API.
+    encryption: {}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: ${timezone}
+  # Second clock source: Home Assistant, if it is connected. Missed-cycle
+  # detection needs the local time of day; either source is enough.
+  - platform: homeassistant
+    id: ha_time
+    timezone: ${timezone}
+
+globals:
+  - id: last_start_ms         # millis() when the last cycle started
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: run_start_ms          # millis() when draw started, 0 = not running
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+  - id: last_run_s            # length of the last finished cycle, seconds
+    type: float
+    restore_value: false
+    initial_value: "0"
+  - id: cycles_today
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: cycles_day            # local day-of-year the count belongs to
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: tips_now              # tipping-cup tips since the current cycle began
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: tips_last             # tips counted for the last finished cycle
+    type: int
+    restore_value: false
+    initial_value: "-1"
+  - id: missed
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: too_long              # latched until the reset button is pressed
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  - id: starts_hour           # pump starts in the current clock hour
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: starts_prev           # pump starts in the previous hour
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: last_stop_ms          # millis() when the last cycle ended, 0 = none
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+
+one_wire:
+  - platform: gpio
+    pin: GPIO27
+
+sensor:
+  # Raw ADC for the clamp CT. ct_clamp samples it directly.
+  - platform: adc
+    id: ct_adc
+    pin: GPIO36
+    attenuation: 12db
+    update_interval: never
+
+  - platform: ct_clamp
+    id: pump_amps
+    name: "Pump current"
+    sensor: ct_adc
+    sample_duration: 200ms
+    update_interval: 5s
+    unit_of_measurement: A
+    accuracy_decimals: 2
+    filters:
+      # Set ct_volts_per_amp in substitutions, not here.
+      - calibrate_linear:
+          - 0.0 -> 0.0
+          - ${ct_volts_per_amp} -> 1.0
+
+  - platform: dallas_temp
+    id: solution_temp
+    name: "Solution temperature"
+    update_interval: 60s
+
+  - platform: ultrasonic
+    id: res_gap_cm
+    name: "Reservoir air gap"
+    trigger_pin: GPIO16
+    echo_pin: GPIO17
+    update_interval: 60s
+    timeout: 3m
+    unit_of_measurement: cm
+    accuracy_decimals: 1
+    filters:
+      - lambda: 'return x * 100.0;'
+      - median:
+          window_size: 5
+          send_every: 1
+
+  # Live volume: moves during every cycle, because 2.4–4 US gal is out in
+  # the buckets and rails. For the graph only; alerts use the settled level.
+  - platform: template
+    id: res_gal
+    name: "Reservoir volume (live)"
+    unit_of_measurement: gal
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: |-
+      if (isnan(id(res_gap_cm).state)) return NAN;
+      return ${res_full_gal} - (id(res_gap_cm).state - ${res_full_gap_cm}) * ${res_gal_per_cm};
+
+  # Settled volume: only updated when the pump is off AND at least
+  # settle_min minutes have passed since it stopped, so the 5-reading
+  # median holds no pump-time readings. Otherwise it publishes nothing and
+  # keeps the last settled value.
+  - platform: template
+    id: res_settled_gal
+    name: "Reservoir volume (settled)"
+    unit_of_measurement: gal
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: |-
+      if (id(run_start_ms) != 0 || id(pump_running).state ||
+          id(pump_amps).state > ${pump_on_amps}) return {};
+      if (id(last_stop_ms) != 0 &&
+          (millis() - id(last_stop_ms)) < (uint32_t) ${settle_min} * 60000UL) return {};
+      if (isnan(id(res_gal).state)) return {};
+      return id(res_gal).state;
+
+  - platform: template
+    name: "Cycles today"
+    lambda: 'return id(cycles_today);'
+    accuracy_decimals: 0
+    update_interval: 60s
+
+  - platform: template
+    name: "Last cycle length"
+    unit_of_measurement: min
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: 'return id(last_run_s) / 60.0f;'
+
+  - platform: template
+    name: "Minutes since last cycle start"
+    unit_of_measurement: min
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: 'return (millis() - id(last_start_ms)) / 60000.0f;'
+
+  - platform: template
+    name: "Runoff tips last cycle"
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: |-
+      if (!${runoff_cup_fitted} || id(tips_last) < 0) return NAN;
+      return id(tips_last);
+
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+
+binary_sensor:
+  - platform: template
+    id: pump_running
+    name: "Pump running"
+    device_class: running
+    lambda: 'return id(pump_amps).state > ${pump_on_amps};'
+    filters:
+      - delayed_on: 5s
+      - delayed_off: 15s
+    on_press:
+      - lambda: |-
+          id(run_start_ms) = millis();
+          id(last_start_ms) = millis();
+          id(cycles_today) += 1;
+          id(missed) = false;
+          id(tips_now) = 0;
+          id(starts_hour) += 1;
+    on_release:
+      - lambda: |-
+          if (id(run_start_ms) != 0) {
+            id(last_run_s) = (millis() - id(run_start_ms)) / 1000.0f;
+          }
+          id(run_start_ms) = 0;
+          id(last_stop_ms) = millis();
+      # Runoff keeps arriving for a few minutes after the pump stops.
+      - delay: 5min
+      - lambda: 'id(tips_last) = id(tips_now);'
+
+  # Optional tipping cup: reed switch closes to GND once per tip.
+  - platform: gpio
+    id: runoff_tip
+    name: "Runoff cup tip"
+    internal: true
+    pin:
+      number: GPIO33
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on: 50ms
+    on_press:
+      - lambda: 'id(tips_now) += 1;'
+
+  - platform: template
+    name: "Missed cycles"
+    device_class: problem
+    lambda: 'return id(missed);'
+
+  - platform: template
+    name: "Cycle too long"
+    device_class: problem
+    lambda: 'return id(too_long);'
+
+  # Timer stuck ON while the float switches the pump: many short runs.
+  # Checks this hour and the last, so the alert holds over the reset.
+  - platform: template
+    name: "Pump short-cycling"
+    device_class: problem
+    lambda: |-
+      const int limit = 2 * 60 / ${cycle_interval_min} + 2;
+      return id(starts_hour) > limit || id(starts_prev) > limit;
+
+  - platform: template
+    name: "No runoff last cycle"
+    device_class: problem
+    lambda: |-
+      if (!${runoff_cup_fitted} || id(tips_last) < 0) return false;
+      return id(tips_last) == 0;
+
+  # Level alerts on the settled level. A sensor failure does not freeze
+  # them silently: "Level sensor fault" below fires instead.
+  - platform: template
+    name: "Reservoir low (top up today)"
+    device_class: problem
+    lambda: |-
+      if (isnan(id(res_settled_gal).state)) return false;
+      return id(res_settled_gal).state < ${res_warn_gal};
+
+  - platform: template
+    name: "Reservoir low (float cuts cycles short)"
+    device_class: problem
+    lambda: |-
+      if (isnan(id(res_settled_gal).state)) return false;
+      return id(res_settled_gal).state < ${res_urgent_gal};
+
+  - platform: template
+    name: "Solution hot (above 77F, 25C)"
+    device_class: heat
+    lambda: |-
+      if (isnan(id(solution_temp).state)) return false;
+      return id(solution_temp).state > 25.0;
+
+  - platform: template
+    name: "Temperature probe fault"
+    device_class: problem
+    lambda: 'return isnan(id(solution_temp).state);'
+    filters:
+      - delayed_on: 5min
+
+  - platform: template
+    name: "Level sensor fault"
+    device_class: problem
+    lambda: 'return isnan(id(res_gap_cm).state);'
+    filters:
+      # The 5-reading median hides NaN for about 4–5 min, so the alert
+      # shows about 10 min after the sensor fails.
+      - delayed_on: 5min
+
+  # No "CT fault": an unplugged or broken clamp CT reads about 0 A, the same
+  # as a stopped pump, so it shows up as "Missed cycles".
+
+  - platform: template
+    name: "Clock not synced"
+    device_class: problem
+    lambda: 'return !id(sntp_time).now().is_valid() && !id(ha_time).now().is_valid();'
+    filters:
+      - delayed_on: 10min
+
+  - platform: status
+    name: "Node online"
+
+button:
+  # "Cycle too long" is latched, so a stuck timer is not hidden when the
+  # float later stops the pump. Press after you have fixed the timer.
+  - platform: template
+    name: "Reset cycle-too-long alert"
+    on_press:
+      - lambda: 'id(too_long) = false;'
+
+interval:
+  # Rolling-hour start counter for "Pump short-cycling".
+  - interval: 60min
+    then:
+      - lambda: |-
+          id(starts_prev) = id(starts_hour);
+          id(starts_hour) = 0;
+
+  - interval: 60s
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          // Cycle too long: continuous draw past max_run_min.
+          if (id(run_start_ms) != 0 &&
+              (now - id(run_start_ms)) > (uint32_t) ${max_run_min} * 60000UL) {
+            id(too_long) = true;
+          }
+          // SNTP first; Home Assistant time if SNTP has not synced.
+          auto t = id(sntp_time).now();
+          if (!t.is_valid()) t = id(ha_time).now();
+          if (!t.is_valid()) return;
+          // Daily count resets when the local date changes.
+          if (t.day_of_year != id(cycles_day)) {
+            id(cycles_day) = t.day_of_year;
+            id(cycles_today) = 0;
+          }
+          const int mins_of_day = t.hour * 60 + t.minute;
+          const int win_start = ${day_start_hour} * 60;
+          const int win_end = ${day_end_hour} * 60;
+          if (mins_of_day < win_start || mins_of_day >= win_end) {
+            // Night: no cycles expected. Clear the flag for the morning.
+            id(missed) = false;
+            return;
+          }
+          // Count from the later of the last cycle start and the window
+          // start, so the overnight gap does not raise an alert at 07:00.
+          float since_cycle = (now - id(last_start_ms)) / 60000.0f;
+          float since_window = (float) (mins_of_day - win_start);
+          float gap = since_cycle < since_window ? since_cycle : since_window;
+          const float limit = 2.0f * ${cycle_interval_min} + ${missed_slack_min};
+          if (gap > limit && id(run_start_ms) == 0) {
+            id(missed) = true;
+          }

@@ -11,7 +11,7 @@ This guide provides an itemized bill of materials (BOM) for all three build tier
 ## Table of Contents
 
 - [1. Build Tier Overview](#1-build-tier-overview)
-- [2. Zone A — NFT System BOM](#2-zone-a-nft-system-bom)
+- [2. Zone A — NFT System BOM](#2-zone-a--nft-system-bom)
   - [2.1 Frame](#21-frame)
   - [2.2 Channels](#22-channels)
   - [2.3 Reservoir](#23-reservoir)
@@ -21,22 +21,23 @@ This guide provides an itemized bill of materials (BOM) for all three build tier
   - [2.7 Monitoring and Testing](#27-monitoring-and-testing)
   - [2.8 Growing Media (Zone A)](#28-growing-media-zone-a)
   - [2.9 Nutrients](#29-nutrients)
-  - [2.10 Climate / Protection](#210-climate-protection)
+  - [2.10 Climate / Protection](#210-climate--protection)
+  - [2.11 Tools, Safety and Biologicals](#211-tools-safety-and-biologicals)
   - [Zone A Total (NFT System)](#zone-a-total-nft-system)
-- [3. Zone B — Microgreens Station BOM](#3-zone-b-microgreens-station-bom)
-- [4. Zone C — Root Veg Grow Bags BOM](#4-zone-c-root-veg-grow-bags-bom)
+- [3. Zone B — Microgreens Station BOM](#3-zone-b--microgreens-station-bom)
+- [4. Zone C — Root Veg Grow Bags BOM](#4-zone-c--root-veg-grow-bags-bom)
 - [5. Consumables and Ongoing Supplies](#5-consumables-and-ongoing-supplies)
-  - [Per Season (8–9 month outdoor season)](#per-season-89-month-outdoor-season)
+  - [Per Season (six-month outdoor season)](#per-season-six-month-outdoor-season)
 - [6. Tier Totals Summary](#6-tier-totals-summary)
   - [Full 3-Zone System (All Zones)](#full-3-zone-system-all-zones)
   - [Phasing the Build](#phasing-the-build)
 - [7. Where to Buy](#7-where-to-buy)
-  - [7.1 Online — General](#71-online-general)
-  - [7.2 Online — Hydroponics Specialist](#72-online-hydroponics-specialist)
-  - [7.3 Local — Hardware / DIY Stores](#73-local-hardware-diy-stores)
-  - [7.4 Local — Garden Centers and Plant Nurseries](#74-local-garden-centers-and-plant-nurseries)
-  - [7.5 Buying Used / Secondhand](#75-buying-used-secondhand)
-  - [7.6 Nutrients — Sourcing the Masterblend Trio](#76-nutrients-sourcing-the-masterblend-trio)
+  - [7.1 Online — General](#71-online--general)
+  - [7.2 Online — Hydroponics Specialist](#72-online--hydroponics-specialist)
+  - [7.3 Local — Hardware / DIY Stores](#73-local--hardware--diy-stores)
+  - [7.4 Local — Garden Centers and Plant Nurseries](#74-local--garden-centers-and-plant-nurseries)
+  - [7.5 Buying Used / Secondhand](#75-buying-used--secondhand)
+  - [7.6 Nutrients — Sourcing the Masterblend Trio](#76-nutrients--sourcing-the-masterblend-trio)
 - [8. Cost-Saving Strategies](#8-cost-saving-strategies)
   - [8.1 Repurpose Food-Grade Containers](#81-repurpose-food-grade-containers)
   - [8.2 PVC Offcuts from Builders and Plumbers](#82-pvc-offcuts-from-builders-and-plumbers)
@@ -50,53 +51,45 @@ This guide provides an itemized bill of materials (BOM) for all three build tier
   - [9.3 Nutrient Costs (Masterblend Trio)](#93-nutrient-costs-masterblend-trio)
   - [9.4 Full Annual Running Cost Summary](#94-full-annual-running-cost-summary)
 - [10. Yield Estimates and ROI](#10-yield-estimates-and-roi)
-  - [10.1 Zone A — NFT Expected Yields](#101-zone-a-nft-expected-yields)
-    - [Lettuce (Channel 1, 11 sites, 9 in / 229 mm spacing)](#lettuce-channel-1-11-sites-9-in-229-mm-spacing)
-    - [Herbs (Channel 2, 11 sites)](#herbs-channel-2-11-sites)
-    - [Leafy greens on Channel 3](#leafy-greens-on-channel-3)
-    - [Strawberries (Channel 3, 3–4 of the 11 sites)](#strawberries-channel-3-34-of-the-11-sites)
-    - [Cherry tomatoes and peppers (Channel 4 only)](#cherry-tomatoes-and-peppers-channel-4-only)
-  - [10.2 Zone B — Microgreens Yield](#102-zone-b-microgreens-yield)
-  - [10.3 Zone C — Root Veg Yield](#103-zone-c-root-veg-yield)
+  - [10.1 Zone A — NFT Expected Yields](#101-zone-a--nft-expected-yields)
+  - [10.2 Zone B — Microgreens Yield](#102-zone-b--microgreens-yield)
+  - [10.3 Zone C — Root Veg Yield](#103-zone-c--root-veg-yield)
   - [10.4 Total Annual Yield Value](#104-total-annual-yield-value)
 - [11. Payback Period Analysis](#11-payback-period-analysis)
-  - [11.1 Tier 2 — Standard Build Payback](#111-tier-2-standard-build-payback)
-  - [11.2 Tier 1 — Lean Build Payback](#112-tier-1-lean-build-payback)
+  - [11.1 Tier 2 — Standard Build Payback](#111-tier-2--standard-build-payback)
+  - [11.2 Tier 1 — Lean Build Payback](#112-tier-1--lean-build-payback)
   - [11.3 Payback Summary Chart](#113-payback-summary-chart)
   - [11.4 Non-Financial Value](#114-non-financial-value)
-- [Quick Reference — Budget at a Glance](#quick-reference-budget-at-a-glance)
-
-
-[↑ Back to TOC](#table-of-contents)
+- [Quick Reference — Budget at a Glance](#quick-reference--budget-at-a-glance)
 
 ## 1. Build Tier Overview
 
 Three tiers are defined based on total budget and the trade-offs at each level:
 
-Planning rate: **$1 = R18**, frozen **3 October 2026**. Round rand to the nearest rand. These are planning prices, not a live quote.
+Planning rate: **$1 = R18**, frozen **2026-10-03**. Round rand to the nearest rand. These are planning prices, not a live quote.
 
 Copy these totals. Later guides should use the same figures.
 
 | Tier | Zone A (NFT, two loops) | Full three-zone build |
 |---|---|---|
-| **Tier 1 — Lean** | **$322 (R5,796)** | **$468 (R8,424)** |
-| **Tier 2 — Standard** | **$548 (R9,864)** | **$769 (R13,842)** |
-| **Tier 3 — Optimized** | **$767 (R13,806)** | **$1,080 (R19,440)** |
+| **Tier 1 — Lean** | **$444 (R7,992)** | **$576 (R10,368)** |
+| **Tier 2 — Standard** | **$779 (R14,022)** | **$975 (R17,550)** |
+| **Tier 3 — Optimized** | **$1,074 (R19,332)** | **$1,348 (R24,264)** |
 
-Zone A includes the second reservoir, the second pump, and the second airline. Zone B is $89 / $140 / $203 (R1,602 / R2,520 / R3,654). Zone C is $57 / $81 / $110 (R1,026 / R1,458 / R1,980).
+Zone A includes the second reservoir, the second pump, the second airline, the four-post shade frame, and the tools, safety and biologicals group. Zone B is $75 / $115 / $164 (R1,350 / R2,070 / R2,952). Zone C is $57 / $81 / $110 (R1,026 / R1,458 / R1,980).
 
 ```
-TIER 1 — LEAN — full system $468 (R8,424)
+TIER 1 — LEAN — full system $576 (R10,368)
   Philosophy: Get both loops running with scavenged tanks and basic parts.
   Trade-offs: More labor, a cheap meter, less insulation.
   Best for:   A first build, if you accept the shopping time.
 
-TIER 2 — STANDARD — full system $769 (R13,842)  ← Recommended
+TIER 2 — STANDARD — full system $975 (R17,550)  ← Recommended
   Philosophy: Bought tanks, named pumps, a meter you can calibrate.
   Trade-offs: Higher upfront cost, a faster build.
   Best for:   Most growers.
 
-TIER 3 — OPTIMIZED — full system $1,080 (R19,440)
+TIER 3 — OPTIMIZED — full system $1,348 (R24,264)
   Philosophy: Better meter, logger, heater for shoulder nights, thicker bags.
   Trade-offs: Some of this is comfort, not yield.
   Best for:   A second season, or a setup you do not want to tinker with weekly.
@@ -157,7 +150,7 @@ Black body, white exterior, on both tanks. Do not buy "black paint only" and sto
 | Item | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|
 | **Greens pump, 160–210 US gph (600–800 L/h), about 15 W, 24 h** | $12 (R216) | $22 (R396) | $35 (R630) |
-| **Fruiting pump, 50–100 US gph (200–400 L/h), about 8 W, 24 h. Own line. Not on the greens manifold.** | $10 (R180) | $16 (R288) | $24 (R432) |
+| **Fruiting pump, 50–100 US gph (200–400 L/h), about 8 W, 24 h, at least 5 ft (1.5 m) max head. Own line. Not on the greens manifold.** | $10 (R180) | $16 (R288) | $24 (R432) |
 | **Air pump, one unit feeding both tanks** | $8 (R144) | $14 (R252) | $20 (R360) |
 | **Air stones, one per tank** | $3 (R54) | $5 (R90) | $8 (R144) |
 | **Airline tubing, two runs** | $3 (R54) | $4 (R72) | $5 (R90) |
@@ -170,16 +163,16 @@ Black body, white exterior, on both tanks. Do not buy "black paint only" and sto
 | Item | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|
 | **1 in (25 mm) PVC manifold, about 3 ft, CH1–CH3 only** | $5 (R90) | $6 (R108) | $8 (R144) |
-| **½ in (13 mm) line for CH4, from its own pump** | $3 (R54) | $4 (R72) | $5 (R90) |
+| **½ in (13 mm) line for CH4, about 10 ft (3 m), from its own pump** | $3 (R54) | $4 (R72) | $5 (R90) |
 | **Return pipe, ¾–1 in (19–25 mm), two loops** | $8 (R144) | $10 (R180) | $12 (R216) |
-| **½ in inlet tubing, about 16 ft (5 m)** | $5 (R90) | $6 (R108) | $7 (R126) |
+| **½ in tubing, about 20 ft (6 m): greens pump riser to the manifold (about 10 ft) and three short drops** | $6 (R108) | $8 (R144) | $9 (R162) |
 | **½ in ball valves, 4 (three greens, one fruiting)** | $8 (R144) | $12 (R216) | $16 (R288) |
 | **Reducing tees for the greens return** | $6 (R108) | $8 (R144) | $10 (R180) |
 | **Adaptors, assorted** | $6 (R108) | $8 (R144) | $10 (R180) |
 | **Hose clips, bag of 20** | $4 (R72) | $5 (R90) | $6 (R108) |
 | **PTFE tape** | $1 (R18) | $1 (R18) | $1 (R18) |
 | **Cable ties** | $2 (R36) | $3 (R54) | $3 (R54) |
-| **Plumbing subtotal** | **$48 (R864)** | **$63 (R1,134)** | **$78 (R1,404)** |
+| **Plumbing subtotal** | **$49 (R882)** | **$65 (R1,170)** | **$80 (R1,440)** |
 
 ### 2.6 Electrical
 
@@ -230,9 +223,28 @@ Handle dry salts, phosphoric acid, and potassium hydroxide with gloves, eye prot
 | **Shade cloth, 40%, about 13 ft × 10 ft (4.0 m × 3.0 m)** | $18 (R324) | $28 (R504) | $40 (R720) |
 | **Fleece, about 10 ft × 6 ft (3 m × 2 m)** | $8 (R144) | $12 (R216) | $16 (R288) |
 | **Clips** | $3 (R54) | $4 (R72) | $6 (R108) |
+| **Shade frame, 4 corner posts standing 7 ft (2.13 m) above grade: 10 ft (3.05 m) posts with 3 ft (0.91 m) in the ground, top rails or cord, and hardware. These are not the channel posts** | $40 (R720) — ¾ in EMT conduit or bamboo, paracord top lines, guy lines and pegs | $112 (R2,016) — 4×4 × 10 ft ground-contact posts, 2×4 top rails, brackets and screws | $165 (R2,970) — galvanized pipe with slip-on fittings |
 | **Frozen bottles** | $0 | $0 | $0 |
 | **Aquarium heater, 50 W, shoulder nights only. Do not run NFT in deep winter.** | $0 | $0 | $22 (R396) |
-| **Climate subtotal** | **$29 (R522)** | **$44 (R792)** | **$84 (R1,512)** |
+| **Climate subtotal** | **$69 (R1,242)** | **$156 (R2,808)** | **$249 (R4,482)** |
+
+### 2.11 Tools, Safety and Biologicals
+
+Same items and price levels as Kratky Guide 12, so all four systems are priced on the same basis.
+
+| Item | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|
+| **Hydroguard (root-zone biological). About 2 ml per US gal (0.5 ml/L). The two tanks hold 30 US gal (114 L), so a full change of both takes about 60 ml: 8 fl oz covers about four, 1 qt about fifteen** | $18 (R324) — 8 fl oz (237 ml) | $35 (R630) — 1 qt (946 ml) | $35 (R630) — 1 qt (946 ml) |
+| **Seed, Zone A: lettuce, herbs, greens, strawberry plants or runners, cherry tomato, pepper** | $12 (R216) | $18 (R324) | $25 (R450) |
+| **Scale, 0.1 g, for nutrient doses** | $10 (R180) | $12 (R216) | $15 (R270) |
+| **Gloves and eye protection: cutting, pH Down, bleach** | $8 (R144) | $10 (R180) | $12 (R216) |
+| **Latched box for the nutrients and pH Down. Bleach in its own container** | $10 (R180) | $12 (R216) | $15 (R270) |
+| **Buckets, 5 US gal (19 L), ×2, jug and funnel. One bucket marked in gallons** | $12 (R216) | $16 (R288) | $20 (R360) |
+| **Siphon hose** | $5 (R90) | $6 (R108) | $8 (R144) |
+| **Bleach, brush, sponge, for cleaning between crops** | $6 (R108) | $8 (R144) | $10 (R180) |
+| **Tools, safety and biologicals subtotal** | **$81 (R1,458)** | **$117 (R2,106)** | **$140 (R2,520)** |
+
+Hand tools (drill, saw, hole saw, tape measure, level) are assumed owned or borrowed.
 
 ---
 
@@ -244,13 +256,16 @@ Handle dry salts, phosphoric acid, and potassium hydroxide with gloves, eye prot
 | Channels | $52 (R936) | $73 (R1,314) | $88 (R1,584) |
 | Reservoirs (two) | $4 (R72) | $68 (R1,224) | $105 (R1,890) |
 | Pumps and air (two water pumps, two airlines) | $41 (R738) | $67 (R1,206) | $100 (R1,800) |
-| Plumbing | $48 (R864) | $63 (R1,134) | $78 (R1,404) |
+| Plumbing | $49 (R882) | $65 (R1,170) | $80 (R1,440) |
 | Electrical | $32 (R576) | $45 (R810) | $61 (R1,098) |
 | Monitoring | $44 (R792) | $87 (R1,566) | $122 (R2,196) |
 | Growing media | $14 (R252) | $18 (R324) | $22 (R396) |
 | Nutrients | $37 (R666) | $40 (R720) | $44 (R792) |
-| Climate | $29 (R522) | $44 (R792) | $84 (R1,512) |
-| **Zone A total** | **$322 (R5,796)** | **$548 (R9,864)** | **$767 (R13,806)** |
+| Climate, including the shade frame | $69 (R1,242) | $156 (R2,808) | $249 (R4,482) |
+| Tools, safety and biologicals | $81 (R1,458) | $117 (R2,106) | $140 (R2,520) |
+| **Zone A total** | **$444 (R7,992)** | **$779 (R14,022)** | **$1,074 (R19,332)** |
+
+Not included: a wind-break and any fall cover beyond fleece. See [Guide 10 — Wind Management Strategies](10-climate-management.md#63-wind-management-strategies) and [Shared Guide 02 — NFT bench tunnel](../shared/02-season-extension.md#nft-bench-tunnel).
 
 
 ---
@@ -265,15 +280,15 @@ Handle dry salts, phosphoric acid, and potassium hydroxide with gloves, eye prot
 | **Trays, 10 in × 20 in (25 cm × 50 cm), pack of 10 (you use 6)** | $8 (R144) | $12 (R216) | $15 (R270) |
 | **Solid liners, pack of 10** | $6 (R108) | $8 (R144) | $10 (R180) |
 | **Coco coir bricks, 3 × 500 g. Depth in the tray is 1–1¼ in (2.5–3 cm). Zone B is coco only — no perlite.** | $13 (R234) | $16 (R288) | $20 (R360) |
-| **Shelf, 24 in × 20 in (61 cm × 51 cm), two tiers, about 36 in (91 cm) tall** | $15 (R270) secondhand | $25 (R450) new wire | $40 (R720) coated rack |
-| **LED panel, 50–100 W** | $20 (R360) | $40 (R720) | $65 (R1,170) |
-| **Indoor timer for the LED only, 16 h on / 8 h off** | $8 (R144) | $10 (R180) | $12 (R216) |
+| **Shelf, 24 in × 20 in (61 cm × 51 cm), three tiers, about 48 in (122 cm) tall, outdoor-rated** | $20 (R360) secondhand | $35 (R630) new zinc-plated wire | $55 (R990) powder-coated rack |
+| **Shade cloth, 40%, about 6 ft × 4 ft (1.8 m × 1.2 m), with clips, for June–August (SA: December–February)** | $6 (R108) | $10 (R180) | $15 (R270) |
+| **Straps or ground anchors, so the loaded shelf does not tip in wind** | $3 (R54) | $5 (R90) | $8 (R144) |
 | **Spray bottle. Mist twice a day.** | $2 (R36) | $3 (R54) | $4 (R72) |
 | **Watering can** | $5 (R90) | $8 (R144) | $12 (R216) |
 | **Seed, about 3.5 oz (100 g) each of three crops** | $12 (R216) | $18 (R324) | $25 (R450) |
-| **Zone B total** | **$89 (R1,602)** | **$140 (R2,520)** | **$203 (R3,654)** |
+| **Zone B total** | **$75 (R1,350)** | **$115 (R2,070)** | **$164 (R2,952)** |
 
-Standard trays get pH-adjusted water only, pH 5.8–6.2. No nutrients. Sunflower and pea shoots may use EC 0.4–0.8 mS/cm if the grow runs long.
+Standard trays get pH-adjusted water only, pH 5.8–6.2. No nutrients. Sunflower and pea shoots may use EC 0.4–0.8 mS/cm if the grow runs long. Zone B is an outdoor shelf in sunlight. It has no grow light, no timer, and no running cost for power.
 
 
 ---
@@ -306,7 +321,7 @@ No garden soil. One season, planning yields are in section 10.3: radish 15 lb (6
 
 These are not one-time costs but will recur each growing season (or more frequently).
 
-### Per Season (8–9 month outdoor season)
+### Per Season (six-month outdoor season)
 
 | Item | Low estimate | Mid estimate | High estimate |
 |---|---|---|---|
@@ -338,19 +353,19 @@ Copy-block. These are the figures to reuse.
 
 | Tier | Zone A | Full three-zone (A + B + C) |
 |---|---|---|
-| **Tier 1 — Lean** | **$322 (R5,796)** | **$468 (R8,424)** |
-| **Tier 2 — Standard** | **$548 (R9,864)** | **$769 (R13,842)** |
-| **Tier 3 — Optimized** | **$767 (R13,806)** | **$1,080 (R19,440)** |
+| **Tier 1 — Lean** | **$444 (R7,992)** | **$576 (R10,368)** |
+| **Tier 2 — Standard** | **$779 (R14,022)** | **$975 (R17,550)** |
+| **Tier 3 — Optimized** | **$1,074 (R19,332)** | **$1,348 (R24,264)** |
 
 ### Full 3-Zone System (All Zones)
 
 | Tier | Zone A | Zone B | Zone C | Total build cost |
 |---|---|---|---|---|
-| **Tier 1 — Lean** | $322 (R5,796) | $89 (R1,602) | $57 (R1,026) | **$468 (R8,424)** |
-| **Tier 2 — Standard** | $548 (R9,864) | $140 (R2,520) | $81 (R1,458) | **$769 (R13,842)** |
-| **Tier 3 — Optimized** | $767 (R13,806) | $203 (R3,654) | $110 (R1,980) | **$1,080 (R19,440)** |
+| **Tier 1 — Lean** | $444 (R7,992) | $75 (R1,350) | $57 (R1,026) | **$576 (R10,368)** |
+| **Tier 2 — Standard** | $779 (R14,022) | $115 (R2,070) | $81 (R1,458) | **$975 (R17,550)** |
+| **Tier 3 — Optimized** | $1,074 (R19,332) | $164 (R2,952) | $110 (R1,980) | **$1,348 (R24,264)** |
 
-Rate: $1 = R18, frozen 3 October 2026. 322 × 18 = 5,796. 468 × 18 = 8,424. 548 × 18 = 9,864. 769 × 18 = 13,842. 767 × 18 = 13,806. 1,080 × 18 = 19,440.
+Rate: $1 = R18, frozen 2026-10-03. 444 × 18 = 7,992. 576 × 18 = 10,368. 779 × 18 = 14,022. 975 × 18 = 17,550. 1,074 × 18 = 19,332. 1,348 × 18 = 24,264. Zone B: 75 × 18 = 1,350. 115 × 18 = 2,070. 164 × 18 = 2,952.
 
 ### Phasing the Build
 
@@ -358,15 +373,15 @@ You can buy Zone A first and add the other zones later. The totals above are the
 
 ```mermaid
 flowchart TD
-    P1["Phase 1 — Zone A, Tier 1<br/>$322 or R5,796<br/>Two tanks, two pumps, two airlines<br/>33 greens sites and 7 fruiting sites"]
-    P2["Phase 2 — add Zone B<br/>plus $89 or R1,602<br/>Running total $411 or R7,398"]
-    P3["Phase 3 — add Zone C<br/>plus $57 or R1,026<br/>Full Tier 1 system $468 or R8,424"]
+    P1["Phase 1 — Zone A, Tier 1<br/>$444 or R7,992<br/>Two tanks, two pumps, two airlines<br/>33 greens sites and 7 fruiting sites"]
+    P2["Phase 2 — add Zone B<br/>plus $75 or R1,350<br/>Running total $519 or R9,342"]
+    P3["Phase 3 — add Zone C<br/>plus $57 or R1,026<br/>Full Tier 1 system $576 or R10,368"]
     P4["Later — move a category up a tier<br/>Meter first, then the pumps, then tank insulation"]
 
     P1 --> P2 --> P3 --> P4
 ```
 
-Phase 2 total: 322 + 89 = 411, and 411 × 18 = 7,398. Phase 3 adds 57 to reach 468.
+Phase 2 total: 444 + 75 = 519, and 519 × 18 = 9,342. Phase 3 adds 57 to reach 576.
 
 
 ---
@@ -380,8 +395,8 @@ Phase 2 total: 322 + 89 = 411, and 411 × 18 = 7,398. Phase 3 adds 57 to reach 4
 
 | Platform | Best for | Tips |
 |---|---|---|
-| **Amazon** | Pumps, timers, meters, net pots, grow bags, LED panels, seeds | Check sold/fulfilled-by-Amazon for quality assurance; read recent reviews |
-| **eBay** | Secondhand reservoirs, used pumps, bulk nutrient chemicals, IBC totes | New sellers can offer great prices; check return policy |
+| **Amazon** | Pumps, meters, net pots, grow bags, seeds | Check sold/fulfilled-by-Amazon for quality assurance; read recent reviews |
+| **eBay** | Secondhand reservoirs, used pumps, bulk nutrient chemicals | New sellers can offer great prices; check return policy |
 | **Alibaba / AliExpress** | Very cheap net pots, channels, fittings in bulk | 3–6 week shipping; unpredictable quality — good for non-critical items |
 | **Etsy** | Seeds (especially heirloom/specialty microgreen varieties) | Small suppliers often have better variety and germination rates |
 
@@ -430,9 +445,8 @@ WHAT TO BUY LOCALLY (hardware store)
 | Item | Where to find | What to check |
 |---|---|---|
 | **Reservoir / food-grade barrels** | Facebook Marketplace, Craigslist, local farms | Must be food-grade HDPE; no chemical previous use |
-| **IBC totes** | eBay, Gumtree, farm supply | Food-grade only; rinse thoroughly × 3 before use |
-| **Shelving units** | Facebook Marketplace, charity shops | Metal wire shelving is ideal |
-| **LED grow lights** | eBay, local classifieds | Test before committing; check LED degradation |
+| **IBC totes (caged 275 US gal / 1,000 L bulk tanks)** | Craigslist, Facebook Marketplace (SA: Gumtree), farm supply | Far too big for either reservoir. Only worth it as a rainwater store. Food-grade only; rinse thoroughly × 3 before use |
+| **Shelving units** | Facebook Marketplace, Craigslist, thrift stores (SA: Gumtree, charity shops) | Three-tier metal wire shelving that will stand outdoors |
 | **Aquarium pumps** | eBay, aquarium clubs | Test in water; impeller wear reduces output |
 | **pH/EC meters** | eBay | Risky secondhand — calibration drift; better to buy new |
 
@@ -463,7 +477,7 @@ The tanks are the biggest swing in the Zone A price. A repurposed food-grade pai
 - Restaurant kitchens (pickle barrels, about 5–7 US gal / 20–25 L food buckets)
 - Bakeries (icing and shortening containers, about 5 US gal / 20 L)
 - Breweries and home-brew shops (large fermentation vessels)
-- Online "free" sections (Facebook Marketplace, Nextdoor, Gumtree)
+- Online "free" sections (Facebook Marketplace, Nextdoor, Craigslist; SA: Gumtree)
 - Food bank or church kitchens
 
 Verify food-grade: look for the "fork and cup" symbol or "HDPE" / "#2" recycling symbol.
@@ -526,15 +540,14 @@ Rockwool cubes are single-use (they degrade and can harbor pathogens). Switch to
 | Device | Power | Hours/day | kWh/day | kWh/month | Cost/month |
 |---|---|---|---|---|---|
 | Greens pump, 160–210 US gph | about 15 W (range 10–20 W) | 24 h | 0.36 | 10.8 | $1.62 (R29) |
-| Fruiting pump, 50–100 US gph | about 8 W (range 5–12 W) | 24 h | 0.19 | 5.8 | $0.86 (R16) |
+| Fruiting pump, 50–100 US gph | about 8 W (range 5–12 W) | 24 h | 0.19 | 5.8 | $0.86 (R15) |
 | Air pump, both tanks | 4–6 W | 24 h | 0.12 | 3.6 | $0.54 (R10) |
-| Zone B LED | 50 W | 16 h | 0.80 | 24 | $3.60 (R65) |
 | Logger | under 2 W | 24 h | 0.05 | 1.4 | $0.22 (R4) |
-| **While everything is on** | | | | | **about $6.84 (R123)** |
+| **While everything is on** | | | | | **about $3.24 (R58)** |
 
 Rate: **$0.15/kWh (R2.70/kWh)**. The greens pump is about 15 W. Its flow is 160–210 US gph (600–800 L/h). Do not read the flow number as watts.
 
-Outdoor pumps run the mid-April through mid-October season (SA: mid-October through mid-April), about six months, not through December–February (SA: June–August). Six months of both water pumps plus the air pump is about 6 × ($1.62 + $0.86 + $0.54) = 6 × $3.02 = **$18 (R325)**. The LED, if Zone B runs all year, is 12 × $3.60 = **$43 (R778)**. A year with the logger as well lands near **$65–$80 (R1,170–R1,440)** depending on how long the LED stays on.
+Outdoor pumps run the mid-April through mid-October season (SA: mid-October through mid-April), about six months, not through December–February (SA: June–August). Six months of both water pumps plus the air pump is about 6 × ($1.62 + $0.86 + $0.54) = 6 × $3.02 = **$18 (R325)**. The logger, if it runs all year, adds 12 × $0.22 = about **$2.64 (R48)**. A year lands near **$20–$25 (R360–R450)**. Zone B runs on sunlight and uses no power.
 
 ### 9.2 Water
 
@@ -576,7 +589,7 @@ spend less than a full change.
 
 | Category | Low | Mid | High |
 |---|---|---|---|
-| Electricity | $40 (R720) | $65 (R1,170) | $90 (R1,620) |
+| Electricity | $13 (R234) | $20 (R360) | $25 (R450) |
 | Water | $4 (R72) | $12 (R216) | $24 (R432) |
 | Nutrients | $50 (R900) | $70 (R1,260) | $85 (R1,530) |
 | pH chemicals | $10 (R180) | $20 (R360) | $30 (R540) |
@@ -584,9 +597,9 @@ spend less than a full change.
 | Media top-up | $10 (R180) | $15 (R270) | $20 (R360) |
 | Pest and disease | $5 (R90) | $15 (R270) | $30 (R540) |
 | Hose, fitting, spare | $5 (R90) | $15 (R270) | $30 (R540) |
-| **Season running total** | **$144 (R2,592)** | **$247 (R4,446)** | **$359 (R6,462)** |
+| **Season running total** | **$117 (R2,106)** | **$202 (R3,636)** | **$294 (R5,292)** |
 
-A realistic middle is about **$200–$250 (R3,600–R4,500)** for the outdoor season plus a year of Zone B lights.
+A realistic middle is about **$175–$225 (R3,150–R4,050)** for the outdoor season. Electricity is the two water pumps and the air pump at 24 h for six months (about 19–38 W in all, $0.15/kWh); Zone B has no lights to run.
 
 
 ---
@@ -613,7 +626,7 @@ Average head: 5–7 oz (150–200 g)
 Channel 1: about 22–29 lb (10–13 kg)
 ```
 
-**Shop price:** about $2.50–$4.00 a head ($45–$72, R810–R1,296, at the $3 example is 66 × $3 = $198, which is R3,564). Use **$165–$250 (R2,970–R4,500)** as the planning band so a lighter head still counts.
+**Shop price:** about $2.50–$4.00 a head. At $3 a head, 66 heads are worth 66 × $3 = $198 (R3,564). Use **$165–$250 (R2,970–R4,500)** as the planning band so a lighter head still counts.
 
 #### Herbs (Channel 2, 11 sites)
 
@@ -663,9 +676,9 @@ Tomato EC 2.5–3.5 and pepper EC 2.0–3.0 apply only in this tank.
 Tray size: 10 in × 20 in (25 cm × 50 cm). About 5–9 oz (150–250 g) per harvest.
 Sow to harvest: 7–14 days. Six trays on the shelf; run about three in stagger.
 About 7 oz (200 g) per harvest, a few harvests a week, on the order of 1 lb (500 g) a week.
-Over a long indoor run that can reach about 44 lb (20 kg).
+Over the six-month outdoor season (about 26 weeks) that is about 26 lb (12 kg).
 
-Shop punnets are often $3–$6 for 1.8 oz (50 g). A conservative household figure, not a retail fantasy, is **$600–$800 (R10,800–R14,400)** if you actually eat or share that much. Most households will not.
+Shop punnets are often $3–$6 for 1.8 oz (50 g). A conservative household figure, not a retail fantasy, is **$350–$475 (R6,300–R8,550)** a season if you actually eat or share that much. Most households will not.
 ```
 
 Microgreens have extremely high value-per-gram and are one of the best ROI crops in the system.
@@ -694,7 +707,7 @@ Fertigation EC stays at or below 2.0 mS/cm. Beet (beetroot) does not get a highe
 | Strawberries, CH3, 3–4 sites | about 3.5 lb (1.6 kg) | $20–$30 (R360–R540) |
 | Tomato and pepper, CH4 only | about 20 lb (9 kg) of tomatoes, plus peppers | $180–$250 (R3,240–R4,500) |
 | **Zone A subtotal** | | **$625–$1,050 (R11,250–R18,900)** |
-| Microgreens, Zone B | up to about 44 lb (20 kg) if you run trays all year | $600–$800 (R10,800–R14,400) |
+| Microgreens, Zone B | about 26 lb (12 kg) over the outdoor season | $350–$475 (R6,300–R8,550) |
 | Radish | 15 lb (6.8 kg) | included below |
 | Beet (beetroot) | 8 lb (3.6 kg) | included below |
 | Carrot | 20 lb (9.1 kg) | included below |
@@ -715,15 +728,15 @@ Fertigation EC stays at or below 2.0 mS/cm. Beet (beetroot) does not get a highe
 ```
 TIER 2 FULL BUILD (3 ZONES)
 
-Total build cost:          $769 (R13,842)
-Season running cost:       $247 (R4,446), mid estimate
+Total build cost:          $975 (R17,550)
+Season running cost:       $202 (R3,636), mid estimate
 Yield value on paper:      well above what one household eats
 
 Conservative groceries you actually offset: $500 (R9,000) a season
-Running cost:              $247 (R4,446)
-Net:                       $253 (R4,554) a season
+Running cost:              $202 (R3,636)
+Net:                       $298 (R5,364) a season
 
-Payback: $769 ÷ $253 ≈ 3.0 seasons
+Payback: $975 ÷ $298 ≈ 3.3 seasons
 ```
 
 The paper value of every leaf and punnet is higher. Payback here uses food you would have bought, not food you would have thrown away.
@@ -733,11 +746,11 @@ The paper value of every leaf and punnet is higher. Payback here uses food you w
 ```
 TIER 1 FULL BUILD
 
-Total build cost:          $468 (R8,424)
-Season running cost:       $144 (R2,592), low estimate
+Total build cost:          $576 (R10,368)
+Season running cost:       $117 (R2,106), low estimate
 Conservative savings:      $400 (R7,200) a season
-Net:                       $256 (R4,608)
-Payback:                   $468 ÷ $256 ≈ 1.8 seasons
+Net:                       $283 (R5,094)
+Payback:                   $576 ÷ $283 ≈ 2.0 seasons
 ```
 
 ### 11.3 Payback Summary Chart
@@ -746,11 +759,11 @@ Payback:                   $468 ÷ $256 ≈ 1.8 seasons
 xychart-beta
     title "Cumulative net, Tier 2, conservative savings"
     x-axis "Year" [0, 1, 2, 3, 4, 5]
-    y-axis "USD" -800 --> 600
-    line [-769, -516, -263, -10, 243, 496]
+    y-axis "USD" -1000 --> 800
+    line [-975, -677, -379, -81, 217, 515]
 ```
 
-Year 0 is the $769 build. Each later year adds $253 of net grocery offset ($500 saved minus $247 running). A pump may need replacing around year 2 or 3, about $22–$35 (R396–R630) for the greens pump or $16–$24 (R288–R432) for the fruiting pump. That dip is not drawn on the line.
+Year 0 is the $975 build. Each later year adds $298 of net grocery offset ($500 saved minus $202 running). A pump may need replacing around year 2 or 3, about $22–$35 (R396–R630) for the greens pump or $16–$24 (R288–R432) for the fruiting pump. That dip is not drawn on the line.
 
 ### 11.4 Non-Financial Value
 
@@ -775,18 +788,18 @@ The ROI analysis only captures direct grocery savings. The full value of the sys
 xychart-beta
     title "System Build Cost by Tier"
     x-axis ["Zone A (NFT)", "Zone B (Microgreens)", "Zone C (Root Veg)", "TOTAL BUILD"]
-    y-axis "USD" 0 --> 1200
-    bar [322, 89, 57, 468]
-    bar [548, 140, 81, 769]
-    bar [767, 203, 110, 1080]
+    y-axis "USD" 0 --> 1400
+    bar [444, 75, 57, 576]
+    bar [779, 115, 81, 975]
+    bar [1074, 164, 110, 1348]
 ```
 
 | | Tier 1 Lean | Tier 2 Standard | Tier 3 Optimized |
 |---|---|---|---|
-| **Zone A** | $322 (R5,796) | $548 (R9,864) | $767 (R13,806) |
-| **Full three-zone** | $468 (R8,424) | $769 (R13,842) | $1,080 (R19,440) |
-| **Season running** | $144 (R2,592) | $247 (R4,446) | $359 (R6,462) |
-| **Break-even, conservative** | about 2 seasons | about 3 seasons | about 3–4 seasons |
+| **Zone A** | $444 (R7,992) | $779 (R14,022) | $1,074 (R19,332) |
+| **Full three-zone** | $576 (R10,368) | $975 (R17,550) | $1,348 (R24,264) |
+| **Season running** | $117 (R2,106) | $202 (R3,636) | $294 (R5,292) |
+| **Break-even, conservative** | about 2 seasons | about 3 seasons | about 4–5 seasons |
 
 ---
 

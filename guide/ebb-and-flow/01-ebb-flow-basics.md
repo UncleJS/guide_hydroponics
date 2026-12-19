@@ -11,11 +11,11 @@
 
 - [1. History and Origin](#1-history-and-origin)
 - [2. Core Principle: The Flood-and-Drain Cycle](#2-core-principle-the-flood-and-drain-cycle)
-- [3. Anatomy of an Ebb & Flow System](#3-anatomy-of-an-ebb-flow-system)
+- [3. Anatomy of an Ebb & Flow System](#3-anatomy-of-an-ebb--flow-system)
   - [Component Descriptions](#component-descriptions)
-- [4. The Overflow Fitting — The Critical Safety Device](#4-the-overflow-fitting-the-critical-safety-device)
+- [4. The Overflow Fitting — The Critical Safety Device](#4-the-overflow-fitting--the-critical-safety-device)
   - [How It Sets Flood Depth](#how-it-sets-flood-depth)
-  - [Fill Tube vs Overflow Tube](#fill-tube-vs-overflow-tube)
+  - [Fill/Drain Line vs Overflow](#filldrain-line-vs-overflow)
 - [5. Flood Frequency and Duration Science](#5-flood-frequency-and-duration-science)
   - [The Core Variables](#the-core-variables)
   - [Calculating Your Schedule](#calculating-your-schedule)
@@ -23,8 +23,8 @@
 - [6. Root Zone Dynamics During Flood and Drain](#6-root-zone-dynamics-during-flood-and-drain)
   - [The Wet-Dry Cycle Is the Point](#the-wet-dry-cycle-is-the-point)
   - [Anaerobic Risk](#anaerobic-risk)
-- [7. Ebb & Flow vs Other Systems Comparison](#7-ebb-flow-vs-other-systems-comparison)
-- [8. Why Ebb & Flow Suits a Wider Crop Range](#8-why-ebb-flow-suits-a-wider-crop-range)
+- [7. Ebb & Flow vs Other Systems Comparison](#7-ebb--flow-vs-other-systems-comparison)
+- [8. Why Ebb & Flow Suits a Wider Crop Range](#8-why-ebb--flow-suits-a-wider-crop-range)
   - [Strengths for Heavier Crops](#strengths-for-heavier-crops)
   - [Limitations](#limitations)
 - [9. Timer Science: Mechanical vs Digital Timers](#9-timer-science-mechanical-vs-digital-timers)
@@ -32,21 +32,18 @@
   - [Digital Timers](#digital-timers)
   - [Redundancy Strategy](#redundancy-strategy)
 - [10. What Happens During Pump or Timer Failure](#10-what-happens-during-pump-or-timer-failure)
-  - [Failure Mode A — Pump Stuck ON (Flood Won't Drain)](#failure-mode-a-pump-stuck-on-flood-wont-drain)
-  - [Failure Mode B — Pump or Timer Stuck OFF (No Floods)](#failure-mode-b-pump-or-timer-stuck-off-no-floods)
+  - [Failure Mode A — Pump Stuck ON (Flood Won't Drain)](#failure-mode-a--pump-stuck-on-flood-wont-drain)
+  - [Failure Mode B — Pump or Timer Stuck OFF (No Floods)](#failure-mode-b--pump-or-timer-stuck-off-no-floods)
   - [Emergency Protocol](#emergency-protocol)
 - [11. Scaling: Adding Tables and Channels](#11-scaling-adding-tables-and-channels)
 - [12. Pros and Cons Summary](#12-pros-and-cons-summary)
 - [13. Key Numbers Reference Card](#13-key-numbers-reference-card)
 
-
-[↑ Back to TOC](#table-of-contents)
-
 ## 1. History and Origin
 
 Ebb & Flow — also called flood-and-drain — is one of the oldest formalized hydroponic methods, with roots that pre-date modern hydroponics science. Flood irrigation itself goes back to ancient Egypt and Mesopotamia, where controlled inundation of grow beds was the foundation of agriculture. The hydroponic interpretation emerged alongside other technique-based growing systems in the 1970s and 1980s, developed in parallel with NFT and DWC as commercial greenhouse operators sought methods suited to heavier, more varied crops.
 
-Unlike NFT, which was developed by a single researcher (Dr. Allen Cooper) and published with precision, Ebb & Flow evolved empirically across commercial greenhouse operations in the Netherlands, Germany, and North America. Dutch growers in particular refined the technique during the 1980s for tomato, pepper, and cucumber production in rockwool slabs — a commercial application that remains dominant in high-end greenhouse production today.
+Unlike NFT, which was developed by a single researcher (Dr. Allen Cooper) and published with precision, Ebb & Flow evolved empirically across commercial greenhouse operations in the Netherlands, Germany, and North America. Commercially, ebb-and-flow benches and flood floors became standard in Dutch and North American greenhouses for potted plants, bedding plants, and transplants. Dutch greenhouse tomatoes, peppers, and cucumbers are not grown this way: they run on drip irrigation into rockwool or coco slabs, often drip-to-waste or with recirculated drain water.
 
 The home and hobby hydroponic market adopted Ebb & Flow extensively from the 1990s onward because it is forgiving, versatile, and requires only modest technical knowledge. A timer, a pump, a flood table, and a reservoir are all you need. The flood-and-drain cycle is easy to understand, easy to adjust, and tolerates a wider range of crops, media, and management styles than NFT.
 
@@ -65,10 +62,10 @@ The defining mechanism of Ebb & Flow is simple: the grow table is periodically f
 ```mermaid
 flowchart TD
     A["TIMER ACTIVATES PUMP"]
-    B["Pump floods table from below via fill tube<br/>(nutrient solution rises through media)"]
-    C["Overflow fitting limits flood height<br/>(excess drains back continuously while pump runs)"]
-    D["TIMER CUTS POWER TO PUMP<br/>(after 15–30 minutes)"]
-    E["Solution drains by gravity back to reservoir<br/>through drain/overflow tube"]
+    B["Pump floods table from below up the 1 in fill/drain line<br/>(nutrient solution rises through media, 9–12 min for three tables)"]
+    C["Overflow standpipe sets flood height<br/>(excess returns while the pump runs; time the flood from here)"]
+    D["TIMER CUTS POWER TO PUMP<br/>(15–30 minutes after the overflow starts running)"]
+    E["Solution drains by gravity back down the same 1 in line<br/>through the pump to the reservoir (no check valve)"]
     F["ROOT ZONE IS WET — roots absorb nutrients<br/>(flood phase)"]
     G["DRAIN PHASE — air rushes in to replace solution<br/>roots absorb oxygen — wet media dries gradually"]
     H["INTERVAL — media at field capacity or drying<br/>roots continue to extract moisture from media"]
@@ -107,27 +104,27 @@ flowchart TD
     OF1["TABLE 1 OVERFLOW<br/>1.5 in standpipe"]
     OF2["TABLE 2 OVERFLOW<br/>1.5 in standpipe"]
     OF3["TABLE 3 OVERFLOW<br/>1.5 in standpipe"]
-    DR1["TABLE 1 DRAIN<br/>1 in, gravity return"]
-    DR2["TABLE 2 DRAIN<br/>1 in, gravity return"]
-    DR3["TABLE 3 DRAIN<br/>1 in, gravity return"]
+    FD1["TABLE 1 FILL/DRAIN<br/>1 in, no check valve"]
+    FD2["TABLE 2 FILL/DRAIN<br/>1 in, no check valve"]
+    FD3["TABLE 3 FILL/DRAIN<br/>1 in, no check valve"]
 
     TIMER --> PUMP
     RES --> PUMP
-    PUMP --> T1
-    PUMP --> T2
-    PUMP --> T3
-    T1 --> OF1
-    T2 --> OF2
-    T3 --> OF3
-    T1 --> DR1
-    T2 --> DR2
-    T3 --> DR3
+    PUMP -->|pump ON: fills up| FD1
+    PUMP -->|pump ON: fills up| FD2
+    PUMP -->|pump ON: fills up| FD3
+    FD1 --> T1
+    FD2 --> T2
+    FD3 --> T3
+    T1 -->|excess while pumping| OF1
+    T2 -->|excess while pumping| OF2
+    T3 -->|excess while pumping| OF3
     OF1 --> RES
     OF2 --> RES
     OF3 --> RES
-    DR1 --> RES
-    DR2 --> RES
-    DR3 --> RES
+    T1 -.->|pump OFF: drains back down the same line| RES
+    T2 -.->|pump OFF: drains back down the same line| RES
+    T3 -.->|pump OFF: drains back down the same line| RES
 ```
 
 ### Component Descriptions
@@ -137,12 +134,11 @@ flowchart TD
 | **Reservoir** | Holds nutrient solution | 45 US gal (170 L) recommended, range 40–50 US gal (151–189 L). Food-grade, shaded, under the tables |
 | **Submersible pump** | Pumps solution up to the flood tables | 250 US gph (950 L/h) recommended, range 200–300 US gph (760–1,140 L/h), about 35 W. Timer-controlled |
 | **Timer** | Controls flood frequency and duration | Digital, 1-minute resolution, in a weatherproof box. Not a mechanical timer |
-| **Fill tube (inlet fitting)** | Carries solution from the pump to the table | ¾–1 in (19–25 mm) barbed fitting through the table base. This is not the overflow |
-| **Overflow fitting** | Sets maximum flood depth; returns excess while the pump runs | 1½ in (40 mm) bulkhead and standpipe, one per table |
-| **Flood tables** | Shallow watertight trays where plants grow | 3 tables, each 4 ft × 2 ft (1.22 m × 0.61 m), perfectly level. Food-safe plastic or a timber frame with pond liner |
+| **Fill/drain line** | Carries solution up from the pump to the table, then back down when the pump stops | 1 in (25 mm) bulkhead in the table floor, one per table. No check valve. There is no separate open drain. This is not the overflow |
+| **Overflow fitting** | Sets flood height; returns excess while the pump runs. It does not empty the bed | 1½ in (40 mm) bulkhead and standpipe, one per table, with its own return hose to the reservoir |
+| **Flood tables** | Shallow watertight trays where plants grow | 3 tables, each 4 ft × 2 ft (1.22 m × 0.61 m), perfectly level. Food-safe plastic, or a timber frame with 1×8 sides (7¼ in / 18 cm actual) and a fish-safe pond liner |
 | **Growing media** | LECA holds plants and buffers moisture | 5 in (13 cm) deep. 25 US gal (95 L) per table |
 | **Net pots** | Hold individual plants in the media | 2 in (50 mm) for greens and herbs; 3–4 in (75–100 mm) for fruiting crops |
-| **Drain** | Returns solution when the pump is off | 1 in (25 mm) bulkhead, one per table. Gravity. No drain pump |
 
 
 ---
@@ -152,59 +148,47 @@ flowchart TD
 
 ## 4. The Overflow Fitting — The Critical Safety Device
 
-The overflow fitting is the most important component in an Ebb & Flow system. Without it, leaving the pump running would flood the table until it overflows onto the floor, drowning roots in permanently standing water. The overflow fitting prevents this in two ways simultaneously.
+The overflow fitting is the most important component in an Ebb & Flow system. Without it, leaving the pump running would flood the table until it spills onto the ground. The overflow sets the flood height and sends the excess back to the reservoir. It does **not** stop a stuck-ON pump from drowning the roots: the level stays at the standpipe and the roots never get a drain phase. That fault needs the stuck-ON cutoff in [Guide 13](13-automation.md).
 
 ### How It Sets Flood Depth
 
 The overflow fitting is a standpipe — a vertical tube inserted through the base of the flood table. Its height above the table floor directly determines the maximum flood depth:
 
-```
-  OVERFLOW FITTING — HOW IT WORKS:
-
-  Table cross-section (side view):
-
-    ┌─────────────────────────────────────┐  ← table rim
-    │                                     │
-    │   CLAY PEBBLES / MEDIA (surface)    │
-    │  ← flood level (set by overflow)    │  ← top of overflow standpipe
-    │     about 3/4 in (2 cm) BELOW       │     (capillarity wets the top layer)
-    │     the media surface               │
-    │         roots in media              │
-    │                                     │
-    │  ← ← bottom of table ← ← ← ←      │
-    └──────┬──────────────────────┬───────┘
-           │                      │
-      FILL TUBE               OVERFLOW TUBE
-      (pump pushes          (drains at max level
-       solution IN)          continuously back
-                              to reservoir)
-
-  While pump runs:
-  - Solution enters via fill tube
-  - Rises to overflow height
-  - Any excess immediately exits via overflow back to reservoir
-  - Flood depth is PRECISELY controlled by overflow standpipe height
-
-  When pump stops:
-  - No more inflow
-  - All solution drains DOWN through the fill tube OR overflow tube
-  - Table empties completely by gravity
+```mermaid
+flowchart TD
+    subgraph TABLE["Flood table, side view — 1×8 sides, 5 in (13 cm) LECA"]
+        SURF["LECA surface"]
+        LEVEL["Flood level about 3/4 in (2 cm) below the surface<br/>= top of the overflow standpipe, about 4¼ in (11 cm) above the floor<br/>capillarity wets the top layer"]
+        ROOTS["Roots in LECA"]
+        FLOOR["Table floor"]
+        SURF --- LEVEL --- ROOTS --- FLOOR
+    end
+    PUMP["Pump ON"] -->|"solution enters up the 1 in fill/drain line"| FLOOR
+    LEVEL -->|"pump ON: excess spills into the 1½ in standpipe"| OF["Overflow return hose<br/>to reservoir"]
+    FLOOR -.->|"pump OFF: bed drains back down the same 1 in line<br/>through the pump, within 20 minutes"| RES["Reservoir below the table"]
+    OF --> RES
 ```
 
-### Fill Tube vs Overflow Tube
+While the pump runs, solution enters up the fill/drain line, rises to the standpipe lip, and any excess returns down the overflow. Flood depth is set by the standpipe height.
 
-Most Ebb & Flow tables use **two fittings through the table base**, not one:
+When the pump stops, inflow ends and the bed drains back down the same 1 in (25 mm) fill/drain line. The overflow carries nothing once the level falls below its lip, so it does not empty the bed.
+
+### Fill/Drain Line vs Overflow
+
+Each table in this build has **two fittings through the table floor**:
 
 | Fitting | Role During Flood | Role During Drain |
 |---------|-----------------|------------------|
-| **Fill/inlet fitting** | Solution pumped IN from below | Gravity drain path when pump off |
-| **Overflow fitting** | Sets max flood height; overflow returns to reservoir | Also drains — but primarily sets level |
+| **1 in (25 mm) fill/drain** | Solution pumped IN from below | The only drain path. The bed drains back down it, through the pump, to the reservoir. No check valve |
+| **1½ in (40 mm) overflow** | Sets flood height; returns excess to the reservoir | Nothing. Once the level falls below the lip it carries no water. It does not empty the bed |
+
+Do not add a separate open drain. An open 1 in drain passes about 5–7 US gpm (19–26 L/min), far more than the roughly 1 US gpm (4 L/min) the pump delivers to each table, so the table would never flood.
 
 The overflow standpipe height is adjustable — a taller or shorter standpipe changes the flood level. For this system:
 - **All crops, all three tables:** flood to about ¾ in (2 cm) below the LECA surface. On the 5 in (13 cm) bed the standpipe stands about 4¼ in (11 cm) above the table floor. Capillary action wets the top layer.
 - **Never flood above the media surface:** floating pebbles, surface algae, and oxygen starvation follow, and the water volume can run the reservoir down.
 
-> **Critical rule:** The design flood is the level about ¾ in (2 cm) below the media surface. It is not a 3–5 cm deep flood. Keep the top of each standpipe at least 1¼–2 in (3–5 cm) below the table rim so a blocked overflow still has freeboard before water spills on the floor. Keep each overflow clear of roots and debris. Each table has its own 1½ in (40 mm) overflow and its own 1 in (25 mm) drain.
+> **Critical rule:** The design flood is the level about ¾ in (2 cm) below the media surface. It is not a 3–5 cm deep flood. Keep the top of each standpipe at least 1¼–2 in (3–5 cm) below the table rim so a blocked overflow still has freeboard before water spills on the floor. Keep each overflow clear of roots and debris. Each table has its own 1½ in (40 mm) overflow and its own 1 in (25 mm) fill/drain line.
 
 
 ---
@@ -256,13 +240,18 @@ A flood cycle must be long enough to fully wet the media column from bottom to t
   Water to fill that pore space: about 10 US gal (38 L) per table
   Flood stops 3/4 in (2 cm) below the surface, so the real volume is a little less
 
-  Pump: 250 US gph (950 L/h) at modest head, about 4 US gal/min (15 L/min)
-  Time to fill one table's pore space: about 2–3 minutes
-  Three tables together: about 30 US gal (114 L) out of the 45 US gal (170 L) reservoir
+  Flood water held: about 8.5–10.6 US gal (32–40 L) per table,
+  26–32 US gal (98–121 L) for all three
 
-  Add a multiplier of about 3–4 for distribution and wetting lag.
+  Pump: 250 US gph (950 L/h) is the zero-head rating. At 3–4 ft (0.9–1.2 m)
+  of head it delivers about 150–180 US gph (570–680 L/h), about
+  2.5–3 US gal/min (9.5–11 L/min)
+  Time to fill all three tables to the overflow: about 9–12 minutes.
+  Measure it at commissioning with a stopwatch
 
-  Useful flood duration: 15–30 minutes
+  Useful flood duration: 15–30 minutes, counted from when the overflow
+  starts running, not from pump-on. Pump-on time = measured fill time
+  + 15–30 minutes
   The digital timer resolves to 1 minute, so 15 minutes is a choice, not a
   timer limit. Shorten toward 15 minutes in a heatwave if roots stay wet
   too long. Do not lengthen past 30 minutes hoping to replace a missed flood.
@@ -274,10 +263,9 @@ A flood cycle must be long enough to fully wet the media column from bottom to t
 |-------|---------------|----------------|-------|
 | LECA only (this build) | 15–30 min | 3× vegetative, 4× fruiting | 4× is the ceiling |
 | Coco coir only | — | Not used as flood-table fill | Holds water; Zone B and Zone C only |
-| 80% LECA / 20% coarse coco chips | 15–20 min | 3× per day | Do not push this mix to 4× |
-| Rockwool slabs | 10–15 min | 3–4× per day | Commercial reference only. Not a 5th flood |
+| 80% LECA / 20% coarse coco chips | 15–20 min at the overflow | 3× per day | Do not push this mix to 4× |
 
-**First-season rule:** Start at 3 floods per day for 15–20 minutes. One hour after a flood, the LECA should be moist inside the pebbles, not bone dry and not still full of free water. Fruiting crops may move to 4 floods per day. That is the last step. If a heatwave at 90–100°F (32–38°C) still stresses plants at 4 floods, shorten the duration and put on 40% shade.
+**First-season rule:** Start at 3 floods per day, holding 15–20 minutes at the overflow (inside the 15–30 minute band). One hour after a flood, the LECA should be moist inside the pebbles, not bone dry and not still full of free water. Fruiting crops may move to 4 floods per day. That is the last step. If a heatwave at 90–100°F (32–38°C) still stresses plants at 4 floods, shorten the duration and put on 40% shade.
 
 
 ---
@@ -294,13 +282,13 @@ The most important thing to understand about Ebb & Flow is that the **alternatin
 ```mermaid
 block-beta
   columns 1
-  block:flood["FLOOD PHASE (15–20 minutes)"]:1
+  block:flood["FLOOD PHASE (15–30 minutes at the overflow)"]:1
     columns 1
     f1["Root zone submerged in nutrient solution"]
     f2["Nutrients absorbed by roots across full media depth"]
     f3["Water fills media pore spaces — air temporarily displaced"]
   end
-  block:drain["DRAIN PHASE (first 5–10 minutes after pump off)"]:1
+  block:drain["DRAIN PHASE (up to 20 minutes after pump off)"]:1
     columns 1
     d1["Solution drains rapidly downward by gravity"]
     d2["Negative pressure created — fresh air PULLED into media from above"]
@@ -361,7 +349,7 @@ The risk arises when:
 | **Disease spread risk** | Medium (recirculating) | Medium (recirculating) | High | None | Low |
 | **Scalability** | Good (add tables) | Excellent (add channels) | Moderate | Low | Low |
 | **Beginner friendly** | Yes | Moderate | Moderate | Very | Very |
-| **Commercial use** | Very common (greenhouse tomatoes) | Very common (lettuce) | Common | Rare | Rare |
+| **Commercial use** | Very common (potted plants and transplants on flood benches) | Very common (lettuce) | Common | Rare | Rare |
 
 
 ---
@@ -460,7 +448,7 @@ For an outdoor system, a single timer failure can destroy an entire crop. Recomm
 
 1. **Log your timer settings:** Write down the flood schedule (start times, duration) — if the timer resets due to power cut, you can reprogram immediately
 2. **Battery backup timer:** Some digital timers have a small battery that holds the program during brief power outages — worth the small extra cost
-3. **Smart plug cutoff (required Tier 1):** A WiFi smart plug on the pump (e.g., Tapo, Kasa) must **cut pump power** if draw stays high for >35 minutes (stuck-ON), then alert. Remote monitoring and manual override are extras — alert alone is not the safety action
+3. **Smart plug cutoff (required Tier 1):** A WiFi smart plug on the pump (e.g., Tapo, Kasa) must **cut pump power** if draw stays high for >50 minutes (stuck-ON), then alert. Remote monitoring and manual override are extras — alert alone is not the safety action
 4. **Physical inspection rule:** Check that the pump is actually running during each flood cycle (at least once per day) — you cannot rely on the timer display alone
 
 
@@ -493,7 +481,7 @@ This occurs if the timer fails in the ON position, the timer program is corrupte
 
   IMMEDIATE RESPONSE:
   1. Cut power to the pump
-  2. Confirm each table's own drain and overflow are clear
+  2. Confirm each table's fill/drain line and overflow are clear
   3. Inspect roots — trim and treat if rot has started
   4. Repair or replace the timer before the next flood
 ```
@@ -526,7 +514,7 @@ This is the more common failure mode — the pump stops and no further floods oc
 - Keep a spare pump (same model or compatible)
 - Know the manual override on your timer (most have a manual ON button)
 - Keep a watering can accessible at all times during the growing season
-- If away from home: the required WiFi smart plug on the pump circuit must cut power on stuck-ON (>35 min continuous draw), then alert — do not rely on alert-only monitoring
+- If away from home: the required WiFi smart plug on the pump circuit must cut power on stuck-ON (>50 min continuous draw), then alert — do not rely on alert-only monitoring
 
 
 ---
@@ -546,9 +534,11 @@ This build is three 4 ft × 2 ft (1.22 m × 0.61 m) tables on one 45 US gal (170
     buy 90 US gal (340 L)
   ─ Reservoir 45 US gal (170 L), acceptable 40–50 US gal (151–189 L)
   ─ Pump 250 US gph (950 L/h), acceptable 200–300 US gph (760–1,140 L/h), about 35 W
-  ─ About 10 US gal (38 L) of solution leaves the reservoir per table at full flood
-  ─ Three tables at once: about 30 US gal (114 L) out, about 15 US gal (57 L) still
-    in a 45 US gal reservoir. The pump stays submerged.
+  ─ About 8.5–10.6 US gal (32–40 L) of solution leaves the reservoir per table
+    at full flood
+  ─ Three tables at once: 26–32 US gal (98–121 L) out. Keep the tank at or above
+    the 40 US gal (151 L) minimum line with the tables drained, so the pump
+    stays submerged mid-flood
 
   Optional later — more reservoir on the same three tables:
   ─ A larger tank than 50 US gal (189 L) adds buffer. It is not required.
@@ -568,14 +558,18 @@ This build is three 4 ft × 2 ft (1.22 m × 0.61 m) tables on one 45 US gal (170
   ─ Valves or a second digital timer can do that.
   ─ EC is still one number. All three tables share the reservoir. You cannot
     run lettuce at 1.2 mS/cm and tomato at 3.0 mS/cm in the same tank.
-  ─ Set EC for the crops that are actually in the tables. When Tables 1 and 2
-    are fruiting, either accept that Table 3 leafy crops sit at the high end
-    of their range, or use Table 3 for a later fruiting crop.
+  ─ Pick the tank EC from the crop combination (design constants, "Tank EC
+    by crop combination"): tomato with pepper/eggplant 2.5–3.0; pepper or
+    eggplant without tomato 2.0–2.5; cucumber/zucchini 2.0–2.4; tomato with
+    cucumber or zucchini 2.2–2.5.
+  ─ Leafy crops on Table 3 only while the tank is at or below 2.0 mS/cm
+    (lettuce at or below 1.8). Above 2.0, use Table 3 for a later fruiting
+    crop, or grow the greens in NFT or Kratky.
 ```
 
 When you add hardware, also check:
 - **Manifold:** this build feeds three tables from a 1 in (25 mm) supply. A fourth table or a long run wants 1¼ in (32 mm)
-- **Drains:** each table keeps its own 1 in (25 mm) drain and its own 1½ in (40 mm) overflow. They must all be able to return without the reservoir overflowing
+- **Returns:** each table keeps its own 1 in (25 mm) fill/drain line and its own 1½ in (40 mm) overflow. A fourth table's flood water must fit in the tank's headroom when it drains back
 - **Timers:** a second digital timer is reasonable. A mechanical timer is still not the outdoor default
 
 
@@ -627,10 +621,13 @@ When you add hardware, also check:
 | Vegetative floods | 3× per day |
 | Fruiting floods | 4× per day. This is the ceiling |
 | Pump | 250 US gph (950 L/h), range 200–300 US gph (760–1,140 L/h), about 35 W |
-| Reservoir | 45 US gal (170 L), range 40–50 US gal (151–189 L) |
+| Reservoir | 45 US gal (170 L), range 40–50 US gal (151–189 L). Minimum 40 US gal (151 L) with tables drained |
 | LECA | 5 in (13 cm). 25 US gal (95 L) per table. Buy 90 US gal (340 L) |
 | Overflow | 1½ in (40 mm), one per table. Standpipe about 4¼ in (11 cm) on this bed |
-| Drain | 1 in (25 mm), one per table |
+| Fill/drain | 1 in (25 mm), one per table. Pump fills up it; bed drains back down it. No check valve, no separate open drain |
+| Fill time | 9–12 minutes for three tables. Measure at commissioning. Time the flood from overflow start |
+| Drain time | Tables empty within 20 minutes of pump-off. A float still up at 45 minutes is an alarm |
+| Tank EC | One number, set by the crop combination. Tomato with pepper/eggplant 2.5–3.0 |
 | Timer | Digital, 1-minute resolution, weatherproof box |
 | Net pots | 2 in (50 mm) greens and herbs; 3–4 in (75–100 mm) fruiting |
 | Missed-flood buffer | Moist LECA holds 8–24 hours |

@@ -9,22 +9,23 @@
 
 ## Table of Contents
 
-- [1. Why Nutrients Matter in Ebb & Flow Hydroponics](#1-why-nutrients-matter-in-ebb-flow-hydroponics)
+- [1. Why Nutrients Matter in Ebb & Flow Hydroponics](#1-why-nutrients-matter-in-ebb--flow-hydroponics)
 - [2. The 17 Essential Plant Nutrients](#2-the-17-essential-plant-nutrients)
   - [Macronutrients (needed in large quantities)](#macronutrients-needed-in-large-quantities)
   - [Secondary Macronutrients (needed in moderate quantities)](#secondary-macronutrients-needed-in-moderate-quantities)
-  - [Micronutrients (needed in trace quantities — but still essential)](#micronutrients-needed-in-trace-quantities-but-still-essential)
+  - [Micronutrients (needed in trace quantities — but still essential)](#micronutrients-needed-in-trace-quantities--but-still-essential)
 - [3. NPK at Each Growth Stage](#3-npk-at-each-growth-stage)
-- [4. EC — Electrical Conductivity in E&F Systems](#4-ec-electrical-conductivity-in-ef-systems)
+- [4. EC — Electrical Conductivity in E&F Systems](#4-ec--electrical-conductivity-in-ef-systems)
   - [What EC Measures](#what-ec-measures)
   - [Why E&F Tolerates Slightly Higher EC](#why-ef-tolerates-slightly-higher-ec)
   - [EC Target Ranges by Crop](#ec-target-ranges-by-crop)
-- [5. pH — Management in Media vs Solution](#5-ph-management-in-media-vs-solution)
+  - [Tank EC by Crop Combination](#tank-ec-by-crop-combination)
+- [5. pH — Management in Media vs Solution](#5-ph--management-in-media-vs-solution)
   - [Target pH Range](#target-ph-range)
   - [How Clay Pebbles Affect pH](#how-clay-pebbles-affect-ph)
   - [pH Drift Patterns in E&F](#ph-drift-patterns-in-ef)
 - [6. Two-Part vs Three-Part vs One-Part Nutrients](#6-two-part-vs-three-part-vs-one-part-nutrients)
-- [7. Masterblend Trio — Mixing Recipe for E&F](#7-masterblend-trio-mixing-recipe-for-ef)
+- [7. Masterblend Trio — Mixing Recipe for E&F](#7-masterblend-trio--mixing-recipe-for-ef)
   - [Personal Protective Equipment and Storage](#personal-protective-equipment-and-storage)
   - [Components](#components)
   - [Standard Mixing Recipe (per US gallon)](#standard-mixing-recipe-per-us-gallon)
@@ -32,22 +33,19 @@
 - [8. General Hydroponics Flora Series Schedule](#8-general-hydroponics-flora-series-schedule)
 - [9. Nutrient Solution Temperature](#9-nutrient-solution-temperature)
   - [Target Solution Temperature](#target-solution-temperature)
-- [10. Reservoir Top-Up vs Full Change — E&F Specifics](#10-reservoir-top-up-vs-full-change-ef-specifics)
+- [10. Reservoir Top-Up vs Full Change — E&F Specifics](#10-reservoir-top-up-vs-full-change--ef-specifics)
   - [Top-Up Rule](#top-up-rule)
   - [The Salt Accumulation Problem in E&F Media](#the-salt-accumulation-problem-in-ef-media)
   - [Media Flush Protocol](#media-flush-protocol)
 - [11. Visual Nutrient Deficiency and Toxicity Guide](#11-visual-nutrient-deficiency-and-toxicity-guide)
-  - [Mobility of Nutrients — Key Diagnostic Clue](#mobility-of-nutrients-key-diagnostic-clue)
+  - [Mobility of Nutrients — Key Diagnostic Clue](#mobility-of-nutrients--key-diagnostic-clue)
   - [Deficiency Quick Reference](#deficiency-quick-reference)
   - [Toxicity Signs](#toxicity-signs)
-- [12. Organic Hydroponics in E&F — Advantages and Challenges](#12-organic-hydroponics-in-ef-advantages-and-challenges)
+- [12. Organic Hydroponics in E&F — Advantages and Challenges](#12-organic-hydroponics-in-ef--advantages-and-challenges)
   - [Why E&F Suits Organic Better Than NFT](#why-ef-suits-organic-better-than-nft)
   - [Common Organic Nutrient Sources](#common-organic-nutrient-sources)
 - [13. Water Volume Calculator Reference](#13-water-volume-calculator-reference)
   - [Reservoir Volume and E&F Flood Cycling](#reservoir-volume-and-ef-flood-cycling)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. Why Nutrients Matter in Ebb & Flow Hydroponics
 
@@ -118,13 +116,13 @@ flowchart TD
     A["SEEDLING (0–2 weeks)<br/>NPK: 1 : 1.5 : 1<br/>EC: 0.5–0.8 mS/cm<br/>Priority: root establishment, minimal foliar growth"]
     B["VEGETATIVE (2–6 weeks for greens; 4–10 weeks for fruiting)<br/>NPK: 3 : 1 : 2<br/>EC: crop-specific (see Section 4)<br/>Priority: canopy development, root zone expansion"]
     C["PRE-FLOWERING / TRANSITION<br/>NPK: 2 : 2 : 2<br/>EC: start increasing for fruiting crops<br/>Priority: strengthening stems, initiating flower sites"]
-    D["FLOWERING / FRUITING (tomatoes, peppers, cucumbers)<br/>NPK: 1 : 2 : 3<br/>EC: tomato 2.5–3.5; pepper 2.0–3.0<br/>Priority: fruit set, fruit development, sugar loading"]
+    D["FLOWERING / FRUITING (tomatoes, peppers, cucumbers)<br/>NPK: 1 : 2 : 3<br/>EC: one tank number from the crop combination<br/>tomato with pepper/eggplant 2.5–3.0<br/>Priority: fruit set, fruit development, sugar loading"]
     E["LATE FRUIT / RIPENING<br/>NPK: 1 : 1.5 : 4<br/>EC: maintain or increase slightly<br/>Priority: final fruit quality, sugars, cell wall integrity"]
 
     A --> B --> C --> D --> E
 ```
 
-**E&F note on shared solution:** Table 1 is one indeterminate tomato or one cucumber. Table 2 is pepper, eggplant (aubergine), or zucchini (courgette), 1–2 plants. Table 3 is leafy greens or a later fruiting crop. All three tables share the 45 US gal (170 L) reservoir, so they share one EC. Separate tables let you pick crops that can live on that one number. They do not give you two ECs. When Tables 1 and 2 are fruiting, run the fruiting target and either keep Table 3 leafy crops at the high end of their range or switch Table 3 to a later fruiting crop. Flood counts can still differ: 3× per day vegetative, 4× per day fruiting, and 4× is the ceiling.
+**E&F note on shared solution:** Table 1 is one indeterminate tomato or one cucumber. Table 2 is pepper, eggplant (aubergine), or zucchini (courgette), 1–2 plants. Table 3 is leafy greens or a later fruiting crop. All three tables share the 45 US gal (170 L) reservoir, so they share one EC. Separate tables let you pick crops that can live on that one number. They do not give you two ECs. Pick that one EC from the [tank EC by crop combination](#tank-ec-by-crop-combination) table. Leafy crops stay on Table 3 only while the tank is at or below 2.0 mS/cm (lettuce at or below 1.8). Once the tank goes above 2.0 for fruiting, switch Table 3 to a later fruiting crop or move the greens to NFT or Kratky. Flood counts can still differ: 3× per day vegetative, 4× per day fruiting, and 4× is the ceiling.
 
 
 ---
@@ -167,7 +165,7 @@ In NFT, roots are bathed continuously in the nutrient solution — any osmotic s
 | Cilantro/parsley | 0.8–1.0 | 1.2–1.6 | — | 1.8 |
 | Mint | 0.8–1.0 | 1.2–1.6 | — | 2.0 |
 | Kale | 1.0–1.2 | 1.6–2.2 | 2.0–2.5 | 2.8 |
-| Cherry tomatoes | 0.8–1.2 | 2.0–2.8 | 2.5–3.5 | 3.5 |
+| Cherry tomatoes | 0.8–1.2 | 2.0–2.8 | 2.5–3.0 | 3.0 |
 | Peppers | 0.8–1.2 | 2.0–2.8 | 2.0–3.0 | 3.0 |
 | Cucumbers | 1.0–1.4 | 2.0–2.5 | 2.2–2.8 | 2.8 |
 | Zucchini (courgette) | 1.0–1.2 | 1.8–2.4 | 1.8–2.4 | 2.4 |
@@ -177,7 +175,22 @@ In NFT, roots are bathed continuously in the nutrient solution — any osmotic s
 | Beetroot (bags) | 0.8–1.0 | 1.2–1.6 | 1.4–2.0 | 2.0 |
 | Carrots (bags) | 0.6–0.8 | 1.0–1.4 | 1.4–1.8 | 2.0 |
 
-> **Shared-reservoir note:** Zone C fertigation stops at 2.0 mS/cm. Beet (beetroot) does not get a higher target. On the flood tables, one reservoir means one EC. A lettuce and herb season on Table 3, with Tables 1 and 2 not yet fruiting, sits around 1.0–1.6 mS/cm. Once Table 1 is fruiting, the tank moves to that crop's fruiting EC.
+> **Shared-reservoir note:** These per-crop ranges are for choosing which crops can share the tank. They are not three ECs for three tables. Zone C fertigation stops at 2.0 mS/cm. Beet (beetroot) does not get a higher target. The tomato fruiting range of 2.5–3.5 you may see elsewhere is the NFT CH4 number for its own 10 US gal tank. It does not apply here.
+
+### Tank EC by Crop Combination
+
+One reservoir feeds all three tables, so the tank runs **one** EC. Set it from what is planted together:
+
+| Planted together | Tank EC (mS/cm) |
+|------------------|-----------------|
+| Tomato with pepper and/or eggplant (aubergine) | 2.5–3.0 |
+| Pepper and/or eggplant (aubergine), no tomato | 2.0–2.5 |
+| Cucumber and/or zucchini (courgette) | 2.0–2.4 |
+| Tomato with cucumber or zucchini (courgette) | 2.2–2.5, a compromise |
+| Leafy crops on Table 3 with any fruiting crop | Only when the tank is at or below 2.0. Lettuce stays at or below 1.8. Above 2.0, move the leafy crop to NFT, Kratky, or a second season |
+| All leafy (lettuce, herbs, pak choi) | 1.2–1.8 |
+
+Before Tables 1 and 2 start fruiting, a young-plant tank around 1.4–1.8 mS/cm suits leafy crops on Table 3 as well. Raise the tank to the fruiting combination only when Table 3 holds a fruiting crop or has been cleared.
 
 
 ---
@@ -205,7 +218,10 @@ Even with prepared pebbles, some pH rise will occur during early use:
   Month 2+:                 Surface alkalinity stabilizes — pH creep reduces
                             Ongoing pH management is standard for any system
 
-  Response: Check pH daily. Adjust with pH Down as needed.
+  Response: Check pH daily. Adjust with pH Down (75–85% phosphoric acid):
+  start at 0.1–0.25 ml per US gal (0.03–0.07 ml/L), or pre-dilute 1:10 in
+  water. Stir, wait 5 minutes, measure, repeat. For the 45 US gal tank that
+  is about 5–11 ml for the first dose.
   If pH is rising faster than 0.5 per day, re-soak clay pebbles and do a full
   reservoir change — residual alkalinity is too high.
 ```
@@ -218,7 +234,7 @@ pH drift in E&F follows the same plant-driven patterns as other hydroponic syste
 - **pH falling:** Plants consuming cations (NH₄⁺, K⁺, Ca²⁺, Mg²⁺) → pH falls. More common in fruiting stage.
 - **Stable pH:** Balance between plant uptake and media buffering — the best-case scenario.
 
-**E&F-specific tip:** Media can sit above the reservoir. A reservoir at pH 6.0 can hide media at 6.4–6.8. Sample 2 in (5 cm) into wet LECA, just after a flood. Iron and manganese lockout with a correct reservoir pH is a reason to flush (Section 10) and check that sample.
+**E&F-specific tip:** Media can sit above the reservoir. A reservoir at pH 6.0 can hide media at 6.4–6.8. Just after a flood, draw a sample from a sampling tube set in the LECA, or catch the first drain-back water, and test that in a cup. Never push a glass pH probe into LECA: the pebbles crack the bulb. Iron and manganese lockout with a correct reservoir pH is a reason to flush (Section 10) and check that sample.
 
 **Nutrient availability by pH (reference):**
 
@@ -327,9 +343,9 @@ Doses are per 1 US gal (3.8 L). The gram-per-liter figure is the same dose, not 
 | 1.4–1.6 mS/cm (base veg) | 2.4 g (0.63 g/L) | 2.4 g (0.63 g/L) | 1.2 g (0.32 g/L) |
 | 2.0 mS/cm | 3.2 g (0.85 g/L) | 3.2 g (0.85 g/L) | 1.6 g (0.42 g/L) |
 | 2.5 mS/cm (early fruit) | 4.0 g (1.06 g/L) | 4.0 g (1.06 g/L) | 2.0 g (0.53 g/L) |
-| 3.5 mS/cm (peak fruit) | 5.6 g (1.48 g/L) | 5.6 g (1.48 g/L) | 2.8 g (0.74 g/L) |
+| 3.0 mS/cm (peak fruit, tank ceiling) | 4.8 g (1.27 g/L) | 4.8 g (1.27 g/L) | 2.4 g (0.63 g/L) |
 
-> **Verify with the EC meter.** Source-water EC and new LECA both move the reading. Zone C fertigation still stops at 2.0 mS/cm. The 3.5 mS/cm row is for a fruiting flood table, not for beet (beetroot).
+> **Verify with the EC meter.** Source-water EC and new LECA both move the reading. Zone C fertigation still stops at 2.0 mS/cm. The 3.0 mS/cm row is the ceiling for the shared flood-table tank (tomato with pepper or eggplant), not for beet (beetroot).
 
 
 ---
@@ -351,10 +367,10 @@ Doses are per US gallon, with the per-liter figure in brackets. Add FloraMicro f
 | Pre-flower / transition | 11.4 ml (3 ml/L) | 11.4 ml (3 ml/L) | 11.4 ml (3 ml/L) | 2.0–2.5 |
 | Early bloom | 7.6 ml (2 ml/L) | 15.1 ml (4 ml/L) | 11.4 ml (3 ml/L) | 2.0–2.5 |
 | Mid bloom (fruiting crops) | 3.8 ml (1 ml/L) | 18.9 ml (5 ml/L) | 11.4 ml (3 ml/L) | 2.5–3.0 |
-| Late bloom / ripening | 0 | 22.7 ml (6 ml/L) | 11.4 ml (3 ml/L) | 2.5–3.5* |
+| Late bloom / ripening | 0 | 22.7 ml (6 ml/L) | 11.4 ml (3 ml/L) | 2.5–3.0* |
 | Flush (final week) | 0 | 0 | 0 | 0.2–0.4 |
 
-\*Land inside this design's crop caps: tomato fruiting **2.5–3.5**, pepper fruiting **2.0–3.0**. Cap pepper at 3.0 even if the bottle schedule would go higher.
+\*Land inside the [tank EC by crop combination](#tank-ec-by-crop-combination) table. The shared tank tops out at **3.0** even if the bottle schedule would go higher. Dilute the bottle doses to hit the combination EC.
 
 > Always add FloraMicro first when mixing multiple components. The flush week (plain water only) in the final week before harvest reduces residual salts in the media and plant tissue — more important in E&F than in NFT because of salt accumulation in clay pebbles.
 
@@ -426,9 +442,12 @@ This is the most important nutrient management issue specific to Ebb & Flow that
                    ─ Root tips browning from osmotic stress
                    ─ pH in media diverging from reservoir pH
 
-  DETECTION:
-  Just after a flood, push a calibrated EC probe 2 in (5 cm) into wet LECA.
-  Compare with the reservoir.
+  DETECTION (weekly from June):
+  Just after a flood, draw solution from a sampling tube set in the LECA
+  (a 1 in / 25 mm perforated pipe pushed to the table floor before planting),
+  or catch the first drain-back water as the table empties. Test that sample
+  in a cup with the calibrated EC meter. Compare with the reservoir.
+  Do not push a probe into the LECA. A glass pH bulb cracks.
   Media EC more than 0.5 mS/cm above the reservoir: flush.
   Media EC 1.0 mS/cm or more above the reservoir: flush the same day.
   A gap of 0.5–1.0 is not "always normal." It is already past the flush trigger.
@@ -437,20 +456,27 @@ This is the most important nutrient management issue specific to Ebb & Flow that
 ### Media Flush Protocol
 
 ```
-  MEDIA FLUSH PROCEDURE (monthly minimum, or when EC test triggers it):
+  MEDIA FLUSH PROCEDURE (when the weekly media EC test reads more than
+  0.5 mS/cm above the reservoir; the same day at +1.0 mS/cm):
 
-  1. Do a full reservoir change (fresh plain water, no nutrients)
-  2. Run 3–4 extra flood cycles with plain water at pH 5.8 (no nutrients)
-     — flood every 30 minutes for 2 hours — more cycles than normal
-  3. This flushes accumulated salts from media pore spaces back into reservoir
-  4. Drain reservoir (now contains dissolved salt waste) and dispose
-  5. Refill with fresh nutrient solution
-  6. Resume normal flood schedule
-  7. Optional: after flush, measure EC in media (should now match reservoir)
+  1. Empty the reservoir and refill it with plain water at pH 5.8
+     (no nutrients). Best done at the scheduled full change
+  2. Run 3–4 short floods with that water. Run each one only until the
+     overflow starts, then stop the pump. Start the next flood 45–60 minutes
+     after the last one, so each table drains fully (within 20 minutes)
+     and the pebbles give up salt between floods
+     (No pump time to spare? Top-water each table slowly with a watering can
+      of pH 5.8 water until it runs out of the drain-back line instead)
+  3. Test the drain-back water. When it reads within 0.5 mS/cm of the
+     flush water, the media is clean
+  4. Empty the reservoir (it now holds the salts). Pour it down a house
+     drain (sanitary sewer), or spread it thinly over a lawn. Not into a
+     storm drain
+  5. Refill with fresh nutrient solution at the combination EC
+  6. Resume the normal flood schedule
 
-  NOTE: During flush day, plants receive no nutrients — this is acceptable.
-  Doing a media flush every 4 weeks prevents chronic salt accumulation.
-  Commercial growers flush at every reservoir change (weekly/bi-weekly).
+  NOTE: On flush day the plants get no nutrients — that is acceptable.
+  This is the one flush protocol for the whole guide set.
 ```
 
 **Reservoir change frequency for E&F:**
@@ -469,7 +495,7 @@ This is the most important nutrient management issue specific to Ebb & Flow that
   Schedule: full reservoir change every 10–14 days.
   Also change sooner on any trigger above.
   Flush the media when the +0.5 mS/cm test says so, not on a looser "monthly is fine" rule
-  that ignores the probe.
+  that ignores the sample.
 ```
 
 
@@ -537,7 +563,7 @@ Unlike NFT's thin film (minimal media surface for microbial colonization), E&F s
 | Organic particle clogging risk | High (narrow channels) | Low (open media, large pore spaces) |
 | Microbial stability | Poor — flow washes microbes | Good — stable colonization on clay |
 | EC meter accuracy | Unreliable with organics | Same issue — but visual plant observation helps |
-| Biofilm management | Difficult | Manageable with monthly flush |
+| Biofilm management | Difficult | Manageable with the media flush and full changes |
 
 **The verdict:** E&F with clay pebbles is genuinely compatible with organic hydroponics. The media acts as a biofilter, breaking down organic nutrients into plant-available forms. This is the principle behind aquaponics and RDWC systems with biofiltration — applied here to a flood table.
 
@@ -568,11 +594,18 @@ The reservoir is **45 US gal (170 L)**, acceptable range **40–50 US gal (151�
 
   Each table holds 25 US gal (95 L) of LECA, 5 in (13 cm) deep.
   Pore space is about 40%, and the flood stops 3/4 in (2 cm) below the surface.
-  Water out per table at full flood: about 10 US gal (38 L).
-  Three tables at once: about 30 US gal (114 L) out of the reservoir.
-  Remaining in a 45 US gal tank: about 15 US gal (57 L). The pump stays covered.
-  That water drains back. It is not used up. Daily loss is transpiration and
-  evaporation, often 1–2 US gal (4–8 L) in warm weather.
+  Water out per table at full flood: about 8.5–10.6 US gal (32–40 L).
+  Three tables at once: 26–32 US gal (98–121 L) out of the reservoir.
+  Remaining in a full 45 US gal tank: about 13–19 US gal (49–72 L).
+  The pump stays covered.
+
+  RESERVOIR MINIMUM: with all three tables drained, keep the tank at or
+  above 40 US gal (151 L). Mark that line on the tank. Below it, the pump
+  can draw air mid-flood.
+
+  The flood water drains back. It is not used up. Daily loss is
+  transpiration and evaporation: 2–5 US gal (8–19 L) a day in June–August
+  (SA: December–February). Top up daily in a heatwave.
 
   TOP-UP (see the rule above):
   ─ EC at or above target → plain water at pH 5.8–6.2
@@ -585,7 +618,8 @@ The reservoir is **45 US gal (170 L)**, acceptable range **40–50 US gal (151�
   Calcium nitrate   2.4 g × 45 = 108 g
   Epsom salt        1.2 g × 45 = 54 g
 
-  Early fruit, EC about 2.5 mS/cm (same ratio, scaled):
+  Early fruit, EC about 2.5 mS/cm (same ratio, scaled).
+  Pick the fruiting EC from the tank EC by crop combination table:
   Masterblend       4.0 g × 45 = 180 g
   Calcium nitrate   4.0 g × 45 = 180 g
   Epsom salt        2.0 g × 45 = 90 g

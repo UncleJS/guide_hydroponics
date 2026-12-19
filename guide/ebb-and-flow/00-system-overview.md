@@ -11,17 +11,17 @@
 
 - [System Summary](#system-summary)
 - [Zone Design](#zone-design)
-  - [Zone A — Ebb & Flow Flood Tables](#zone-a-ebb-flow-flood-tables)
-  - [Zone B — Microgreens Station](#zone-b-microgreens-station)
-  - [Zone C — Root Veg Grow Bags](#zone-c-root-veg-grow-bags)
+  - [Zone A — Ebb & Flow Flood Tables](#zone-a--ebb--flow-flood-tables)
+  - [Zone B — Microgreens Station](#zone-b--microgreens-station)
+  - [Zone C — Root Veg Grow Bags](#zone-c--root-veg-grow-bags)
 - [System Architecture Diagrams](#system-architecture-diagrams)
 - [Component Inventory](#component-inventory)
 - [Seasonal Grow Calendar](#seasonal-grow-calendar)
 - [4-Week Build Timeline](#4-week-build-timeline)
-  - [Week 1 — Procurement & Preparation](#week-1-procurement-preparation)
-  - [Week 2 — Build Frames & Tables](#week-2-build-frames-tables)
-  - [Week 3 — Plumbing, Timer & Testing](#week-3-plumbing-timer-testing)
-  - [Week 4 — LECA, Nutrients & First Plants](#week-4-leca-nutrients-first-plants)
+  - [Week 1 — Procurement & Preparation](#week-1--procurement--preparation)
+  - [Week 2 — Build Frames & Tables](#week-2--build-frames--tables)
+  - [Week 3 — Plumbing, Timer & Testing](#week-3--plumbing-timer--testing)
+  - [Week 4 — LECA, Nutrients & First Plants](#week-4--leca-nutrients--first-plants)
 - [Daily Quick-Start Checklist](#daily-quick-start-checklist)
 - [Success Criteria](#success-criteria)
 - [Guide Index](#guide-index)
@@ -39,7 +39,7 @@ A **medium-scale outdoor Ebb & Flow (flood-and-drain)** system for an inland mid
 | **Zone B — Microgreens Station** | Tray-based, coco coir media, manual/wicking | Sunflower, pea shoots, radish, broccoli, amaranth, wheatgrass |
 | **Zone C — Root Veg Grow Bags** | Passive grow bags, 60% coco / 30% perlite / 10% vermiculite, manual fertigation | Radishes, carrots, beet (beetroot) |
 
-**Critical difference from NFT:** Ebb & Flow uses a timer to control flood cycles. A timer that fails ON (pump runs continuously) will flood roots permanently and cause root rot within 2–4 hours. **Fit stuck-ON cutoff before the first crop:** Tier 1 — a smart plug that **cuts pump power** on >35 min continuous draw, then alerts. Tier 2 — three table floats that **open the pump relay** if any table is still flooded after pump-off — see [Guide 13 — Automation](13-automation.md). Alert alone is not enough. A missed flood is a different fault: moist LECA buffers **8–24 hours**.
+**Critical difference from NFT:** Ebb & Flow uses a timer to control flood cycles. A timer that fails ON (pump runs continuously) will flood roots permanently and cause root rot within 2–4 hours. **Fit stuck-ON cutoff before the first crop:** Tier 1 — a smart plug that **cuts pump power** on >50 min continuous draw, then alerts. Tier 2 — three table floats that **open the pump relay** if any table is still flooded after pump-off — see [Guide 13 — Automation](13-automation.md). Alert alone is not enough. A missed flood is a different fault: moist LECA buffers **8–24 hours**.
 
 **Electrical:** 120 V outdoor GFCI (SA: 230 V, 30 mA earth-leakage). Put the timer and plugs in a weatherproof box.
 
@@ -61,10 +61,14 @@ A **medium-scale outdoor Ebb & Flow (flood-and-drain)** system for an inland mid
 | Flood duration | 15–30 minutes per cycle. In a heatwave, shorten the duration; do not add a 5th flood |
 | Pump | 250 US gph (950 L/h) recommended. Range 200–300 US gph (760–1,140 L/h). About 35 W (range 25–45 W) |
 | Timer | Digital, 1-minute resolution, in a weatherproof box |
-| Reservoir | 45 US gal (170 L) recommended. Acceptable range 40–50 US gal (151–189 L). Sits below the drains |
-| Table level | Must be **perfectly level** — use a spirit level; even ¼ in (6 mm) of tilt causes uneven flooding |
-| Overflow | 1½ in (40 mm) bulkhead and standpipe, one per table |
-| Drain | 1 in (25 mm) bulkhead, one per table. Gravity return — the reservoir must be lower than the drain port |
+| Reservoir | 45 US gal (170 L) recommended. Acceptable range 40–50 US gal (151–189 L). Sits below the tables |
+| Table level | Must be **perfectly level** — use a spirit level; more than 3/16 in (5 mm) of tilt over 4 ft causes uneven flooding |
+| Table sides | 1×8 boards (7¼ in / 18 cm actual). A 1×6 leaves no freeboard over 5 in of LECA |
+| Overflow | 1½ in (40 mm) bulkhead and standpipe, one per table. It sets the flood height and returns any excess to the reservoir while the pump runs. It does not empty the bed |
+| Fill/drain | 1 in (25 mm) bulkhead in the table floor, one per table. The pump fills the table **up this line**; with no check valve, the bed drains back **down the same line** when the pump stops. There is no separate open drain. The reservoir must sit lower than the tables |
+| Fill time | Measure at commissioning. Expect 9–12 minutes to fill all three tables. Count the flood from when the overflow starts running, not from pump-on |
+| Drain time | Tables empty within 20 minutes of pump-off. A float still up at 45 minutes is an alarm |
+| Reservoir minimum | 40 US gal (151 L) with all three tables drained. Mark the line on the tank. Summer loss is 2–5 US gal (8–19 L) a day |
 | Full change | Every 10–14 days, sooner if EC will not hold, the solution smells, or roots slime |
 
 **Table assignment:**
@@ -76,7 +80,7 @@ A **medium-scale outdoor Ebb & Flow (flood-and-drain)** system for an inland mid
 
 | Property | Value |
 |----------|-------|
-| Shelf | 24 in × 20 in (61 cm × 51 cm), two tiers, about 36 in (91 cm) tall |
+| Shelf | 24 in × 20 in (61 cm × 51 cm), three tiers, about 48 in (122 cm) tall. Two trays per tier |
 | Trays | 6 trays, each 10 in × 20 in (25 cm × 50 cm) |
 | Media | Coco coir, 1–1¼ in (2.5–3 cm) deep |
 | Water | Plain water, pH 5.8–6.2. No nutrients on the standard crops |
@@ -109,26 +113,26 @@ A **medium-scale outdoor Ebb & Flow (flood-and-drain)** system for an inland mid
 ```mermaid
 flowchart TD
     subgraph ZoneA["ZONE A — EBB AND FLOW TABLES"]
-        T1["TABLE 1<br/>1 tomato or cucumber"] --> OF1["Table 1 overflow<br/>1.5 in standpipe"]
-        T1 --> DR1["Table 1 drain<br/>1 in"]
-        T2["TABLE 2<br/>1-2 pepper, eggplant (aubergine), or zucchini (courgette)"] --> OF2["Table 2 overflow<br/>1.5 in standpipe"]
-        T2 --> DR2["Table 2 drain<br/>1 in"]
-        T3["TABLE 3<br/>Leafy, strawberries, or later fruiting"] --> OF3["Table 3 overflow<br/>1.5 in standpipe"]
-        T3 --> DR3["Table 3 drain<br/>1 in"]
-        OF1 --> RES["RESERVOIR<br/>45 US gal"]
-        DR1 --> RES
+        RES["RESERVOIR<br/>45 US gal<br/>keep 40 US gal minimum"] --> PUMP["PUMP 250 US gph<br/>digital timer"]
+        PUMP -->|pump ON: fills up| FD1["Table 1 fill/drain<br/>1 in, no check valve"]
+        PUMP -->|pump ON: fills up| FD2["Table 2 fill/drain<br/>1 in, no check valve"]
+        PUMP -->|pump ON: fills up| FD3["Table 3 fill/drain<br/>1 in, no check valve"]
+        FD1 --> T1["TABLE 1<br/>1 tomato or cucumber"]
+        FD2 --> T2["TABLE 2<br/>1-2 pepper, eggplant (aubergine), or zucchini (courgette)"]
+        FD3 --> T3["TABLE 3<br/>Leafy, strawberries, or later fruiting"]
+        T1 -->|excess while pumping| OF1["Table 1 overflow<br/>1.5 in standpipe"]
+        T2 -->|excess while pumping| OF2["Table 2 overflow<br/>1.5 in standpipe"]
+        T3 -->|excess while pumping| OF3["Table 3 overflow<br/>1.5 in standpipe"]
+        OF1 --> RES
         OF2 --> RES
-        DR2 --> RES
         OF3 --> RES
-        DR3 --> RES
-        RES --> PUMP["PUMP 250 US gph<br/>digital timer"]
-        PUMP --> T1
-        PUMP --> T2
-        PUMP --> T3
+        T1 -.->|pump OFF: drains back down the same line| RES
+        T2 -.->|pump OFF: drains back down the same line| RES
+        T3 -.->|pump OFF: drains back down the same line| RES
     end
 
     subgraph ZoneB["ZONE B — MICROGREENS"]
-        B["Tiered tray shelf<br/>6 trays, 2 levels"]
+        B["Three-tier tray shelf<br/>6 trays, about 48 in tall"]
     end
 
     subgraph ZoneC["ZONE C — ROOT VEG BAGS"]
@@ -141,10 +145,10 @@ flowchart TD
 ```mermaid
 flowchart TD
     TIMER["DIGITAL TIMER"] -->|pump ON| PUMP["SUBMERSIBLE PUMP"]
-    PUMP -->|supply hose| TABLE["FLOOD TABLE<br/>LECA media<br/>roots in media"]
-    TABLE -->|flood rises to overflow fitting| OF["OVERFLOW FITTING<br/>sets max flood depth"]
-    OF -->|excess drains| RES
-    TIMER -->|pump OFF| DRAIN["Gravity drain-back<br/>via drain fitting"]
+    PUMP -->|"fills up the 1 in fill/drain line<br/>(no check valve)"| TABLE["FLOOD TABLE<br/>LECA media<br/>roots in media"]
+    TABLE -->|flood rises to overflow standpipe| OF["1.5 in OVERFLOW<br/>sets flood height<br/>returns excess only"]
+    OF -->|excess while pumping| RES
+    TIMER -->|pump OFF| DRAIN["Gravity drain-back<br/>down the same 1 in line<br/>and back through the pump"]
     DRAIN --> RES["RESERVOIR<br/>positioned below table"]
     RES --> PUMP
     TABLE -->|float switch monitors drain| FS["DRAIN CONFIRMATION<br/>FLOAT x3 + RELAY<br/>Open pump relay / cut power<br/>then alert if still flooded<br/>after pump-OFF"]
@@ -159,20 +163,20 @@ flowchart TD
 
 | Component | Quantity | Notes |
 |-----------|----------|-------|
-| Flood table, 4 ft × 2 ft (1.22 m × 0.61 m), HDPE or lined | 3 | Must be food-safe; check for levelness |
+| Flood table, 4 ft × 2 ft (1.22 m × 0.61 m), HDPE or lined, 1×8 sides | 3 | Food-safe liner (EPDM pond liner rated fish-safe or food-grade HDPE); check for levelness |
 | 1½ in (40 mm) bulkhead overflow fitting | 3 | One per table; sets max flood depth |
-| 1 in (25 mm) bulkhead drain fitting | 3 | One per table; gravity drain-back |
+| 1 in (25 mm) bulkhead fill/drain fitting | 3 | One per table. The pump fills up it and the bed drains back down it. No check valve |
 | 1½ in (40 mm) standpipe (overflow height) | 3 | Cut so the flood stops about ¾ in (2 cm) below a 5 in (13 cm) LECA surface — about 4¼ in (11 cm) above the table floor |
 | Flood table support frame (timber) | 3 | Level is critical — build with a spirit level |
-| ¾ in (19 mm) braided hose | about 13 ft (4 m) | Pump to table flood inlets |
-| ¾ in (19 mm) barb × threaded fittings | 6 | Table inlet connections |
+| 1 in (25 mm) hose, two 1 in tees (or a 3-way manifold), barbs and clamps | about 13 ft (4 m) | Pump to each table's 1 in fill/drain bulkhead. Each run falls all the way to the tank |
+| 1½ in (40 mm) overflow return hose | about 10 ft (3 m) | One run per table, downhill into the reservoir |
 | Submersible pump, 250 US gph (950 L/h), about 35 W | 1 | Acceptable range 200–300 US gph (760–1,140 L/h). With filter sponge |
 | Digital timer, 1-minute resolution, weatherproof box | 1 | Outdoor default. A mechanical timer is not the outdoor timer |
-| Smart plug on the pump (stuck-ON cutoff) | 1 | Required Tier 1: cut power if pump runs >35 min, then alert. In Guide 12 electrical BOM |
-| Food-grade reservoir, 45 US gal (170 L) | 1 | Acceptable range 40–50 US gal (151–189 L). Must sit lower than the table drains |
+| Smart plug on the pump (stuck-ON cutoff) | 1 | Required Tier 1: cut power if pump runs >50 min, then alert. In Guide 12 electrical BOM |
+| Food-grade reservoir, 45 US gal (170 L) | 1 | Acceptable range 40–50 US gal (151–189 L). Must sit lower than the tables. Fit a 1 in (25 mm) overflow to ground for rain |
 | LECA clay pebbles | 90 US gal (340 L) to buy | 25 US gal (95 L) per table; 75 US gal (284 L) in the three tables. Pre-soak 24 h at pH 5.8 |
-| pH meter | 1 | Calibrate monthly |
-| EC/TDS meter | 1 | Calibrate monthly; also use for media EC |
+| pH meter | 1 | Check in pH 7.0 buffer weekly in season; full two-point calibration monthly |
+| EC/TDS meter | 1 | Calibrate monthly; also reads media EC from a sampling tube or drain-back water |
 | pH Up (KOH solution) | 1 bottle | |
 | pH Down (phosphoric acid) | 1 bottle | |
 | Float switch (drain confirmation) | 3 | One per table; Tier 2 stuck-ON path with pump cutoff relay |
@@ -189,7 +193,7 @@ flowchart TD
 | Standard grow trays, 10 in × 20 in (25 cm × 50 cm) | 6 | Zone B microgreens |
 | Microgreen seeds (variety pack) | — | See [Guide 06 — Crops](06-crops.md) |
 | Nutrients (Masterblend trio or GH Flora) | — | See [Guide 02 — Nutrients](02-nutrient-solution.md) |
-| Shade cloth 40%, about 6.5 ft × 10 ft (2 m × 3 m) | 1 | Deploy when afternoon highs hold above 85°F (29°C). Also cuts rain dilution |
+| Shade cloth 40%, about 6.5 ft × 10 ft (2 m × 3 m) | 1 | Deploy when afternoon highs hold above 85°F (29°C). Posts about 7½ ft (2.29 m) above the table top so trellised vines clear it |
 | Frost fleece / horticultural fleece | 1 roll | Cold protection for fruiting crops |
 | Bamboo canes or tomato string | 12 | Vertical support for indeterminate plants |
 | Spare digital timer | 1 | Timer failure is a high-severity fault. Primary automatic safety is stuck-ON cutoff (smart plug and/or float × 3 + relay), not a second timer that only restarts a stopped pump |
@@ -241,7 +245,7 @@ flowchart TD
 ### Week 1 — Procurement & Preparation
 - [ ] Finalize bill of materials (see [Guide 12 — Budget & Sourcing](12-budget-and-sourcing.md))
 - [ ] Order/purchase all components — note: LECA needs 24h pre-soak before use
-- [ ] Select and prepare build site — flat ground; reservoir must be positioned lower than table drains
+- [ ] Select and prepare build site — flat ground; reservoir must be positioned lower than the tables
 - [ ] Source timber for flood table support frames
 - [ ] Check water supply access and electrical outlet proximity
 - [ ] Start tomato and pepper seeds indoors if not already (8–10 weeks before last frost)
@@ -250,20 +254,21 @@ flowchart TD
 - [ ] Build flood table support frames — use a spirit level; tables must be perfectly level
 - [ ] Set tables on frames; recheck level after setting
 - [ ] Install overflow fittings, 1½ in (40 mm) bulkhead — tighten to finger-tight plus a quarter turn; do not over-tighten
-- [ ] Install drain fittings, 1 in (25 mm) bulkhead — as above
+- [ ] Install fill/drain fittings, 1 in (25 mm) bulkhead in each table floor — as above
 - [ ] Set standpipe height so the flood stops about ¾ in (2 cm) below the LECA surface. On a 5 in (13 cm) bed that is about 4¼ in (11 cm) above the table floor
-- [ ] Position reservoir below table drain outlets — confirm gravity drain-back path is clear
+- [ ] Position reservoir below the tables — confirm every fill/drain and overflow run falls all the way to the tank
 - [ ] Set up Zone B microgreens shelf
 - [ ] Set up Zone C grow bags with media
 
 ### Week 3 — Plumbing, Timer & Testing
-- [ ] Connect pump → hoses → table flood inlets
+- [ ] Connect pump → 1 in hose → tees or manifold → each table's 1 in fill/drain bulkhead (no check valve)
 - [ ] Seal all joints (thread tape on threaded fittings; silicone on bulkheads)
 - [ ] Fill reservoir with plain water; run pump manually — check for leaks at all fittings
-- [ ] Test flood: confirm water rises to overflow standpipe height, then stops
-- [ ] Test drain: confirm table fully empties within 15–20 minutes of pump off
-- [ ] Set the digital timer — start with 3 flood cycles per day at 20 minutes. Fruiting crops may later move to 4 floods per day. Do not program a 5th flood
-- [ ] Install smart plug on the pump — configure stuck-ON cutoff: cut power on >35 min continuous draw, then alert (Guide 13 Tier 1)
+- [ ] Test flood: time pump-on to overflow start on all three tables (expect 9–12 minutes). Confirm the level holds at the standpipe while excess returns
+- [ ] Test drain: confirm every table empties within 20 minutes of pump-off
+- [ ] Mark the 40 US gal (151 L) minimum line on the tank with all three tables drained
+- [ ] Set the digital timer — start with 3 flood cycles per day: pump-on time = measured fill time + 15–20 minutes at the overflow. Fruiting crops may later move to 4 floods per day. Do not program a 5th flood
+- [ ] Install smart plug on the pump — configure stuck-ON cutoff: cut power on >50 min continuous draw, then alert (Guide 13 Tier 1)
 - [ ] Install float switch in each table (drain confirmation) and pump cutoff relay — see [Guide 13 — Automation](13-automation.md)
 - [ ] Install float switch in reservoir (low level alert)
 - [ ] Test timer: observe a full flood cycle start to finish; confirm drain is complete before next cycle
@@ -290,11 +295,11 @@ flowchart TD
 Once the system is running, use this each morning:
 
 - [ ] Confirm last overnight flood cycle completed and table has drained (check drain confirmation sensor or physically inspect)
-- [ ] Check reservoir level. If EC is at or above target, top up with plain water adjusted to pH 5.8–6.2. If EC is below target, add nutrient stock, then recheck EC and pH
+- [ ] Check reservoir level — it must stay at or above the 40 US gal (151 L) line with tables drained; summer loss is 2–5 US gal (8–19 L) a day. If EC is at or above target, top up with plain water adjusted to pH 5.8–6.2. If EC is below target, add nutrient stock, then recheck EC and pH
 - [ ] Measure and record reservoir pH (working window 5.8–6.2; acceptable band 5.5–6.5)
-- [ ] Measure and record reservoir EC (target varies by crop and stage — see [Guide 02](02-nutrient-solution.md))
-- [ ] Weekly: push the EC probe 2 in (5 cm) into the LECA. Flush when media EC is more than 0.5 mS/cm above the reservoir. Treat +1.0 mS/cm as urgent
-- [ ] Inspect overflow fittings — confirm standpipes are seated; no debris in drain ports
+- [ ] Measure and record reservoir EC (one tank EC set by the crop combination — see [Guide 02](02-nutrient-solution.md))
+- [ ] Weekly: test media EC from a sampling tube in the LECA, or from the first drain-back water. Never push a probe into LECA. Flush when media EC is more than 0.5 mS/cm above the reservoir. Treat +1.0 mS/cm as urgent
+- [ ] Inspect overflow fittings — confirm standpipes are seated; no debris in the fill/drain ports
 - [ ] Visually scan each table — check for waterlogging, wilting plants, or salt crust on LECA surface
 - [ ] Inspect plants for yellowing, wilting, or pest damage; check undersides of leaves
 - [ ] Check Zone B microgreens trays — mist lightly if surface is dry

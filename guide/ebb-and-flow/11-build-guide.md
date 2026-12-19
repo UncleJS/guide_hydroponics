@@ -14,61 +14,59 @@
   - [Essential Tools](#essential-tools)
   - [Useful But Optional](#useful-but-optional)
 - [3. Safety and Prep Notes](#3-safety-and-prep-notes)
-- [4. Step 1 — Site Preparation](#4-step-1-site-preparation)
+- [4. Step 1 — Site Preparation](#4-step-1--site-preparation)
   - [4.1 Site Selection Criteria](#41-site-selection-criteria)
   - [4.2 Orientation](#42-orientation)
   - [4.3 Marking Out](#43-marking-out)
-- [5. Step 2 — Building or Sourcing the Flood Tables](#5-step-2-building-or-sourcing-the-flood-tables)
-  - [Option A — Buy a Ready-Made Flood Table](#option-a-buy-a-ready-made-flood-table)
-  - [Option B — DIY Timber + Pond Liner Table](#option-b-diy-timber-pond-liner-table)
+- [5. Step 2 — Building or Sourcing the Flood Tables](#5-step-2--building-or-sourcing-the-flood-tables)
+  - [Option A — Buy a Ready-Made Flood Table](#option-a--buy-a-ready-made-flood-table)
+  - [Option B — DIY Timber + Pond Liner Table](#option-b--diy-timber--pond-liner-table)
   - [Leveling the Tables](#leveling-the-tables)
-- [6. Step 3 — Reservoir Setup and Positioning](#6-step-3-reservoir-setup-and-positioning)
+- [6. Step 3 — Reservoir Setup and Positioning](#6-step-3--reservoir-setup-and-positioning)
   - [Under-Table vs. Beside-Table Reservoir](#under-table-vs-beside-table-reservoir)
   - [Reservoir Preparation](#reservoir-preparation)
-- [7. Step 4 — Installing Overflow and Drain Fittings](#7-step-4-installing-overflow-and-drain-fittings)
+- [7. Step 4 — Installing Overflow and Drain Fittings](#7-step-4--installing-overflow-and-drain-fittings)
   - [The Two-Fitting System Explained](#the-two-fitting-system-explained)
   - [Setting Flood Depth with Overflow Height](#setting-flood-depth-with-overflow-height)
   - [Installing Bulkhead Fittings](#installing-bulkhead-fittings)
-- [8. Step 5 — Plumbing](#8-step-5-plumbing)
+- [8. Step 5 — Plumbing](#8-step-5--plumbing)
   - [Plumbing Overview Diagram](#plumbing-overview-diagram)
   - [Supply Side (Pump to Tables)](#supply-side-pump-to-tables)
   - [Drain Side (Tables to Reservoir)](#drain-side-tables-to-reservoir)
   - [Pipe Sizing Reference](#pipe-sizing-reference)
-- [9. Step 6 — Timer Setup](#9-step-6-timer-setup)
+- [9. Step 6 — Timer Setup](#9-step-6--timer-setup)
   - [Mechanical vs Digital Timer](#mechanical-vs-digital-timer)
   - [Setting Flood Times](#setting-flood-times)
   - [Testing the Timer](#testing-the-timer)
-- [10. Step 7 — System Test (Water Only)](#10-step-7-system-test-water-only)
+- [10. Step 7 — System Test (Water Only)](#10-step-7--system-test-water-only)
   - [Water Test Procedure](#water-test-procedure)
   - [Common Test Failures and Fixes](#common-test-failures-and-fixes)
-- [11. Step 8 — Media Preparation](#11-step-8-media-preparation)
+  - [Commissioning Checklist](#commissioning-checklist)
+- [11. Step 8 — Media Preparation](#11-step-8--media-preparation)
   - [Rinsing and Pre-Soaking LECA](#rinsing-and-pre-soaking-leca)
   - [Filling Tables with LECA](#filling-tables-with-leca)
-- [12. Step 9 — First Nutrient Solution Fill](#12-step-9-first-nutrient-solution-fill)
-- [13. Step 10 — Planting](#13-step-10-planting)
+- [12. Step 9 — First Nutrient Solution Fill](#12-step-9--first-nutrient-solution-fill)
+- [13. Step 10 — Planting](#13-step-10--planting)
   - [Transplanting Seedlings into LECA](#transplanting-seedlings-into-leca)
   - [Spacing by Crop](#spacing-by-crop)
   - [First 48 Hours Protocol](#first-48-hours-protocol)
-- [14. Step 11 — Zone B Microgreens Station](#14-step-11-zone-b-microgreens-station)
+- [14. Step 11 — Zone B Microgreens Station](#14-step-11--zone-b-microgreens-station)
   - [Materials](#materials)
   - [Seeding and Watering](#seeding-and-watering)
-- [15. Step 12 — Zone C Root Veg Grow Bags](#15-step-12-zone-c-root-veg-grow-bags)
-  - [Materials](#materials)
+- [15. Step 12 — Zone C Root Veg Grow Bags](#15-step-12--zone-c-root-veg-grow-bags)
+  - [Materials](#materials-1)
   - [Media Mix](#media-mix)
   - [Direct Sowing](#direct-sowing)
 - [16. Common Build Mistakes and How to Avoid Them](#16-common-build-mistakes-and-how-to-avoid-them)
-  - [Mistake 1 — Table Not Level](#mistake-1-table-not-level)
-  - [Mistake 2 — Overflow Standpipe Too High](#mistake-2-overflow-standpipe-too-high)
-  - [Mistake 3 — Overflow Standpipe Too Low](#mistake-3-overflow-standpipe-too-low)
-  - [Mistake 4 — Drain Too Slow (Drain Pipe Undersized or Running Flat)](#mistake-4-drain-too-slow-drain-pipe-undersized-or-running-flat)
-  - [Mistake 5 — Reservoir Positioned at Same Height as Table Drain](#mistake-5-reservoir-positioned-at-same-height-as-table-drain)
-  - [Mistake 6 — Skipping the Water Test](#mistake-6-skipping-the-water-test)
-  - [Mistake 7 — Using a Mechanical Timer Outdoors](#mistake-7-using-a-mechanical-timer-outdoors)
-  - [Mistake 8 — LECA Not Pre-Rinsed and Pre-Soaked](#mistake-8-leca-not-pre-rinsed-and-pre-soaked)
+  - [Mistake 1 — Table Not Level](#mistake-1--table-not-level)
+  - [Mistake 2 — Overflow Standpipe Too High](#mistake-2--overflow-standpipe-too-high)
+  - [Mistake 3 — Overflow Standpipe Too Low](#mistake-3--overflow-standpipe-too-low)
+  - [Mistake 4 — Drain Too Slow (Drain Pipe Undersized or Running Flat)](#mistake-4--drain-too-slow-drain-pipe-undersized-or-running-flat)
+  - [Mistake 5 — Reservoir Positioned at Same Height as Table Drain](#mistake-5--reservoir-positioned-at-same-height-as-table-drain)
+  - [Mistake 6 — Skipping the Water Test](#mistake-6--skipping-the-water-test)
+  - [Mistake 7 — Using a Mechanical Timer Outdoors](#mistake-7--using-a-mechanical-timer-outdoors)
+  - [Mistake 8 — LECA Not Pre-Rinsed and Pre-Soaked](#mistake-8--leca-not-pre-rinsed-and-pre-soaked)
 - [17. Build Checklist](#17-build-checklist)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. System Overview Recap
 
@@ -83,12 +81,12 @@ flowchart TB
     T3["FLOOD TABLE 3 — 4 ft x 2 ft<br/>Lettuce, herbs, pak choi, strawberries<br/>Open LECA bed<br/>1.5 in overflow and 1 in drain"]
     RES["RESERVOIR — 45 US gal (170 L)<br/>Pump 250 US gph, about 35 W<br/>Sits below the drains"]
     TIMER["DIGITAL 1-MINUTE TIMER<br/>in a weatherproof box<br/>3 floods vegetative, 4 fruiting"]
-    T1 -->|"gravity drain → reservoir"| RES
-    T2 -->|"gravity drain → reservoir"| RES
-    T3 -->|"gravity drain → reservoir"| RES
-    RES -->|"pump → fill port"| T1
-    RES -->|"pump → fill port"| T2
-    RES -->|"pump → fill port"| T3
+    T1 -->|"drains back down the 1 in line; overflow returns excess"| RES
+    T2 -->|"drains back down the 1 in line; overflow returns excess"| RES
+    T3 -->|"drains back down the 1 in line; overflow returns excess"| RES
+    RES -->|"pump fills up the 1 in line"| T1
+    RES -->|"pump fills up the 1 in line"| T2
+    RES -->|"pump fills up the 1 in line"| T3
     TIMER -.- RES
 ```
 
@@ -96,7 +94,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    SHELF["2-tier shelf"] --- TR1["tray"] --- TR2["tray"] --- TR3["tray"] --- LED["LED panel above"]
+    SHELF["3-tier shelf, about 48 in (122 cm) tall<br/>outdoors, full sun or 40% shade"] --- TA["Tier 1: 2 trays"] --- TB["Tier 2: 2 trays"] --- TC["Tier 3: 2 trays"]
 ```
 
 **Zone C — Root Veg Grow Bags**
@@ -111,8 +109,9 @@ flowchart LR
 - Table 1: one indeterminate tomato or one cucumber. Table 2: pepper, eggplant (aubergine), or zucchini (courgette), 1–2 plants. Table 3: lettuce, herbs, pak choi, strawberries, or a later fruiting crop.
 - Media: LECA, 5 in (13 cm) deep. 25 US gal (95 L) per table. Buy 90 US gal (340 L) for the system so rinse loss is covered.
 - Flood level: about ¾ in (2 cm) below the LECA surface, set by the 1½ in (40 mm) overflow standpipe.
-- Drain: a separate 1 in (25 mm) bulkhead on each table. The pump fills through this line and, with no check valve, the table drains back down it when the pump stops.
-- Flood duration: 15–30 minutes. Vegetative: 3 times a day. Fruiting: 4 times a day. Four is the ceiling.
+- Fill/drain: one 1 in (25 mm) bulkhead in each table floor. The pump fills the table up this line and, with no check valve, the table drains back down the same line when the pump stops. There is no separate open drain.
+- Table sides (DIY): 1×8 boards, 7¼ in (18 cm) actual, so 5 in of LECA has freeboard. Not 1×6.
+- Flood duration: 15–30 minutes, counted from when the overflow starts running. Fill time for three tables is about 9–12 minutes on top of that. Vegetative: 3 times a day. Fruiting: 4 times a day. Four is the ceiling.
 - Reservoir: 45 US gal (170 L), range 40–50 US gal (151–189 L), below the drains.
 - Pump: 250 US gph (950 L/h), range 200–300 US gph (760–1,140 L/h), about 35 W (range 25–45 W).
 - Timer: digital, 1-minute resolution, in a weatherproof box. Not a mechanical timer.
@@ -144,7 +143,7 @@ Estimated total build time: **8–12 hours** spread over 2–3 weekends.
 | Rubber mallet | Seating fittings and bulkheads | Avoids cracking plastic |
 | Utility knife / Stanley knife | Cutting pond liner | Sharp blade; use with steel rule |
 | Sandpaper (120 grit) | Deburring all cut edges | Prevents root snags |
-| Bucket (10 L) | Mixing, testing, cleaning | |
+| Bucket, about 2½ US gal (10 L) | Mixing, testing, cleaning | |
 | Silicone sealant gun | Sealing bulkhead flanges | With aquatic/pond-safe silicone |
 | Safety glasses | All cutting operations | Non-negotiable |
 | Work gloves | Handling liner and fittings | Liner can have sharp edges |
@@ -182,6 +181,8 @@ Estimated total build time: **8–12 hours** spread over 2–3 weekends.
    - Pressure-treated timber in contact with solution — ❌
 5. **Tables MUST be perfectly level.** Unlike NFT channels (which need a precise slope), E&F tables must be level to ensure even flood distribution and complete drainage. An unlevel table creates a permanently wet low corner — a Pythium incubator.
 6. **Reservoir must be LOWER than the table drain outlet.** Gravity is the drain mechanism. If the drain port on the table is below reservoir water level, siphon drainage will not occur and the drain will fail.
+7. **Build the stand for the flooded weight.** A flooded table with wet LECA and a plant weighs about 200–250 lb (90–115 kg). Three tables are about 600–750 lb (270–345 kg) on the stand.
+8. **Never mix bleach with acid (pH Down), hydrogen peroxide, vinegar, or ammonia cleaners.** Bleach plus acid releases chlorine gas. When you clean the reservoir, tables, or LECA with bleach, wear gloves and eye protection, use the label dilution, and rinse until there is no bleach smell before any pH-adjusted or acidic water touches the same tank or media. Pour dilute bleach down the sanitary sewer (house drain), not onto soil or into a storm drain.
 
 
 ---
@@ -260,7 +261,7 @@ The flood table is the heart of the E&F system. You have two options: buy a purp
 **What to look for:**
 - Food-grade polypropylene or ABS plastic construction
 - Pre-drilled or molded fill port and drain port positions
-- Raised border to contain flood water (at least 4 in (10 cm) deep internal dimension)
+- Raised border to contain flood water: at least 6 in (15 cm) internal depth, so 5 in (13 cm) of LECA has freeboard
 - Flat, level base (check with a spirit level in-store if possible)
 - Size: 4 ft × 2 ft (1.22 m × 0.61 m). That is the table in this build.
 
@@ -284,11 +285,11 @@ A DIY table is cheaper than buying ready-made and allows custom sizing. The key 
 
 | Component | Specification | Notes |
 |---|---|---|
-| Timber — sides (long) | 2× 1×6 board, 6 in × 1 in × 4 ft (150 mm × 25 mm × 1.22 m) | 6 in side gives room for 5 in (13 cm) of LECA |
-| Timber — sides (short) | 2× 1×6 board, 6 in × 1 in × 2 ft (150 mm × 25 mm × 0.61 m) | |
+| Timber — sides (long) | 2× 1×8 board, 7¼ in × ¾ in actual × 4 ft (184 mm × 19 mm × 1.22 m) | 7¼ in side leaves freeboard over 5 in (13 cm) of LECA. A 1×6 is only 5½ in and leaves none |
+| Timber — sides (short) | 2× 1×8 board, 7¼ in × ¾ in actual × 2 ft (184 mm × 19 mm × 0.61 m) | |
 | Timber — base support | 3× 2×2, 2 in × 2 in × 2 ft (50 mm × 50 mm × 0.61 m) | Ribs about every 16 in (40 cm) |
 | Plywood base | 1× ⅜ in (9 mm) exterior ply, 4 ft × 2 ft | Sits on the ribs |
-| Pond liner | 1× EPDM or PVC, about 5 ft 8 in × 3 ft 8 in (1.73 m × 1.12 m) | Overlap all sides |
+| Pond liner | 1× EPDM or PVC, about 71 in × 47 in (1.80 m × 1.19 m) | Overlap all sides |
 | Liner tape | 1× roll pond liner tape | For sealing overlap joints |
 | Exterior timber preservative | water-based | Coat all external timber surfaces |
 
@@ -300,7 +301,7 @@ A DIY table is cheaper than buying ready-made and allows custom sizing. The key 
   1. Cut timber to length. Sand all edges.
 
   2. Assemble the box frame:
-     → Two long sides (48 in / 1,200 mm) + two short sides (24 in / 600 mm)
+     → Two long 1×8 sides (48 in / 1,220 mm) + two short 1×8 sides (24 in / 610 mm)
      → Use 3 in (75 mm) wood screws at each corner (2 screws per corner)
      → Apply PVA wood glue at every joint before screwing
      → Check frame is square: measure both diagonals — must be equal
@@ -328,9 +329,10 @@ A DIY table is cheaper than buying ready-made and allows custom sizing. The key 
   LINER INSTALLATION:
 
   1. Measure and cut liner: table internal width + 2× (depth + 4 in / 10 cm overlap)
-     Example: 48 in × 24 in (1200 × 600 mm) table, 6 in (150 mm) deep:
-     Liner size: (1200 + 2×(150+100)) = 1,700 mm × (600 + 2×(150+100)) = 1,100 mm
-     Cut: about 67 in × 43 in (1,700 × 1,100 mm)
+     Example: 48 in × 24 in (1,220 × 610 mm) table, 7¼ in (184 mm) deep (1×8 sides):
+     Length: 48 + 2 × (7¼ + 4) = 70½ in (1,790 mm)
+     Width:  24 + 2 × (7¼ + 4) = 46½ in (1,180 mm)
+     Cut: about 71 in × 47 in (1.80 m × 1.19 m)
 
   2. Lay liner centrally in the table box, pressing it into the base corners.
      Take care to fold corners neatly (like wrapping a present — diagonal fold,
@@ -397,12 +399,16 @@ A DIY table is cheaper than buying ready-made and allows custom sizing. The key 
 ```mermaid
 flowchart TD
     subgraph under["OPTION 1 — UNDER TABLE (recommended)"]
-        T_u["Flood Table<br/>─────────────────────<br/>   fill port    drain port<br/>        ↑              ↓<br/>  hose from        gravity drain hose<br/>  pump up              ↓<br/>        ←─────────────←"]
-        R_u["RESERVOIR 45 US gal<br/>  (pump inside)<br/>  sits on ground<br/>  BELOW the drains<br/>  shaded by table"]
+        T_u["Flood table<br/>1 in fill/drain bulkhead<br/>1.5 in overflow bulkhead"]
+        R_u["RESERVOIR 45 US gal<br/>pump inside, sits on the ground<br/>BELOW the drains, shaded by the table"]
+        R_u -->|"pump fills up the 1 in line"| T_u
+        T_u -->|"drains back down the same 1 in line<br/>overflow return drops straight down"| R_u
     end
     subgraph beside["OPTION 2 — BESIDE TABLE"]
-        T_b["Flood Table<br/>─────────────────────<br/>   fill port    drain port<br/>        ↑              ↓<br/> hose from pump    drain hose runs<br/> (horizontal)      down + across to<br/>                   reservoir beside"]
-        R_b["RESERVOIR<br/>  beside frame<br/>  more accessible<br/>  but exposed to sun"]
+        T_b["Flood table<br/>1 in fill/drain bulkhead<br/>1.5 in overflow bulkhead"]
+        R_b["RESERVOIR beside the frame<br/>more accessible<br/>but exposed to sun"]
+        R_b -->|"pump fills up the 1 in line"| T_b
+        T_b -->|"both lines run down and across,<br/>falling the whole way"| R_b
     end
 ```
 
@@ -414,7 +420,7 @@ flowchart TD
 | Space efficiency | Better — no extra footprint | Worse — adds about 2 ft (60 cm) to width |
 | Pump head height | Less (shorter lift to table) | More (pump lifts through longer route) |
 
-**Recommendation:** Under-table for temperature benefits and space efficiency. Build the table support frame tall enough to leave 24–28 in (60–70 cm) clearance below the table base.
+**Recommendation:** Under-table for temperature benefits and space efficiency. Build the table support frame tall enough to leave 24–28 in (60–70 cm) clearance below the table base, and strong enough for the flooded load: about 200–250 lb (90–115 kg) per table, 600–750 lb (270–345 kg) for three.
 
 ### Reservoir Preparation
 
@@ -422,7 +428,9 @@ flowchart TD
 
 2. **Prepare lid access points:**
    - Pump power cable exit: ½ in (12 mm) slit (not round hole — allows cable out but resists water ingress)
-   - Supply pipe outlet: ¾ in (20 mm) hole for pump output hose going to table fill ports
+   - Fill/drain line: a 1¼ in (32 mm) hole for the 1 in (25 mm) hose from the pump to the manifold. The tables drain back down this same line
+   - Overflow returns: three 1¾ in (45 mm) holes, one for each table's 1½ in (40 mm) overflow return hose
+   - Rain overflow: a 1 in (25 mm) bulkhead in the tank wall just under the lid, above the operating line, with a hose to ground away from the tables. 2 in (5 cm) of rain on three open tables adds about 30 US gal (114 L) to the tank. A rain cover over the tables is the alternative
    - Fill/inspection port: 6 in (150 mm) circular hole with a loose-fitting cap for EC/pH sampling, top-ups, and cleaning without removing the full lid
    - Air pump tube entry (optional): ⅜ in (8 mm) hole
 
@@ -430,10 +438,10 @@ flowchart TD
    Wrap exterior with black polyethylene sheet, then a layer of white reflective bubble wrap insulation over the top. Black inner layer blocks light (prevents algae); white outer layer reflects solar heat (keeps solution cool). Secure with tape or cable ties.
 
 4. **Mark fill levels:**
-   With the reservoir in position and filled to operating level (leave about 4 in (10 cm) from top), mark the external wall with permanent marker at the waterline. Add about 2.5 US gal (10 L) increment marks going down. This lets you track daily consumption at a glance.
+   With all three tables drained and the reservoir filled to the 45 US gal (170 L) operating level (about 4 in (10 cm) below the top), mark the external wall with permanent marker at the waterline. Then mark the **40 US gal (151 L) minimum line**, also measured with the tables drained. Below it, the pump can draw air mid-flood. Add about 2.5 US gal (10 L) increment marks going down. This lets you track daily consumption at a glance. In June–August (SA: December–February) expect to lose 2–5 US gal (8–19 L) a day.
 
 5. **Install pump:**
-   Place the submersible pump on the reservoir floor. Route the power cable through the lid. Connect the 1 in supply hose to the pump outlet. The pump stays submerged — mark the minimum waterline 2 in (5 cm) above the pump on the outside of the 45 US gal (170 L) tank.
+   Place the submersible pump on the reservoir floor. Route the power cable through the lid. Connect the 1 in supply hose to the pump outlet. Keep the tank at or above the 40 US gal (151 L) line and the pump stays submerged through a full flood.
 
 
 ---
@@ -583,7 +591,7 @@ flowchart TD
 
 ### Supply Side (Pump to Tables)
 
-The pump pushes solution from the reservoir to all three flood tables simultaneously. The pump must be able to fill all tables to overflow within the flood cycle time (typically 5–10 min for a 15–30 min cycle).
+The pump pushes solution from the reservoir to all three flood tables simultaneously. Filling takes longer than it looks: at 3–4 ft (0.9–1.2 m) of head a 250 US gph pump delivers about 150–180 US gph (570–680 L/h), so all three tables take about **9–12 minutes** to reach the overflow. Measure it at commissioning. Count the 15–30 minute flood from when the overflow starts running, not from pump-on.
 
 **Flow rate calculation:**
 
@@ -592,20 +600,23 @@ The pump pushes solution from the reservoir to all three flood tables simultaneo
 
   Each table: 4 ft × 2 ft (1.22 m × 0.61 m)
   LECA: 5 in (13 cm). Standpipe: 4¼ in (11 cm)
-  Free water to flood one table to the standpipe: about 8–10 US gal (30–38 L)
-  Three tables: about 25–30 US gal (95–114 L) per flood
+  Free water to flood one table to the standpipe: about 8.5–10.6 US gal (32–40 L)
+  (LECA at 40–50% pore space)
+  Three tables: about 26–32 US gal (98–121 L) per flood
 
-  RESERVOIR CHECK (45 US gal / 170 L fill):
-  45 − 30 = about 15 US gal (57 L) still in the tank at full flood.
+  RESERVOIR CHECK (45 US gal / 170 L fill, tables drained):
+  45 − 32 = about 13 US gal (49 L) still in the tank at full flood.
+  45 − 26 = about 19 US gal (72 L) at the low end.
   The pump stays submerged. The acceptable tank range is 40–50 US gal
   (151–189 L). Below 40 US gal the pump can suck air on a full flood.
 
   PUMP:
   250 US gph (950 L/h), range 200–300 US gph (760–1,140 L/h).
   About 35 W (range 25–45 W).
-  At roughly 20 in (50 cm) of lift, a pump at the low end of that range
-  still fills all three tables inside a 15–30 minute flood.
-  A ball valve on each branch evens the three tables if one fills first.
+  At 3–4 ft (0.9–1.2 m) of head it delivers about 150–180 US gph
+  (570–680 L/h): 26–32 US gal takes about 9–12 minutes to fill.
+  Time the 15–30 minute flood from when the overflow starts running.
+  A ball valve on each branch is for isolation only. Leave it fully open.
 ```
 
 **Supply plumbing assembly:**
@@ -617,7 +628,9 @@ The pump pushes solution from the reservoir to all three flood tables simultaneo
 5. Keep the runs short and the bends gentle.
 
 **Flow rate balancing:**
-If one table fills much faster than the others (due to hose length differences — the table nearest the pump usually fills first), add a small in-line ball valve on each faster table's supply branch. Throttle until all three tables fill at roughly equal rates.
+The table nearest the pump usually reaches its overflow first. That is fine: its overflow returns the excess while the others catch up. Keep the three branches about the same length, and count the flood from when the **last** table's overflow starts running.
+
+The in-line ball valve on each branch is for **isolation only** (to work on one table). Run it fully open. Never throttle it to balance the fill: the same 1 in line is the drain-back, so a part-closed valve slows the drain and leaves the bed wet.
 
 ### Drain Side (Tables to Reservoir)
 
@@ -625,7 +638,8 @@ When the pump stops, solution returns down the 1 in (25 mm) line by gravity. The
 
 **Critical requirements:**
 - Drain hose must slope continuously downhill from table drain port to reservoir entry — no flat or uphill sections
-- Drain hose must be large enough to empty all three tables in <30 minutes
+- Each table must be empty within **20 minutes** of pump-off. A float still up at **45 minutes** after pump-off is a stuck-ON or blocked-drain alarm
+- Ball valves stay fully open. A part-closed valve slows the drain-back
 
 **Assembly:**
 
@@ -681,8 +695,11 @@ When the pump stops, solution returns down the 1 in (25 mm) line by gravity. The
   Do not drop the day to 2 floods.
 
   DURATION:
-  - Long enough for the water to reach the 1½ in standpipe, plus about 5 minutes.
-  - Stop by 30 minutes.
+  - The flood is 15–30 minutes, counted from when the 1½ in overflow
+    starts running, not from pump-on.
+  - Program pump-on time = measured fill time (about 9–12 minutes for
+    three tables) + the flood. A 20-minute flood is about 29–32 minutes
+    of pump-on.
   - Four floods a day is the ceiling.
 ```
 
@@ -692,7 +709,7 @@ Before any nutrient solution is involved, test the timer with plain water:
 1. Set timer to activate in 5 minutes (for test)
 2. Confirm pump turns on and table floods to overflow depth
 3. Confirm pump turns off after the set duration
-4. Confirm table drains fully within 30 minutes of pump stopping
+4. Confirm every table drains fully within 20 minutes of pump stopping
 5. After confirming this cycle works: set the actual operational schedule
 
 
@@ -719,33 +736,36 @@ Before any nutrient solution is involved, test the timer with plain water:
 
   Step 3: Observe flood rising in all three tables
     → Are the tables flooding at roughly equal rates?
-    → If one fills much faster: throttle that table's supply valve
+    → The nearest table often fills first. Its overflow returns the excess.
+      Do not throttle a ball valve to even them out
+    → Time pump-on to overflow start on the LAST table. Expect about
+      9–12 minutes. Write it down; it sets the pump-on program
 
   Step 4: Watch overflow operation
     → When flood level reaches overflow standpipe top: water should
-      exit via drain hose. If level continues rising: standpipe is not
-      seated correctly or drain hose is blocked.
+      exit via the 1½ in overflow return hose. If level continues rising:
+      standpipe is not seated correctly or the overflow return is blocked.
     → Flood depth at overflow: measure with ruler against the table
       floor (no LECA yet). It should match your standpipe height —
       about 4¼ in (11 cm) for a 5 in (13 cm) LECA bed
       (¾ in / 2 cm below the surface). Adjust standpipe if needed.
 
   Step 5: Check all joints for leaks for 10 full minutes
-    → Fill port bulkhead: inner and outer flange
-    → Overflow/drain bulkhead: inner and outer flange
+    → 1 in fill/drain bulkhead: inner and outer flange
+    → 1½ in overflow bulkhead: inner and outer flange
     → All hose connections
     → Reservoir supply and return connections
     → Mark any drips with tape. Drain table. Dry. Reseal. Retest.
 
   Step 6: Check drain operation
     → Power off pump
-    → Table should begin draining immediately via gravity through drain hose
-    → Time to fully drain (LECA not yet in table — just open table):
-       should be <10 minutes for an empty table
-    → With LECA in table, drain time increases to 15–25 minutes (acceptable)
-    → If no drain occurs: check drain hose is sloping downhill; check
-      drain hose is not blocked; check reservoir is positioned lower than
-      table drain port
+    → Table should begin draining immediately, back down the 1 in line
+    → Time to fully drain: every table empty within 20 minutes of
+      pump-off, with or without LECA. A table still wet at 45 minutes
+      is the stuck-ON or blocked-drain alarm point
+    → If no drain occurs: check the 1 in line falls the whole way; check
+      it is not blocked; check the ball valve is fully open; check the
+      reservoir is positioned lower than the table drain port
 
   Step 7: Run 2 full flood/drain cycles on plain water
     → Each cycle: flood to overflow, wait 5 min, power off, wait for full drain
@@ -764,11 +784,21 @@ Before any nutrient solution is involved, test the timer with plain water:
 |---|---|---|
 | No flow at fill port | Pump not primed; valve closed | Confirm pump is submerged; check no hose kinked |
 | One table fills, other does not | Hose to second table kinked or disconnected | Re-route hose; check all connections |
-| Flood level exceeds standpipe height | Standpipe not seated; overflow drain blocked | Reseat standpipe in bulkhead grommet; clear drain |
+| Flood level exceeds standpipe height | Standpipe not seated; overflow return blocked | Reseat standpipe in bulkhead grommet; clear the overflow return |
 | Leak at bulkhead flange | Silicone not cured; lock nut too loose or too tight | Remove, re-silicone, allow 24h; retighten to 3/4 turn past hand-tight |
 | No gravity drain | Drain hose running uphill at some point | Re-route drain hose with continuous downhill slope |
-| Drain very slow (>45 min) | Drain hose too small; standpipe partially blocking drain bore | Use 1 in (25 mm) drain hose matching the design bulkhead; ensure standpipe doesn't block drain fitting exit |
+| Drain slower than 20 min (alarm at 45 min) | Ball valve part-closed; drain hose too small or running flat | Open the ball valve fully (isolation only); use 1 in (25 mm) hose matching the design bulkhead, falling the whole way |
 | Pump noisy / grinding | Running dry; debris in impeller | Ensure fully submerged; clean impeller |
+
+### Commissioning Checklist
+
+Do these once, on plain water, before the first crop. Repeat them after any plumbing change.
+
+- [ ] **Fill time.** Time pump-on to overflow start on the last table. Expect about 9–12 minutes for three tables (250 US gph pump at 3–4 ft of head). Set the pump-on program to that fill time plus the 15–30 minute flood.
+- [ ] **Drain time.** After pump-off, every table is empty within 20 minutes. A table still wet at 45 minutes is the alarm point. Ball valves fully open.
+- [ ] **Minimum line.** With all three tables drained, mark the 40 US gal (151 L) minimum line on the tank. Run a full flood from that level and confirm the pump does not draw air.
+- [ ] **Stuck-ON cutoff.** Test it before the first crop. Tier 1: run the pump past the smart plug's limit and confirm it cuts power and alerts. Tier 2: hold one table float up after pump-off and confirm the relay opens the pump circuit and alerts. See Guide 13.
+- [ ] **Leaks.** Check every bulkhead flange, hose clip, and the rain overflow after two full flood/drain cycles.
 
 
 ---
@@ -814,9 +844,9 @@ New LECA (clay pebbles) comes coated in fine clay dust and often has a slightly 
 
 1. After passing the water test and rinsing LECA, drain the test water from the reservoir.
 2. These are open beds. There is no lid and no ring of holes to drop pots through. Set any net pots into the LECA after the bed is in, or nest them as you pour.
-3. Pour pre-soaked LECA to 5 in (13 cm). Leave about 1 in (3 cm) of wall above the pebbles.
+3. Pour pre-soaked LECA to 5 in (13 cm). Leave at least 1 in (3 cm) of wall above the pebbles. The 1×8 DIY sides leave about 2 in (5 cm).
 4. Level the LECA surface — gently rake with fingers to distribute evenly.
-5. Run one test flood cycle to confirm LECA doesn't pile up on one side (the table is level) and drain returns correctly with LECA in place. Observe drain time — add 5 min to plain-table drain time (LECA slows drain slightly due to surface tension).
+5. Run one test flood cycle to confirm LECA doesn't pile up on one side (the table is level) and drain returns correctly with LECA in place. Observe drain time — with LECA in place each table must still be empty within 20 minutes of pump-off.
 6. Confirm the 1½ in overflow standpipe sits about ¾ in (2 cm) below the LECA surface (see [Setting Flood Depth with Overflow Height](#setting-flood-depth-with-overflow-height)).
 
 
@@ -840,7 +870,7 @@ After a successful water test and LECA installation, mix the first nutrient batc
 > **Note:** This is the vegetative base. Raise or lower the whole recipe together when the crop needs a different EC. Keep the ratio. The 2.4 g figure is per US gallon, which is 0.63 g per liter.
 
 **Mixing order (always in this sequence — never mix Stock A and B together in concentrate):**
-1. Fill the reservoir with about 43 US gal (163 L) of water already in the pH 5.8–6.2 band. The two mixing buckets bring it to 45 US gal (170 L).
+1. With all three tables drained, fill the reservoir with about 44 US gal (167 L) of water already in the pH 5.8–6.2 band. The two ½ US gal (2 L) mixing buckets bring it to 45 US gal (170 L). During a flood about 26–32 US gal (98–121 L) of that is in the tables, leaving 13–19 US gal (49–72 L) in the tank.
 2. In a separate bucket, dissolve Calcium Nitrate in about ½ US gal (2 L) of water. Stir until clear. Pour into reservoir.
 3. In the same bucket (rinsed), dissolve Masterblend in about ½ US gal (2 L) of water. Stir until clear. Pour into reservoir.
 4. Add Epsom Salt directly to reservoir and stir.
@@ -954,32 +984,32 @@ This zone is identical to the NFT system Zone B and is not affected by the E&F s
 | Seedling trays, 10 in × 20 in (25 cm × 50 cm) | 6 | Standard 1020 trays |
 | Solid tray liners | 6 | Bottom watering |
 | Coco coir | Enough for 1–1¼ in (2.5–3 cm) in each tray | Standard crops get pH-adjusted water only |
-| Shelving unit | 1 | 24 in × 20 in (61 cm × 51 cm), two tiers, about 36 in (91 cm) tall |
-| LED grow panel (50–100 W) | 1 | Full-spectrum; 10–12 in (25–30 cm) above the trays |
-| Timer | 1 | 16h on / 8h off for LED panel |
+| Shelving unit | 1 | 24 in × 20 in (61 cm × 51 cm), three tiers, about 48 in (122 cm) tall. Two trays per tier. Outdoors, in full sun or under 40% shade |
 | Spray bottle | 1 | For initial surface moisture at sowing |
 | Watering can (fine rose) | 1 | For bottom watering after germination |
 
 ### Seeding and Watering
 
-1. Expand coco coir brick with 5–6 L water; mix to moist but not dripping consistency.
+1. Expand coco coir brick with about 1⅓–1½ US gal (5–6 L) of water; mix to moist but not dripping consistency.
 2. Fill the solid liner to 1–1¼ in (2.5–3 cm). Level and lightly firm the surface. Standard crops get pH-adjusted water only, pH 5.8–6.2, no nutrients. Sunflower and pea shoots may use EC 0.4–0.8 mS/cm if the grow runs long.
 3. Pre-soak large seeds (sunflower, peas) for 8–12 h.
 4. Spread seeds densely and evenly — touching but not piled.
 5. Cover with inverted solid tray as blackout lid for 2–4 days.
-6. Once sprouts lift the lid: move to LED panel under 16h light cycle.
+6. Uncover when shoots are about 1 in (2.5 cm). Full sun, or 40% shade in June–August (SA: December–February).
 7. Mist twice a day. After germination you can also bottom-water with about ⅜ in (1 cm) in the outer tray.
 8. Harvest when the cotyledons are fully open, 2–3 in (5–8 cm) tall.
 
 ```mermaid
 block-beta
-    columns 3
-    LED["LED panel 50–100W — 10–12 in (25–30 cm) above trays"]:3
-    block:tier1["TIER 1 — GROWTH STAGE (3–7 days under light)"]:3
-        T1A["tray<br/>light growth"] T1B["tray<br/>light growth"] T1C["tray<br/>light growth"]
+    columns 2
+    block:tier3["TIER 3 — about 44 in (112 cm), in sun"]:2
+        T3A["tray<br/>growing"] T3B["tray<br/>growing"]
     end
-    block:tier2["TIER 2 — GERMINATION STAGE (dark, 2–4 days)"]:3
-        T2A["tray<br/>covered"] T2B["tray<br/>covered"] T2C["empty"]
+    block:tier2["TIER 2 — about 28 in (71 cm), in sun"]:2
+        T2A["tray<br/>growing"] T2B["tray<br/>growing"]
+    end
+    block:tier1["TIER 1 — about 12 in (30 cm)"]:2
+        T1A["tray<br/>blackout, 2–4 days"] T1B["tray<br/>blackout, 2–4 days"]
     end
 ```
 
@@ -1058,7 +1088,7 @@ Zone C planning total is 43 lb (20 kg). **Watering:** if the top ¾ in (2 cm) is
 
 **What happens:** Table empties but takes 45–60 minutes to drain fully. In a 4× per day schedule, the table is still draining when the next flood cycle starts. Eventually the table is wet most of the time. Root rot follows.
 
-**Prevention:** Keep the drain at 1 in (25 mm) all the way to the reservoir, falling the whole way. The overflow is 1½ in (40 mm) and is not the drain. After the LECA is in, the bed should be empty within 30 minutes of the pump stopping.
+**Prevention:** Keep the drain at 1 in (25 mm) all the way to the reservoir, falling the whole way, with the ball valve fully open (it is for isolation only). The overflow is 1½ in (40 mm) and is not the drain. After the LECA is in, the bed should be empty within 20 minutes of the pump stopping. A float still up at 45 minutes is the alarm.
 
 ### Mistake 5 — Reservoir Positioned at Same Height as Table Drain
 
@@ -1100,7 +1130,7 @@ Use this as a final sign-off before moving to nutrient operation.
   SITE AND STRUCTURE:
   □ Site selected; sunlight and access confirmed
   □ Table support structure built or confirmed level
-  □ All three tables positioned and levelled (spirit level across both axes)
+  □ All three tables positioned and leveled (spirit level across both axes)
   □ Level re-verified after support structure weighted
 
   TABLE FABRICATION (DIY) OR SOURCE (BOUGHT):
@@ -1120,12 +1150,15 @@ Use this as a final sign-off before moving to nutrient operation.
   □ Reservoir drain outlet LOWER than table drain port ✓
   □ Pump installed in reservoir; power cable exited through lid
   □ Fill level marks drawn on reservoir exterior
-  □ Minimum pump submersion level marked
+  □ 40 US gal (151 L) minimum line marked, measured with tables drained
+  □ 1 in rain overflow fitted just under the lid, hose to ground
+  □ Stand built for about 200–250 lb (90–115 kg) per flooded table
 
   PLUMBING:
   □ 1 in supply: pump → manifold → each table's 1 in drain (no check valve)
   □ 1½ in overflow return from each table, downhill into the reservoir
   □ Both runs fall the whole way. No flat sections
+  □ Ball valves fully open (isolation only, never throttled)
   □ No hose kinks; all barbed connections seated and clipped
 
   TIMER AND ELECTRICS:
@@ -1139,7 +1172,9 @@ Use this as a final sign-off before moving to nutrient operation.
   □ Pump runs and all three tables flood (even rate)
   □ Flood reaches overflow standpipe and holds at correct depth
   □ All joints and bulkheads inspected — no leaks after 10 min
-  □ Table drains completely within 30 min of pump off
+  □ Fill time to the last overflow measured: ______ min (expect 9–12)
+  □ Every table drains completely within 20 min of pump off
+  □ Stuck-ON cutoff tested before the first crop (Guide 13)
   □ Two complete flood/drain cycles completed without issues
   □ Test water discarded; reservoir rinsed
 
@@ -1147,9 +1182,9 @@ Use this as a final sign-off before moving to nutrient operation.
   □ LECA rinsed (water ran clear) and pre-soaked 24h
   □ LECA soak-water pH below 7.0 before using
   □ Open bed: no lid, no net-pot holes drilled in a lid
-  □ LECA filled to 5 in (13 cm) and levelled. Bought volume is 90 US gal (340 L)
+  □ LECA filled to 5 in (13 cm) and leveled. Bought volume is 90 US gal (340 L)
   □ Flood/drain test with LECA in place completed
-  □ Drain time with LECA in place: <30 min ✓
+  □ Drain time with LECA in place: ≤20 min ✓
   □ EC and pH meters calibrated (not just rinsed — calibrated)
   □ First nutrient batch is the vegetative base (2.4 g + 2.4 g + 1.2 g per US gal): EC ______; pH ______
   □ One post-nutrient flood cycle completed; EC/pH re-tested
@@ -1160,8 +1195,7 @@ Use this as a final sign-off before moving to nutrient operation.
   □ Flood schedule set to correct seasonal frequency
 
   ZONE B — MICROGREENS STATION:
-  □ Shelving unit assembled and positioned
-  □ LED panel mounted and timer set (16h on / 8h off)
+  □ Three-tier shelf, about 48 in (122 cm), assembled outdoors in sun
   □ First trays filled with coco and in blackout stage
 
   ZONE C — ROOT VEG BAGS:
@@ -1177,7 +1211,9 @@ Use this as a final sign-off before moving to nutrient operation.
   □ Spare bulkhead fittings (2× per table type) on hand
   □ Spare overflow standpipes (2×) labeled with correct height
   □ Timer battery backup tested
-  □ Shade cloth and frost fleece ready to deploy
+  □ Shade frame posts about 7½ ft (2.29 m) above the table top, so
+    trellised tomato and cucumber clear the cloth
+  □ 40% shade cloth and frost fleece ready to deploy
 ```
 
 ---

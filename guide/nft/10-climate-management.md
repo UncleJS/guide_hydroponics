@@ -31,18 +31,12 @@ Managing climate is the single greatest challenge of outdoor hydroponic growing.
   - [5.1 How Cold Damages Hydroponic Plants](#51-how-cold-damages-hydroponic-plants)
   - [5.2 Frost Hardiness by Crop](#52-frost-hardiness-by-crop)
   - [5.3 Protecting the System from Cold](#53-protecting-the-system-from-cold)
-    - [Horticultural Fleece (Frost Cloth)](#horticultural-fleece-frost-cloth)
-    - [Protecting the Reservoir in Cold](#protecting-the-reservoir-in-cold)
-    - [Channel and Pipe Protection](#channel-and-pipe-protection)
   - [5.4 Minimum Operational Temperatures](#54-minimum-operational-temperatures)
   - [5.5 Extended Cold Spells](#55-extended-cold-spells)
 - [6. Wind Management](#6-wind-management)
   - [6.1 How Wind Affects the System](#61-how-wind-affects-the-system)
   - [6.2 Wind Speed Reference](#62-wind-speed-reference)
   - [6.3 Wind Management Strategies](#63-wind-management-strategies)
-    - [Windbreaks](#windbreaks)
-    - [Securing the Structure](#securing-the-structure)
-    - [Managing Wind-Driven EC Rise](#managing-wind-driven-ec-rise)
 - [7. Rain Management](#7-rain-management)
   - [7.1 Rain and Reservoir Dilution](#71-rain-and-reservoir-dilution)
   - [7.2 Rain Management Strategy](#72-rain-management-strategy)
@@ -58,20 +52,17 @@ Managing climate is the single greatest challenge of outdoor hydroponic growing.
   - [9.2 Polytunnels](#92-polytunnels)
   - [9.3 Fleece Tunnels](#93-fleece-tunnels)
   - [9.4 Moving Crops Indoors for Winter](#94-moving-crops-indoors-for-winter)
-- [10. Putting It Together — Seasonal Action Plans](#10-putting-it-together-seasonal-action-plans)
+- [10. Putting It Together — Seasonal Action Plans](#10-putting-it-together--seasonal-action-plans)
   - [Spring Startup (April)](#spring-startup-april)
   - [Full Season (May–September)](#full-season-mayseptember)
   - [Fall Wind-Down (October)](#fall-wind-down-october)
   - [Winter (December–February)](#winter-decemberfebruary)
 - [11. Climate Monitoring Setup](#11-climate-monitoring-setup)
   - [11.1 Minimum Monitoring Kit](#111-minimum-monitoring-kit)
-  - [11.2 Optional / Upgrade Monitoring](#112-optional-upgrade-monitoring)
+  - [11.2 Optional / Upgrade Monitoring](#112-optional--upgrade-monitoring)
   - [11.3 Logbook Integration](#113-logbook-integration)
 - [12. Quick-Reference Decision Tree](#12-quick-reference-decision-tree)
 - [Summary](#summary)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. The Outdoor Climate Challenge
 
@@ -144,7 +135,7 @@ Winter bar is the middle of the 10–15 band. Spring and fall are the middle of 
 | NFT greens, CH2 | Basil, cilantro, parsley, chives | After April 15, out before October 20 (SA: after October 15, out before April 20) | Basil is frost-tender. Same greens tank. |
 | NFT greens, CH3 | Spinach, kale, mint, plus 3–4 strawberries | Leafy crops through the outdoor season | Strawberries are on CH3, not on CH4. |
 | NFT fruiting, CH4 only | Cherry tomato and pepper | After last frost, finish before October 20 (SA: April 20) | Own 10 US gal (38 L) tank. Tomato EC 2.5–3.5, pepper EC 2.0–3.0. Those numbers never go in the greens tank. |
-| Zone B microgreens | 6 trays | Indoors, year-round | Shelf can stay covered. Cold only slows a tray left outside. |
+| Zone B microgreens | 6 trays on the outdoor three-tier shelf | mid-April through mid-October (SA: mid-October through mid-April), stretched into the shoulders with fleece | Cool nights slow a tray; frost kills it. Fleece the shelf or set it against the house wall on a frost night. Paused December–February (SA: June–August). |
 | Zone C bags | Radish, beet (beetroot), carrot | Outdoor season | 5 US gal and 10 US gal bags. Fertigation EC ceiling 2.0 mS/cm. |
 
 ### Season phases
@@ -175,7 +166,7 @@ PHASE 3 — WIND-DOWN (October; SA: April)
 PHASE 4 — WINTER REST (December–February; SA: June–August)
   • Do not run unprotected NFT. Lows in this band are 0–15°F (−18 to −9°C).
   • Both tanks drained, pumps stored indoors
-  • Zone B microgreens can continue indoors
+  • Zone B shelf paused: trays cleaned and stored
   • Clean fittings, plan the next April (SA: October) start
 ```
 
@@ -287,11 +278,13 @@ Level 3 — Moderate, about $40–$150 (R720–R2,700)
   □ Both NFT pumps stay on 24 hours. Do not turn a pump off overnight.
      A stopped channel dries in 15–30 minutes in this heat.
 
-Level 4 — High, about $150–$500 (R2,700–R9,000)
-  □ Inline chiller on one return, about $100–$300 (R1,800–R5,400), 150–500 W
+Level 4 — High, about $350–$600 (R6,300–R10,800)
+  □ Inline chiller on one tank, about $300–$500 (R5,400–R9,000), 150–500 W,
+     on its own small pump (side loop). A gravity return cannot push water
+     through it
   □ Misting on the frame, aimed at air around the plants, not into the tanks
 ──────────────────────────────────────────────────────────
-Planning rate: $1 = R18, frozen 3 October 2026.
+Planning rate: $1 = R18, frozen 2026-10-03.
 ```
 
 ### 4.2 Shade Cloth
@@ -337,7 +330,7 @@ Each reservoir is a heat sink. Direct sun on a dark exterior can lift solution t
 
 3. **Buried tank** — sink a reservoir partway into the ground if the site drains. Soil temperature lags the afternoon air and cuts solar gain.
 
-4. **Aquarium chiller** — inline on that loop's return, before the water falls back into its own tank. Hold 64–72°F (18–22°C). Fit one chiller per loop if you chill both. Do not plumb the two returns together.
+4. **Aquarium chiller** — about $300–$500 (R5,400–R9,000). It needs pumped, pressurized flow: run a small pump from the tank, through the chiller, and back into the same tank (a side loop). The gravity return cannot push water through the coil. Hold 64–72°F (18–22°C). Fit one chiller per loop if you chill both. Do not plumb the two tanks together.
 
 **Lid seal:** Cover each reservoir so you do not get:
 - Evaporation of several US gallons a day in summer (a 20 US gal tank can lose 1–4 US gal / 5–15 L on a hot, windy day)
@@ -462,13 +455,13 @@ block-beta
 - Insulate with 2 in (50 mm) foam board on all sides
 - Cover each lid on a shoulder-season night
 - A submersible aquarium heater (25–100 W) can hold a tank near 59°F (15°C) during a short cold snap in April or October. About $15–$30 (R270–R540).
-  - Greens tank is 20 US gal (76 L). Fruiting tank is 10 US gal (38 L). A 50 W heater is sized for the greens tank on a night around 36°F (2°C), not for a January night at 0–15°F (−18 to −9°C).
+  - Greens tank is 20 US gal (76 L). Fruiting tank is 10 US gal (38 L). An uninsulated tank outdoors on a windy 36°F (2°C) night can lose 150 W or more, more than an aquarium heater supplies. A heater only works with the 2 in (50 mm) foam and a lid: then about 100 W holds the greens tank and 50 W the fruiting tank on a 36°F (2°C) night. None of this is for a January night at 0–15°F (−18 to −9°C). Use a heater rated for the tank volume, with its own thermostat, on the GFCI.
 - If the system is not in active use, drain both tanks. Do not leave water in the channels over December–February (SA: June–August).
 
 #### Channel and Pipe Protection
 
-Thin PVC channels and supply hoses crack when they freeze. Below 23°F (−5°C):
-- Harvest and drain. Do not keep circulating.
+Thin PVC channels and supply hoses crack when they freeze. When a hard freeze is forecast (air below about 28°F (−2°C)):
+- Harvest and drain the night before. Do not try to ride it out by circulating.
 - Both pumps are a 24-hour runtime only while the system is actually growing. In a freeze, the correct move is to drain, not to cycle the pumps.
 - Foam-lag hoses if a night near freezing is a one-off in the shoulder season. Deep winter is a drained system.
 
@@ -476,9 +469,9 @@ Thin PVC channels and supply hoses crack when they freeze. Below 23°F (−5°C)
 
 | System component | Do not operate below | Action |
 |---|---|---|
-| Either submersible pump | Solution at 23°F (−5°C) | Drain. A heater is only for a shoulder snap, not deep winter. |
+| Either submersible pump | Solution near 32°F (0°C) or air forecast below 28°F (−2°C) | Drain before the freeze. A pump in icing solution runs dry and fails. A heater is only for a shoulder snap, not deep winter. |
 | PVC channels | 14°F (−10°C) if empty | Drain before storage |
-| Supply hoses | 23°F (−5°C) | Insulate for one night, or bring inside |
+| Supply hoses | 28°F (−2°C) air | Drain, or insulate for one light frost night |
 | Plugs and any controller | Usually 32°F (0°C); follow the label | Weatherproof box, off the ground. Outdoor GFCI (SA: 30 mA earth-leakage). |
 | HDPE reservoir, empty | About −4°F (−20°C) | Empty tanks tolerate cold. Full tanks do not. |
 
@@ -502,7 +495,7 @@ Day 3: If plants are yellow and have stopped growing, harvest and drain
        read both tank temperatures daily.
 
 More than 7 days below 41°F (5°C), or any forecast into 0–15°F
-(−18 to −9°C): drain both NFT loops. Zone B can move indoors.
+(−18 to −9°C): drain both NFT loops. Clean and store the Zone B trays.
 Do not run unprotected NFT through December–February (SA: June–August).
 ```
 
@@ -712,9 +705,9 @@ Natural airflow (gentle breeze) is beneficial — it:
 flowchart LR
     wind(["─ ─ ─ ─ ─ ─ airflow direction ─ ─ ─ ─ ─ ─"])
     ch1["channel"]
-    sp1["↕ min 12 in (30 cm) spacing"]
+    sp1["↕ about 6 in (15 cm) spacing"]
     ch2["channel"]
-    sp2["↕ min 12 in (30 cm) spacing"]
+    sp2["↕ about 6 in (15 cm) spacing"]
     ch3["channel"]
     note1["Dense planting within a channel: OK"]
     note2["Channels packed too close: airflow blocked"]
@@ -761,7 +754,7 @@ block-beta
 ```
 
 **Performance:**
-- Adds about 7–14°F (4–8°C) overnight versus the air outside
+- Adds about 2–10°F (1–6°C) overnight versus the air outside. Plan on the low end on clear, windy nights
 - Can stretch the shoulder by a few weeks in April and October (SA: October and April)
 - Cost: about $30–$80 (R540–R1,440) for a timber frame, or straw bales and an old window
 
@@ -776,18 +769,18 @@ block-beta
     columns 1
     film["Polyethylene film (200 micron UV-stabilized)<br/>arched over hoops"]
     interior["[ch]         [ch]         [ch]   ← NFT channels"]
-    ground["Ground<br/>(hoops: 1 in (25 mm) poly pipe or conduit, about 6½ ft (2 m) long)"]
+    ground["Ground<br/>(hoops: 1 in (25 mm) poly pipe or conduit, 10–12 ft (3.0–3.7 m) long, or hoops mounted on the channel frame)"]
 ```
 
 **Performance:**
-- Adds about 9–22°F (5–12°C) versus the night air
+- Adds about 2–10°F (1–6°C) versus the night air when unheated. Most of the gain is lost on clear, still nights
 - Can stretch each end of the outdoor season. It does not make December–February (SA: June–August) a safe NFT season at 0–15°F (−18 to −9°C).
 - Keeps rain off foliage
 - Cost: about $40–$120 (R720–R2,160) for a hoop cover over the 9 ft × 4 ft (2.7 m × 1.2 m) frame
 
 **Construction:**
-1. Drive 24 in (60 cm) stakes at about 3 ft (1 m) intervals along both sides of the bench
-2. Push poly pipe hoops over stakes on each side to form arches
+1. Drive 24 in (60 cm) stakes at about 3 ft (1 m) intervals along both sides of the frame, about 5 ft (1.5 m) apart
+2. Push 10–12 ft (3.0–3.7 m) poly pipe hoops over the stakes on each side to form arches. That gives about 4½–5 ft (1.4–1.5 m) of height, enough to clear 36 in (91 cm) channels with greens on top. A 6½ ft (2 m) hoop will not clear them. Or bolt shorter hoops to the channel frame itself. CH4 tomatoes are usually finished before you need the cover
 3. Drape and secure polytunnel film, leave ends open for ventilation during day
 4. Roll up or clip ends closed at night
 
@@ -802,7 +795,7 @@ For year-round production of some crops, consider a simple indoor setup during t
 - Small 4-pot DWC bucket or kratky jar
 - Full-spectrum LED grow light (50–100W panel)
 - Herbs: basil, mint, chives, parsley — can produce indoors year-round
-- Microgreens: already recommended as indoor station in Zone B
+- Microgreens: a tray or two on a bright windowsill. This is an off-season extra. Zone B itself is the outdoor shelf
 
 A 50 W LED panel running 16 h/day uses 0.8 kWh/day. At $0.15/kWh (R2.70/kWh) that is $0.12/day (R2.16/day).
 
@@ -831,9 +824,11 @@ AFTER APRIL 15 (SA: AFTER OCTOBER 15):
 □ Transplant lettuce to CH1, herbs to CH2, spinach/kale/mint to CH3
 □ Put strawberry crowns into 3–4 of the 11 CH3 sites, not into CH4
 □ Fleece ready for a late frost. Both pumps run 24 hours under the fleece.
-□ Keep basil, tomato, and pepper indoors until nights stay mild
+□ Keep basil, tomato, and pepper indoors until nights stay above about
+  50°F (10°C), usually early–mid May (SA: early–mid November)
 □ Greens EC at the low end of 0.8–1.8 mS/cm, pH 5.8–6.2
-□ Seed tomatoes and peppers indoors for CH4
+□ Tomatoes (sown mid-March) and peppers (sown late February) grow on indoors.
+  Transplant to CH4 in early–mid May (SA: early–mid November)
 ```
 
 ### Full Season (May–September)
@@ -900,7 +895,7 @@ SA: June–August.
 ```
 □ Do not run unprotected NFT. Winter lows here are 0–15°F (−18 to −9°C).
 □ Both tanks empty. Channels empty. Pumps indoors.
-□ Zone B microgreens continue indoors
+□ Zone B shelf paused. Trays cleaned and stored
 □ A small indoor herb jar is optional. It is not a substitute for leaving CH4 outside.
 □ Order seed and nutrients for the April (SA: October) start
 □ CH1 lettuce, CH2 herbs, CH3 spinach/kale/mint plus 3–4 strawberries, CH4 tomato and pepper
@@ -925,7 +920,7 @@ For a functional outdoor system, you need at minimum:
 | Aquarium thermometer | One per tank | Waterproof digital, buy two | $5–$15 (R90–R270) each |
 | Hygrometer | Ambient RH and air temp | Basic digital | $8–$15 (R144–R270) |
 
-Minimum kit: about $70–$165 (R1,260–R2,970), plus a second thermometer so each tank has its own probe. Planning rate $1 = R18, frozen 3 October 2026.
+Minimum kit: about $70–$165 (R1,260–R2,970), plus a second thermometer so each tank has its own probe. Planning rate $1 = R18, frozen 2026-10-03.
 
 ### 11.2 Optional / Upgrade Monitoring
 
@@ -942,7 +937,7 @@ Record in the daily log from [Guide 08 — System Maintenance](08-system-mainten
 
 ```
 DATE: ___________
-Time of check: _______ AM / PM
+Time of check (24h, HH:mm): _______
 
 Air temp now: ___°F (___°C)     Min/max: ___ / ___°F
 Greens solution temp: ___°F (___°C)
@@ -1007,7 +1002,7 @@ flowchart TD
 | April (SA: October) | Frost around April 15, slow growth | Fleece, greens EC at the low end of 0.8–1.8, hardy crops first |
 | June–August (SA: December–February) | 90–100°F (32–38°C), low dissolved oxygen | 40% shade above 85°F (29°C), white exterior on a black tank, ice, two EC readings |
 | October (SA: April) | Frost on October 20, Botrytis | Fleece, harvest CH4, then drain |
-| December–February (SA: June–August) | 0–15°F (−18 to −9°C) | Do not run unprotected NFT. Drained tanks. Zone B indoors. |
+| December–February (SA: June–August) | 0–15°F (−18 to −9°C) | Do not run unprotected NFT. Drained tanks. Zone B paused. |
 
 Outdoor production at this site is the mid-April through mid-October window (SA: mid-October through mid-April), about six months. Fleece covers a frost night at either end. It does not extend NFT through deep winter.
 

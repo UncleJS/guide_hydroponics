@@ -14,24 +14,24 @@ Doses, EC targets, and reservoir volumes follow [Design Constants](../design-con
 - [2. The 17 Essential Plant Nutrients](#2-the-17-essential-plant-nutrients)
   - [Macronutrients (needed in large quantities)](#macronutrients-needed-in-large-quantities)
   - [Secondary Macronutrients (needed in moderate quantities)](#secondary-macronutrients-needed-in-moderate-quantities)
-  - [Micronutrients (needed in trace quantities — but still essential)](#micronutrients-needed-in-trace-quantities-but-still-essential)
+  - [Micronutrients (needed in trace quantities — but still essential)](#micronutrients-needed-in-trace-quantities--but-still-essential)
 - [3. NPK at Each Growth Stage](#3-npk-at-each-growth-stage)
-- [4. EC — Electrical Conductivity](#4-ec-electrical-conductivity)
+- [4. EC — Electrical Conductivity](#4-ec--electrical-conductivity)
   - [What EC Measures](#what-ec-measures)
   - [Why EC Matters](#why-ec-matters)
   - [EC Target Ranges by Crop](#ec-target-ranges-by-crop)
-- [5. pH — The Key to Nutrient Availability](#5-ph-the-key-to-nutrient-availability)
+- [5. pH — The Key to Nutrient Availability](#5-ph--the-key-to-nutrient-availability)
   - [What pH Measures](#what-ph-measures)
   - [Target pH Range for Hydroponics: 5.5–6.5](#target-ph-range-for-hydroponics-5565)
   - [Nutrient Availability vs pH (Mulder's Chart Simplified)](#nutrient-availability-vs-ph-mulders-chart-simplified)
   - [Ideal pH by Crop](#ideal-ph-by-crop)
   - [pH Drift](#ph-drift)
 - [6. Two-Part vs Three-Part vs One-Part Nutrients](#6-two-part-vs-three-part-vs-one-part-nutrients)
-  - [One-Part / All-in-One](#one-part-all-in-one)
+  - [One-Part / All-in-One](#one-part--all-in-one)
   - [Two-Part Systems](#two-part-systems)
   - [Three-Part Systems](#three-part-systems)
   - [The Masterblend Trio (Budget Champion)](#the-masterblend-trio-budget-champion)
-- [7. Masterblend Trio — Mixing Recipe](#7-masterblend-trio-mixing-recipe)
+- [7. Masterblend Trio — Mixing Recipe](#7-masterblend-trio--mixing-recipe)
   - [Components](#components)
   - [Standard Mixing Recipe (per 1 US gal)](#standard-mixing-recipe-per-1-us-gal)
   - [Masterblend Dose Scaling](#masterblend-dose-scaling)
@@ -40,7 +40,7 @@ Doses, EC targets, and reservoir volumes follow [Design Constants](../design-con
 - [9. Nutrient Solution Temperature](#9-nutrient-solution-temperature)
   - [Solution temperature aim](#solution-temperature-aim)
 - [10. Reservoir Top-Up vs Full Change](#10-reservoir-top-up-vs-full-change)
-  - [Two Operations — Very Different Purposes](#two-operations-very-different-purposes)
+  - [Two Operations — Very Different Purposes](#two-operations--very-different-purposes)
 - [11. Visual Nutrient Deficiency and Toxicity Guide](#11-visual-nutrient-deficiency-and-toxicity-guide)
   - [How to Identify Location of Symptoms (Key Diagnostic Clue)](#how-to-identify-location-of-symptoms-key-diagnostic-clue)
   - [Deficiency Quick Reference](#deficiency-quick-reference)
@@ -53,9 +53,6 @@ Doses, EC targets, and reservoir volumes follow [Design Constants](../design-con
 - [13. Water Volume Calculator Reference](#13-water-volume-calculator-reference)
   - [Reservoir Volume Needed](#reservoir-volume-needed)
   - [Solution Volume per Full Mix](#solution-volume-per-full-mix)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. Why Nutrients Matter in Hydroponics
 
@@ -187,7 +184,7 @@ Units: **mS/cm** (millisiemens per centimeter) — some meters display as EC, ot
 | Peppers | CH4, fruiting tank only | 0.8–1.2 | 1.8–2.2 | 2.0–3.0 | 3.0 |
 | Radishes (bags) | Zone C | 0.8–1.0 | 1.2–1.6 | 1.6–2.0 | 2.0 |
 | Beetroot (bags) | Zone C | 0.8–1.0 | 1.2–1.6 | 1.6–2.0 | 2.0 |
-| Carrots (bags) | Zone C | 0.6–0.8 | 1.0–1.4 | 1.4–1.8 | 2.0 |
+| Carrots (bags) | Zone C | 0.8–1.0 | 1.2–1.6 | 1.6–2.0 | 2.0 |
 
 All values are mS/cm.
 
@@ -252,9 +249,9 @@ xychart-beta
 | Greens loop (lettuce, herbs, spinach, kale, mint, strawberries) | Working window 5.8–6.2 |
 | CH4 tomatoes or peppers | Working window 5.8–6.2 |
 | Zone B microgreens (water only) | 5.8–6.2 |
-| Zone C bags | Working window 5.8–6.2 |
+| Zone C bags (coco mix) | 6.0–6.5 |
 
-**Both reservoirs and the grow-bag fertigation use pH 5.8–6.2.** The acceptable band, if a reading drifts, is 5.5–6.5. Adjust when the reading leaves 5.5–6.5, and steer back into 5.8–6.2.
+**Both reservoirs use pH 5.8–6.2.** The acceptable band, if a reading drifts, is 5.5–6.5. Adjust when the reading leaves 5.5–6.5, and steer back into 5.8–6.2. The Zone C grow-bag fertigation runs a little higher, at **pH 6.0–6.5**, because the coco mix buffers the root zone.
 
 ### pH Drift
 
@@ -307,12 +304,13 @@ This is the most cost-effective nutrient system available. Used by professional 
 - Gloves, eye protection, and a dust mask when you handle dry salts, phosphoric acid (pH Down), or potassium hydroxide (pH Up).
 - Weigh and mix outdoors or in a ventilated spot. Do not breathe the dust.
 - Keep nutrient concentrates, acids, and pesticides in a **latched box**, out of the sun, away from children and pets. A garden that is good for children still locks the chemicals.
+- **Never mix bleach with acid (pH Down), hydrogen peroxide, vinegar, or ammonia cleaners.** Bleach plus acid releases chlorine gas. Store bleach in its own container, not open in the same box as acid.
 
 ### Components
 
 | Component | Chemical | Analysis |
 |-----------|----------|----------|
-| MasterBlend 4-18-38 | Potassium nitrate + trace mix | N-P-K + complete micronutrients |
+| MasterBlend 4-18-38 | Blended salts: potassium nitrate, monopotassium phosphate, potassium sulfate, magnesium sulfate, chelated trace elements | 4-18-38 N-P-K + Mg, S, and micronutrients. No calcium, which is why calcium nitrate is added separately |
 | Calcium Nitrate | Ca(NO₃)₂ | 15.5-0-0 + 19% Ca |
 | Magnesium Sulfate | MgSO₄ (Epsom Salt) | 10% Mg, 13% S |
 
@@ -385,12 +383,14 @@ Milliliters per 1 US gal (3.8 L). The figure in brackets is the same dose per li
 | Seedling/clone | 4.7 ml (1.25 ml/L) | 4.7 ml (1.25 ml/L) | 1.9 ml (0.5 ml/L) | 0.6–0.8 |
 | Early vegetative | 11 ml (3 ml/L) | 3.8 ml (1 ml/L) | 7.6 ml (2 ml/L) | 1.0–1.4 |
 | Late vegetative | 15 ml (4 ml/L) | 7.6 ml (2 ml/L) | 11 ml (3 ml/L) | 1.4–1.8 |
-| Early bloom (CH4) | 7.6 ml (2 ml/L) | 15 ml (4 ml/L) | 11 ml (3 ml/L) | 2.0–2.5 |
-| Mid bloom (CH4) | 3.8 ml (1 ml/L) | 19 ml (5 ml/L) | 11 ml (3 ml/L) | 2.5–3.0 |
-| Late bloom (CH4) | 0 ml | 23 ml (6 ml/L) | 11 ml (3 ml/L) | 2.5–3.5, then cap at the crop ceiling (tomato 3.5 / pepper 3.0) |
-| Flush (final week) | 0 ml | 0 ml | 0 ml | 0.2–0.4 |
+| Early bloom (CH4) | 9.5 ml (2.5 ml/L) | 17 ml (4.5 ml/L) | 13 ml (3.5 ml/L) | 2.0–2.5 |
+| Mid bloom (CH4) | 7.6 ml (2 ml/L) | 25 ml (6.5 ml/L) | 15 ml (4 ml/L) | 2.5–3.0 |
+| Late bloom (CH4) | 5.7 ml (1.5 ml/L) | 32 ml (8.5 ml/L) | 17 ml (4.5 ml/L) | 2.5–3.5, then cap at the crop ceiling (tomato 3.5 / pepper 3.0) |
+| Flush (CH4 only, last 5–7 days before you pull the plants at season end) | 0 ml | 0 ml | 0 ml | 0.2–0.4 |
 
 > Always add FloraMicro first when mixing multiple components.
+
+The bloom rows total about 10.5, 12.5, and 14.5 ml/L, so the dose rises with the EC target. These are starting points. Brands and water differ: check the tank with your EC meter, and the product label rules over this table. Never flush the greens tank or any crop you keep picking (lettuce, herbs, strawberries, a tomato still setting fruit). Plain water starves them.
 
 
 ---

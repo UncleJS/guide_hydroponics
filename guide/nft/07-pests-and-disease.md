@@ -18,7 +18,7 @@
   - [SPIDER MITES (Tetranychus urticae)](#spider-mites-tetranychus-urticae)
   - [WHITEFLIES](#whiteflies)
   - [SLUGS AND SNAILS](#slugs-and-snails)
-  - [CATERPILLARS / MOTHS](#caterpillars-moths)
+  - [CATERPILLARS / MOTHS](#caterpillars--moths)
   - [THRIPS](#thrips)
 - [4. Common Diseases](#4-common-diseases)
   - [PYTHIUM ROOT ROT](#pythium-root-rot)
@@ -32,9 +32,6 @@
   - [Naturally Occurring Beneficials (Attract to Your Garden)](#naturally-occurring-beneficials-attract-to-your-garden)
   - [Purchased Biological Controls](#purchased-biological-controls)
 - [7. Sterilization Protocol After Disease Outbreak](#7-sterilization-protocol-after-disease-outbreak)
-
-
-[↑ Back to TOC](#table-of-contents)
 
 ## 1. The Outdoor NFT Vulnerability Profile
 
@@ -230,11 +227,13 @@ flowchart LR
   ● Release when mite population is detected (requires some prey to survive)
   ● Available from biological suppliers — follow release instructions
 
-  Level 5 — Spinosad:
-  ● Derived from soil bacteria — effective against mites
-  ● Apply as foliar spray per label instructions
+  Level 5 — Horticultural (summer) oil or a labeled miticide:
+  ● Spray leaf undersides every 5–7 days for 3 rounds to catch the hatching eggs
+  ● Spinosad is NOT a miticide. It does not control spider mites
+  ● Do not spray oil within about 2 weeks of a sulfur spray, in either order.
+    Oil and sulfur together burn leaves
 
-  PHI: Neem = 0 days; spinosad = 1–3 days (check product label)
+  PHI: Neem = 0 days; horticultural oil = 0–1 day (check product label)
 ```
 
 ---
@@ -407,6 +406,8 @@ flowchart LR
      them on a tray, before any peroxide flush. If you add peroxide to the fresh
      solution after that, keep it dilute: about 0.26 US fl oz/US gal (2 mL/L) of
      3% H₂O₂. Do not run a 3% flush through a live root zone.
+     Choose peroxide OR Hydroguard for that fill. Peroxide kills the
+     beneficial bacteria, so Hydroguard waits 24–48 hours after it.
   7. Lower reservoir temperature (shade, black body with white exterior, frozen bottles)
   8. Increase aeration. An air pump is recommended in both reservoirs. Turbulence
      in the return line also re-oxygenates the solution.
@@ -420,7 +421,11 @@ flowchart LR
   Preventive ongoing measure: Hydroguard (Bacillus amyloliquefaciens) added to
   the reservoir you just cleaned — beneficial bacteria colonize roots and
   outcompete Pythium.
-  Dose: 0.26 US fl oz/US gal (2 mL/L), add at each fill of that reservoir.
+  Dose: label rate, about 2 mL per US gal (0.5 mL/L), at each fill of that
+  reservoir. Greens tank, 20 US gal (76 L): about 40 mL. Fruiting tank,
+  10 US gal (38 L): about 20 mL.
+  Wait 24–48 hours after any hydrogen-peroxide step before adding it.
+  Peroxide kills the beneficial bacteria too.
 ```
 
 **Prevention:** Aim for solution temperature of 64–72°F (18–22°C). Above 77°F (25°C), dissolved oxygen falls and Pythium risk rises. Run an air pump in both reservoirs, keep each tank clean, and avoid overfeeding. Greens EC stays 0.8–1.8 mS/cm. Tomato fruiting EC 2.5–3.5 mS/cm and pepper fruiting EC 2.0–3.0 mS/cm apply only to the CH4 tank.
@@ -464,6 +469,8 @@ flowchart LR
   ● Most effective for severe infections
   ● PHI: 1–14 days depending on product — check label
   ● Do NOT use sulfur on plants when air temperature is above 90°F (32°C) — it can burn leaves
+  ● Do NOT use sulfur within about 2 weeks of a neem or horticultural-oil spray,
+    before or after. The combination burns leaves
 ```
 
 **Prevention:** Space plants well, ensure good airflow, avoid overhead watering. Grow resistant varieties where available.
@@ -558,7 +565,7 @@ flowchart LR
 ```
   1. Remove affected seedlings immediately
   2. Improve airflow and reduce humidity in germination area
-  3. Drench remaining seedlings with dilute H₂O₂ (0.13 US fl oz/US gal, 1 mL/L) or a Bti solution. This is a seedling-tray drench, not a 3% flush through an NFT channel.
+  3. Drench remaining seedlings with dilute H₂O₂ (0.13 US fl oz/US gal, 1 mL/L). This is a seedling-tray drench, not a 3% flush through an NFT channel. Bti does not help here: it kills fungus-gnat larvae, not the damping-off fungi (Pythium, Rhizoctonia).
   4. Avoid overwatering germination media — moist, not wet
   5. Use sterile media for each new seed batch
   6. If using rockwool: ensure it was fully pH-conditioned (alkaline pH promotes damping off)
@@ -584,6 +591,7 @@ PHI is the number of days that must pass between the last application and harves
 | Copper fungicide | 1–14 days | Highly variable by product |
 | Potassium bicarbonate | 0 days | Safe to harvest same day |
 | Sulfur fungicide | 1–14 days | Check product label |
+| Horticultural oil | 0–1 day | Check label. Not within about 2 weeks of sulfur |
 | Synthetic pyrethroids | 1–7 days | Check product label |
 | Systemic insecticides | 7–21+ days | Do NOT use on edible crops without extensive research |
 
@@ -637,6 +645,9 @@ When a significant pest outbreak or disease (especially Pythium, Fusarium, or se
 
   PPE: gloves, eye protection, and work clothes before you mix bleach.
   Work outdoors or with airflow. Keep bleach away from children and pets.
+  NEVER mix bleach with acid (pH Down), hydrogen peroxide, vinegar, or
+  ammonia cleaners. Bleach plus acid releases chlorine gas. Use bleach OR
+  peroxide on this clean, not both. Use the dilution on the bleach label.
 
   1. Remove all plants from the infected loop. Hand-water them on a tray.
      NFT roots dry in 15–30 minutes in warm weather. Do not leave plants in a
@@ -646,18 +657,21 @@ When a significant pest outbreak or disease (especially Pythium, Fusarium, or se
   3. Dispose of infected plant material in a sealed bag — not compost, not open air
   4. Drain that loop's reservoir completely. Greens: 20 US gal (76 L). Fruiting: 10 US gal (38 L).
   5. Pump off. Remove pump, fittings, net pots, and clay pebbles. Soak them in
-     10% bleach for 30 minutes. Plants are already out.
-  6. Scrub the interior of that reservoir with 10% bleach, leave 15 minutes, drain, triple rinse
-  7. Flush empty channels with 10% bleach — leave 15 minutes, then flush with clean water × 3.
+     label-dilution bleach for 30 minutes. Plants are already out.
+  6. Scrub the interior of that reservoir with label-dilution bleach, leave 15 minutes,
+     drain to the house drain (not soil or a storm drain), triple rinse
+  7. Flush empty channels with label-dilution bleach — leave 15 minutes, then flush with clean water × 3.
      Do not send bleach through a channel that still holds plants.
-  8. Rinse all components thoroughly (triple rinse minimum)
+  8. Rinse all components thoroughly (triple rinse minimum) until there is no
+     bleach smell. Only then may pH Down touch the tank or the pebbles
   9. Air dry all components in sunlight (UV assists sterilization)
   10. Re-pH condition clay pebbles (see [Guide 05 — Growing Media](05-growing-media.md))
   11. Use fresh rockwool cubes for replanting (do not reuse)
   12. Refill that reservoir with fresh nutrient solution. Greens EC 0.8–1.8 mS/cm.
       CH4 only: tomato 2.5–3.5 mS/cm or pepper 2.0–3.0 mS/cm.
   13. Monitor the other loop closely for 7–14 days
-  14. If the outbreak was Pythium: add Hydroguard to the new fill of that reservoir
+  14. If the outbreak was Pythium: add Hydroguard to the new fill of that reservoir,
+      2 mL per US gal (0.5 mL/L), at least 24–48 hours after any peroxide step
 
   Time required: 3–4 hours
   Frequency: Any time significant disease is detected, or as part of end-of-season deep clean

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which hydroponic system is right for me?</title>
+<meta name="description" content="Decision tool for the Home Hydroponics guide: NFT, Ebb and Flow, Dutch bucket or Kratky.">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+  } catch (e) { /* storage blocked: keep dark */ }
+})();
+</script>
+<style>
+:root, [data-theme="dark"] {
+  --bg: #11161b;
+  --surface: #1a2129;
+  --surface-2: #222c36;
+  --border: #36424f;
+  --text: #e8edf2;
+  --muted: #a9b5c1;
+  --accent: #5fc79a;
+  --accent-text: #0b1a13;
+  --accent-hover: #86dcb6;
+  --link: #8cc7ff;
+  --warn-bg: #3a2e12;
+  --warn-border: #d9a441;
+  --warn-text: #f5dca0;
+  --bad-bg: #3a1c1c;
+  --bad-border: #e07a7a;
+  --bad-text: #f5c4c4;
+  --good-bg: #14301f;
+  --good-border: #5fc79a;
+  --good-text: #bfeed6;
+  --focus: #ffd166;
+}
+[data-theme="light"] {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-2: #eaf0ed;
+  --border: #b4c0ba;
+  --text: #15201b;
+  --muted: #4a5a52;
+  --accent: #1f6f4a;
+  --accent-text: #ffffff;
+  --accent-hover: #17573a;
+  --link: #0a5a9c;
+  --warn-bg: #fff4d6;
+  --warn-border: #a86f00;
+  --warn-text: #4d3300;
+  --bad-bg: #fde6e6;
+  --bad-border: #b3261e;
+  --bad-text: #5c1410;
+  --good-bg: #e0f3e8;
+  --good-border: #1f6f4a;
+  --good-text: #0e3b26;
+  --focus: #8a5a00;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+header.site {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+header.site h1 { margin: 0; font-size: 1.25rem; }
+header.site .nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+main { max-width: 1040px; margin: 0 auto; padding: 20px; }
+section { margin: 0 0 36px; }
+h2 { font-size: 1.4rem; margin: 0 0 8px; }
+h3 { font-size: 1.1rem; margin: 18px 0 6px; }
+.lead, .note { color: var(--muted); }
+.note { font-size: .9rem; }
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 0 0 14px;
+  padding: 10px 16px 12px;
+}
+legend { font-weight: 600; padding: 0 6px; }
+.opt { display: block; padding: 6px 4px; }
+.opt input { margin-right: 8px; accent-color: var(--accent); }
+.opt label { cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn {
+  font: inherit; font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+}
+button.btn.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+button.btn.btn-primary:hover, button.btn.btn-primary:focus-visible {
+  background: var(--accent-hover);
+  color: var(--accent-text);
+  border-color: var(--accent-hover);
+}
+button.btn.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+.card.excluded { opacity: .75; }
+.card h3 { margin: 0 0 4px; }
+.rank { display: inline-block; min-width: 1.8em; font-weight: 700; color: var(--accent); }
+.score { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.msg { border-left: 4px solid; padding: 8px 12px; border-radius: 4px; margin: 8px 0 0; }
+.msg.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.msg.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+.msg.good { background: var(--good-bg); border-color: var(--good-border); color: var(--good-text); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.big { font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px 0 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-weight: 600; }
+ul.why { margin: 6px 0 0; padding-left: 20px; }
+footer { border-top: 1px solid var(--border); padding: 18px 20px; text-align: center; color: var(--muted); background: var(--surface); }
+@media (max-width: 560px) {
+  main { padding: 14px; }
+  th, td { padding: 6px 7px; font-size: .92rem; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>Which hydroponic system is right for me?</h1>
+  <div class="nav">
+    <a href="../README.md">← Back to the guide (README)</a>
+    <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false">Switch to light theme</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="intro-h">
+    <h2 id="intro-h">Four systems, one backyard</h2>
+    <p class="lead">Build one Zone A: NFT, Ebb and Flow, Dutch bucket or Kratky. Zone B (microgreens) and Zone C (root-vegetable grow bags) are the same whichever you pick. Worked climate: inland mid-USA, about 38°N, USDA zones 6b–7a. Prices frozen 2026-10-03 at $1 = R18.</p>
+    <p class="note">The scoring weights below are this page's own judgement, shown openly so you can check them. Every dollar, size, power and safety figure comes from the guide files.</p>
+  </section>
+
+  <section aria-labelledby="chooser-h">
+    <h2 id="chooser-h">1. Chooser</h2>
+    <form id="chooser" autocomplete="off">
+      <fieldset>
+        <legend>Power at the site</legend>
+        <span class="opt"><input type="radio" name="power" id="power-yes" value="yes"><label for="power-yes">One outdoor receptacle within 10 ft (3 m), on a GFCI</label></span>
+        <span class="opt"><input type="radio" name="power" id="power-no" value="no"><label for="power-no">No electricity on site</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Budget band (full three-zone build)</legend>
+        <span class="opt"><input type="radio" name="budget" id="b-700" value="700"><label for="b-700">Up to $700 (R12,600)</label></span>
+        <span class="opt"><input type="radio" name="budget" id="b-1000" value="1000"><label for="b-1000">Up to $1,000 (R18,000)</label></span>
+        <span class="opt"><input type="radio" name="budget" id="b-1500" value="1500"><label for="b-1500">Up to $1,500 (R27,000)</label></span>
+        <span class="opt"><input type="radio" name="budget" id="b-open" value="open"><label for="b-open">Over $1,500, or flexible</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Main crops</legend>
+        <span class="opt"><input type="radio" name="crops" id="c-greens" value="greens"><label for="c-greens">Leafy greens and herbs</label></span>
+        <span class="opt"><input type="radio" name="crops" id="c-fruit" value="fruit"><label for="c-fruit">Fruiting vines (tomato, cucumber, pepper, eggplant)</label></span>
+        <span class="opt"><input type="radio" name="crops" id="c-mix" value="mix"><label for="c-mix">A mix of both</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Time per week</legend>
+        <span class="opt"><input type="radio" name="time" id="t-low" value="low"><label for="t-low">As little as possible: a look every few days</label></span>
+        <span class="opt"><input type="radio" name="time" id="t-mid" value="mid"><label for="t-mid">A few short visits a week</label></span>
+        <span class="opt"><input type="radio" name="time" id="t-high" value="high"><label for="t-high">Daily checks are fine, I enjoy it</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Away for days at a time</legend>
+        <span class="opt"><input type="radio" name="away" id="a-yes" value="yes"><label for="a-yes">Yes, often away for several days</label></span>
+        <span class="opt"><input type="radio" name="away" id="a-no" value="no"><label for="a-no">No, someone checks the system most days</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Interest in automation</legend>
+        <span class="opt"><input type="radio" name="auto" id="u-none" value="none"><label for="u-none">None: keep it simple</label></span>
+        <span class="opt"><input type="radio" name="auto" id="u-some" value="some"><label for="u-some">Some: smart plugs and phone alerts are fine</label></span>
+        <span class="opt"><input type="radio" name="auto" id="u-lots" value="lots"><label for="u-lots">A lot: sensors, ESP32, dashboards</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Summer heat</legend>
+        <span class="opt"><input type="radio" name="heat" id="h-mild" value="mild"><label for="h-mild">Mild summers</label></span>
+        <span class="opt"><input type="radio" name="heat" id="h-hot" value="hot"><label for="h-hot">Hot: afternoon highs of 90–100°F (32–38°C)</label></span>
+      </fieldset>
+      <fieldset>
+        <legend>Space</legend>
+        <span class="opt"><input type="radio" name="space" id="s-full" value="full"><label for="s-full">13 ft × 10 ft (4.0 m × 3.0 m) available</label></span>
+        <span class="opt"><input type="radio" name="space" id="s-tight" value="tight"><label for="s-tight">Tight: about 12 ft × 8 ft (3.7 m × 2.4 m)</label></span>
+      </fieldset>
+      <div class="row">
+        <button type="submit" class="btn btn-primary">Rank the systems</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">Clear answers</button>
+      </div>
+    </form>
+    <div id="result" aria-live="polite" style="margin-top:18px"></div>
+    <details class="card">
+      <summary>How the score works (weights)</summary>
+      <div id="weights-table"></div>
+      <p class="note">Each answer adds or subtracts points per system. Unanswered questions add nothing. Hard rules override the points: no power means Kratky only; fruiting vines as the main crop adds a further +2 to Dutch bucket and Ebb and Flow; being away for days triggers the NFT and Dutch warnings and a Kratky bonus.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <h2 id="calc-h">2. Cost calculator</h2>
+    <p class="note">Planning rate $1 = R18, frozen 2026-10-03. Rand = round(18 × dollars). Figures are from each set's Guide 12.</p>
+    <div class="calc-grid">
+      <fieldset>
+        <legend>System</legend>
+        <label for="calc-sys" class="opt">System
+          <select id="calc-sys" class="btn" style="width:100%"></select>
+        </label>
+        <label for="calc-tier" class="opt">Tier
+          <select id="calc-tier" class="btn" style="width:100%"></select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Zones to include</legend>
+        <span class="opt"><input type="checkbox" id="z-a" checked><label for="z-a">Zone A: the grow system itself</label></span>
+        <span class="opt"><input type="checkbox" id="z-b" checked><label for="z-b">Zone B: microgreens shelf</label></span>
+        <span class="opt"><input type="checkbox" id="z-c" checked><label for="z-c">Zone C: root-vegetable grow bags</label></span>
+      </fieldset>
+    </div>
+    <div class="card" id="calc-out" aria-live="polite"></div>
+
+    <h3>All systems and tiers side by side</h3>
+    <p class="note">Full three-zone build, then season running cost, then payback. Zones A, B and C all included.</p>
+    <div class="table-wrap">
+      <table id="compare-table">
+        <caption class="note" style="text-align:left;padding:6px 10px">Full three-zone build cost, season running cost and payback by system and tier</caption>
+      </table>
+    </div>
+    <p class="note" id="cost-notes"></p>
+  </section>
+
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">3. Facts per system</h2>
+    <div class="table-wrap">
+      <table id="facts-table"></table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 UncleJS — Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  function syncToggle() {
+    var dark = root.getAttribute('data-theme') !== 'light';
+    toggle.textContent = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    toggle.setAttribute('aria-pressed', dark ? 'false' : 'true');
+  }
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+    syncToggle();
+  });
+  syncToggle();
+
+  /* ---------- helpers ---------- */
+  var RATE = 18; // $1 = R18, frozen 2026-10-03 (guide/design-constants.md, Bracket convention)
+  function fmt(n) {
+    var s = String(Math.round(n));
+    var neg = s.charAt(0) === '-';
+    if (neg) { s = s.slice(1); }
+    var out = '';
+    while (s.length > 3) { out = ',' + s.slice(-3) + out; s = s.slice(0, -3); }
+    return (neg ? '-' : '') + s + out;
+  }
+  function usd(n) { return '$' + fmt(n); }
+  function rand(n) { return 'R' + fmt(Math.round(RATE * n)); }
+  function money(n) { return usd(n) + ' (' + rand(n) + ')'; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- data ---------- */
+  /*
+   Source: guide/<set>/12-budget-and-sourcing.md.
+   NFT: "Full 3-Zone System" table, "Season running total", section 11 Payback (11.1, 11.2) and summary table.
+   E&F: "Full 3-Zone System" table, "Season running total", section 11 Payback (11.1, 11.2) and summary table.
+   Dutch: "Full Three-Zone Station" table, "Season running total", "Payback by Tier".
+   Kratky: "Full Three-Zone Build", section 11 Quick Reference, Payback table.
+   Zone B totals $75/$115/$164 and Zone C totals $57/$81/$110 are identical in all four files.
+  */
+  var SYSTEMS = {
+    nft: {
+      name: 'NFT',
+      tiers: ['Tier 1 Lean', 'Tier 2 Standard', 'Tier 3 Optimized'],
+      A: [444, 779, 1074],
+      run: [117, 202, 294],
+      payback: ['about 2.0 seasons ($576 ÷ $283)', 'about 3.3 seasons ($975 ÷ $298)', 'about 4–5 seasons'],
+      link: '../guide/nft/00-system-overview.md'
+    },
+    ef: {
+      name: 'Ebb and Flow',
+      tiers: ['Budget', 'Mid', 'Premium'],
+      A: [704, 1147, 1639],
+      run: [148, 242, 353],
+      payback: ['about 3.3 seasons ($836 ÷ $252)', 'about 3.8 seasons optimistic, about 8½ conservative', 'longer than Mid (no figure given)'],
+      link: '../guide/ebb-and-flow/00-system-overview.md'
+    },
+    dutch: {
+      name: 'Dutch bucket',
+      tiers: ['Tier 1 Lean', 'Tier 2 Standard', 'Tier 3 Optimized'],
+      A: [1018, 1333, 1768],
+      run: [165, 258, 385],
+      payback: ['about 4.9 seasons', 'about 6.3 seasons', 'about 12.4 seasons'],
+      link: '../guide/dutch-bucket/00-system-overview.md'
+    },
+    kratky: {
+      name: 'Kratky',
+      tiers: ['Budget', 'Standard', 'Upgraded'],
+      A: [469, 748, 1130],
+      run: [91, 159, 159],
+      payback: ['about 2.9 seasons', 'about 4.9 seasons', 'about 7.4 seasons'],
+      link: '../guide/kratky/00-system-overview.md'
+    }
+  };
+  var ORDER = ['nft', 'ef', 'dutch', 'kratky'];
+  var ZONE_B = [75, 115, 164];
+  var ZONE_C = [57, 81, 110];
+  function fullTotal(id, t) { return SYSTEMS[id].A[t] + ZONE_B[t] + ZONE_C[t]; }
+
+  /*
+   Source: guide/design-constants.md (NFT, Ebb and Flow, Dutch Bucket, Kratky Zone A; Electrical and safety),
+   zones.md (Dimensions and clearances; Utility requirements), each set's 00-system-overview.md and 13-automation.md.
+  */
+  var FACTS = [
+    { id: 'nft', name: 'NFT',
+      footprint: '9 ft × 4 ft (2.7 m × 1.2 m)',
+      reservoir: '20 US gal (76 L) greens + 10 US gal (38 L) fruiting, two separate tanks',
+      power: 'Two pumps, about 15 W and 8 W, running 24 hours a day',
+      safety: 'A power-monitoring smart plug on each pump (alert when draw falls to zero), power-on default ON, on a GFCI',
+      risk: 'Pump stops: roots in a warm channel dry in 15–30 minutes' },
+    { id: 'ef', name: 'Ebb and Flow',
+      footprint: '9 ft × 6 ft (2.7 m × 1.8 m)',
+      reservoir: '45 US gal (170 L), one tank for three tables',
+      power: 'One pump, about 35 W, on a digital timer',
+      safety: 'Stuck-ON cutoff from Tier 1: a smart plug that cuts pump power after 50 minutes of continuous draw; Tier 2 adds float × 3 plus relay',
+      risk: 'Timer or pump stuck ON: root rot in 2–4 hours' },
+    { id: 'dutch', name: 'Dutch bucket',
+      footprint: '9 ft × 6 ft (2.7 m × 1.8 m)',
+      reservoir: '40 US gal (151 L), minimum 20 US gal (76 L)',
+      power: 'One pump, about 25 W, on a digital timer on a GFCI',
+      safety: 'Both from Tier 1: a low-level float that cuts pump power, plus a missed-cycle alert from a power-monitoring smart plug',
+      risk: 'Timer stuck OFF: perlite and reserve dry in about 6–12 hours on a 90–100°F (32–38°C) afternoon' },
+    { id: 'kratky', name: 'Kratky',
+      footprint: '9 ft × 4 ft (2.7 m × 1.2 m)',
+      reservoir: '6 opaque totes: 4 × 14 US gal (53 L) greens, 2 × 27 US gal (102 L) fruiting',
+      power: 'None. No pump, no timer, no electricity',
+      safety: 'None needed. No safety interlock; monitoring is optional',
+      risk: 'Solution heat above 77°F (25°C), then slow root rot, mosquitoes, EC creep' }
+  ];
+
+  /* ---------- chooser weights ---------- */
+  /*
+   Scoring weights are this page's own judgement, not guide figures.
+   WEIGHTS[question][answer][system] = [points, reason].
+   The reasons cite facts from the guides' 00 overviews and design-constants.md.
+  */
+  var QUESTIONS = {
+    budget: 'Budget',
+    crops: 'Crops',
+    time: 'Time',
+    away: 'Away',
+    auto: 'Automation',
+    heat: 'Heat',
+    space: 'Space'
+  };
+  var WEIGHTS = {
+    crops: {
+      greens: {
+        nft: [3, 'built for leafy greens and herbs on 33 sites'],
+        ef: [0, ''],
+        dutch: [-3, 'Dutch Zone A grows vines, not leafy crops'],
+        kratky: [2, 'four greens totes, 24 sites, no power']
+      },
+      fruit: {
+        nft: [-1, 'only one fruiting channel (CH4, 7 holes)'],
+        ef: [3, 'LECA tables carry tomato, cucumber, pepper and eggplant'],
+        dutch: [3, 'the system built for vines, one plant per bucket'],
+        kratky: [-2, 'only 2 fruiting totes, compact varieties']
+      },
+      mix: {
+        nft: [2, 'greens loop plus a separate fruiting loop'],
+        ef: [2, 'fruiting and leafy tables in one system'],
+        dutch: [0, ''],
+        kratky: [1, 'greens totes plus 2 fruiting totes']
+      }
+    },
+    time: {
+      low: {
+        nft: [-2, 'both pumps need checking daily'],
+        ef: [-1, 'timer, floats and drains need regular checks'],
+        dutch: [-1, 'dripper and cycle checks'],
+        kratky: [3, 'mix once, fill once, look every few days']
+      },
+      mid: {
+        nft: [0, ''], ef: [0, ''], dutch: [0, ''], kratky: [1, 'lowest-effort system']
+      },
+      high: {
+        nft: [1, 'rewards daily checks'],
+        ef: [1, 'rewards daily checks'],
+        dutch: [1, 'rewards daily checks'],
+        kratky: [0, '']
+      }
+    },
+    away: {
+      yes: {
+        nft: [-4, 'a stopped pump dries the roots in 15–30 minutes'],
+        ef: [-1, 'stuck-ON cutoff needed, but moist LECA buffers a missed flood 8–24 hours'],
+        dutch: [-3, 'a timer stuck OFF dries the buckets in about 6–12 hours'],
+        kratky: [4, 'nothing to fail: no pump, no timer, no power cut to lose a crop to']
+      },
+      no: {
+        nft: [0, ''], ef: [0, ''], dutch: [0, ''], kratky: [0, '']
+      }
+    },
+    auto: {
+      none: {
+        nft: [-1, 'the pumps need monitoring plugs'],
+        ef: [-1, 'stuck-ON cutoff is required'],
+        dutch: [-1, 'a float and a smart plug are required'],
+        kratky: [2, 'no safety devices needed']
+      },
+      some: {
+        nft: [0, ''], ef: [0, ''], dutch: [0, ''], kratky: [0, '']
+      },
+      lots: {
+        nft: [2, 'full automation path, Tier 1 to Tier 4'],
+        ef: [2, 'ESP32 cutoff and sensor path'],
+        dutch: [2, 'float, smart plug and sensor path'],
+        kratky: [-1, 'monitoring is optional only']
+      }
+    },
+    heat: {
+      mild: {
+        nft: [0, ''], ef: [0, ''], dutch: [0, ''], kratky: [1, 'heat, its main risk, matters less']
+      },
+      hot: {
+        nft: [-1, 'small tanks warm fast; shade and cool'],
+        ef: [0, ''],
+        dutch: [0, ''],
+        kratky: [-2, 'solution heat is its main risk; shade and wrap the totes']
+      }
+    },
+    space: {
+      full: {
+        nft: [0, ''], ef: [0, ''], dutch: [0, ''], kratky: [0, '']
+      },
+      tight: {
+        nft: [1, 'smaller 9 ft × 4 ft footprint'],
+        ef: [-1, '9 ft × 6 ft footprint'],
+        dutch: [-1, '9 ft × 6 ft footprint'],
+        kratky: [1, 'smaller 9 ft × 4 ft footprint']
+      }
+    }
+  };
+  // Budget is computed from the cheapest full three-zone tier of each system.
+  var BUDGET_FIT_POINTS = 2;
+  var BUDGET_MISS_POINTS = -2;
+  var FRUIT_BONUS = 2; // hard rule: fruiting vines main favors Dutch and E&F
+
+  function cheapest(id) { return fullTotal(id, 0); }
+
+  function renderWeights() {
+    var rows = [];
+    var qOrder = ['crops', 'time', 'away', 'auto', 'heat', 'space'];
+    var labels = {
+      crops: { greens: 'Crops: leafy greens', fruit: 'Crops: fruiting vines (plus a hard-rule +2 for Dutch and E&F)', mix: 'Crops: mix' },
+      time: { low: 'Time: as little as possible', mid: 'Time: a few visits', high: 'Time: daily is fine' },
+      away: { yes: 'Away for days: yes', no: 'Away for days: no' },
+      auto: { none: 'Automation: none', some: 'Automation: some', lots: 'Automation: a lot' },
+      heat: { mild: 'Heat: mild', hot: 'Heat: hot' },
+      space: { full: 'Space: full 13 × 10 ft', tight: 'Space: tight 12 × 8 ft' }
+    };
+    function sign(n) { return n > 0 ? '+' + n : String(n); }
+    qOrder.forEach(function (q) {
+      Object.keys(WEIGHTS[q]).forEach(function (a) {
+        var w = WEIGHTS[q][a];
+        rows.push('<tr><td>' + esc(labels[q][a]) + '</td>' + ORDER.map(function (id) {
+          return '<td class="num">' + sign(w[id][0]) + '</td>';
+        }).join('') + '</tr>');
+      });
+    });
+    rows.push('<tr><td>Budget: cheapest full build fits the band (' + usd(576) + ' NFT, ' + usd(836) + ' E&amp;F, ' + usd(1150) + ' Dutch, ' + usd(601) + ' Kratky)</td><td class="num" colspan="4">+' + BUDGET_FIT_POINTS + ' if it fits, ' + BUDGET_MISS_POINTS + ' if not; no effect for "over $1,500"</td></tr>');
+    document.getElementById('weights-table').innerHTML =
+      '<div class="table-wrap"><table><thead><tr><th scope="col">Answer</th>' +
+      ORDER.map(function (id) { return '<th scope="col" class="num">' + esc(SYSTEMS[id].name) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+  }
+
+  function readAnswers() {
+    var form = document.getElementById('chooser');
+    var names = ['power', 'budget', 'crops', 'time', 'away', 'auto', 'heat', 'space'];
+    var ans = {};
+    names.forEach(function (n) {
+      var el = form.querySelector('input[name="' + n + '"]:checked');
+      ans[n] = el ? el.value : null;
+    });
+    return ans;
+  }
+
+  function score(ans) {
+    var res = {};
+    ORDER.forEach(function (id) {
+      res[id] = { id: id, total: 0, pros: [], warns: [], excluded: false, note: '' };
+    });
+
+    // hard rule: no power
+    if (ans.power === 'no') {
+      ORDER.forEach(function (id) {
+        if (id !== 'kratky') {
+          res[id].excluded = true;
+          res[id].note = 'Needs mains power for a pump. Not an option without electricity.';
+        }
+      });
+      res.kratky.total += 10;
+      res.kratky.pros.push('the only system with no pump and no electricity; build Zone B and Zone C passive (manual misting and fertigation)');
+    }
+
+    // budget
+    if (ans.budget && ans.budget !== 'open') {
+      var cap = Number(ans.budget);
+      ORDER.forEach(function (id) {
+        if (cheapest(id) <= cap) {
+          res[id].total += BUDGET_FIT_POINTS;
+          res[id].pros.push('cheapest full build ' + usd(cheapest(id)) + ' fits your budget');
+        } else {
+          res[id].total += BUDGET_MISS_POINTS;
+          res[id].warns.push('cheapest full build ' + usd(cheapest(id)) + ' is over your budget band');
+        }
+      });
+    }
+
+    // weighted questions
+    ['crops', 'time', 'away', 'auto', 'heat', 'space'].forEach(function (q) {
+      var a = ans[q];
+      if (!a || !WEIGHTS[q][a]) { return; }
+      ORDER.forEach(function (id) {
+        var w = WEIGHTS[q][a][id];
+        res[id].total += w[0];
+        if (w[1]) { (w[0] > 0 ? res[id].pros : res[id].warns).push(w[1]); }
+      });
+    });
+
+    // hard rule: fruiting vines main
+    if (ans.crops === 'fruit') {
+      ['dutch', 'ef'].forEach(function (id) {
+        res[id].total += FRUIT_BONUS;
+      });
+    }
+
+    // hard rule: away for days
+    if (ans.away === 'yes') {
+      res.nft.warns.unshift('WARNING: if the pump stops, roots in a warm channel dry in 15–30 minutes. Not for long absences.');
+      res.dutch.warns.unshift('WARNING: a timer stuck OFF dries the perlite in about 6–12 hours on a hot afternoon.');
+      res.kratky.pros.unshift('best fit for time away: nothing to fail while you are gone');
+    }
+    return res;
+  }
+
+  function render(ans) {
+    var out = document.getElementById('result');
+    var answered = Object.keys(ans).filter(function (k) { return ans[k] !== null; }).length;
+    var res = score(ans);
+    var list = ORDER.map(function (id) { return res[id]; });
+    list.sort(function (a, b) {
+      if (a.excluded !== b.excluded) { return a.excluded ? 1 : -1; }
+      if (b.total !== a.total) { return b.total - a.total; }
+      return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+    });
+    var html = '<h3>Your ranking</h3><p class="note">' + answered + ' of 8 questions answered.</p>';
+    var rank = 0;
+    list.forEach(function (r) {
+      var s = SYSTEMS[r.id];
+      if (r.excluded) {
+        html += '<div class="card excluded"><h3>' + esc(s.name) + ' <span class="score">excluded</span></h3>' +
+          '<div class="msg bad">' + esc(r.note) + '</div>' +
+          '<p><a href="' + s.link + '">' + esc(s.name) + ' overview (guide 00)</a></p></div>';
+        return;
+      }
+      rank += 1;
+      var why = r.pros.length ? 'Why: ' + r.pros.slice(0, 3).join('; ') + '.' : 'Why: no strong reason either way from your answers.';
+      html += '<div class="card"><h3><span class="rank">' + rank + '.</span>' + esc(s.name) +
+        ' <span class="score">score ' + (r.total > 0 ? '+' : '') + r.total + '</span></h3>' +
+        '<p style="margin:4px 0">' + esc(why.charAt(0).toUpperCase() + why.slice(1)) + '</p>';
+      r.warns.slice(0, 3).forEach(function (w) {
+        var strong = w.indexOf('WARNING') === 0;
+        html += '<div class="msg ' + (strong ? 'bad' : 'warn') + '">' + esc(w) + '</div>';
+      });
+      html += '<p style="margin:10px 0 0"><a href="' + s.link + '">' + esc(s.name) + ' overview (guide 00)</a></p></div>';
+    });
+    if (ans.power === 'no') {
+      html += '<div class="msg good">No power: Kratky only, with Zone B (misting by hand) and Zone C (manual fertigation) kept passive.</div>';
+    }
+    out.innerHTML = html;
+  }
+
+  document.getElementById('chooser').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    render(readAnswers());
+    var r = document.getElementById('result');
+    if (r.scrollIntoView) { r.scrollIntoView(); }
+  });
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    document.getElementById('chooser').reset();
+    document.getElementById('result').innerHTML = '';
+  });
+
+  /* ---------- calculator ---------- */
+  var selSys = document.getElementById('calc-sys');
+  var selTier = document.getElementById('calc-tier');
+  ORDER.forEach(function (id) {
+    var o = document.createElement('option');
+    o.value = id;
+    o.textContent = SYSTEMS[id].name;
+    selSys.appendChild(o);
+  });
+  function fillTiers() {
+    var prev = selTier.value;
+    selTier.innerHTML = '';
+    SYSTEMS[selSys.value].tiers.forEach(function (t, i) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = t;
+      selTier.appendChild(o);
+    });
+    if (prev !== '') { selTier.value = prev; }
+  }
+  function calc() {
+    var id = selSys.value;
+    var t = Number(selTier.value) || 0;
+    var s = SYSTEMS[id];
+    var a = document.getElementById('z-a').checked;
+    var b = document.getElementById('z-b').checked;
+    var c = document.getElementById('z-c').checked;
+    var total = (a ? s.A[t] : 0) + (b ? ZONE_B[t] : 0) + (c ? ZONE_C[t] : 0);
+    var all = a && b && c;
+    var html = '<div class="big">' + usd(total) + ' <span class="score">(' + rand(total) + ')</span></div>' +
+      '<p class="note" style="margin:2px 0 0">' + esc(s.name) + ', ' + esc(s.tiers[t]) + (total === 0 ? ': no zone selected' : '') + '</p>' +
+      '<dl class="kv">' +
+      '<dt>Zone A</dt><dd>' + money(s.A[t]) + (a ? '' : ' (not included)') + '</dd>' +
+      '<dt>Zone B</dt><dd>' + money(ZONE_B[t]) + (b ? '' : ' (not included)') + '</dd>' +
+      '<dt>Zone C</dt><dd>' + money(ZONE_C[t]) + (c ? '' : ' (not included)') + '</dd>' +
+      '<dt>Season running cost</dt><dd>' + money(s.run[t]) + (all ? '' : ' (guide figure is for all three zones)') + '</dd>' +
+      '<dt>Payback</dt><dd>' + (all ? esc(s.payback[t]) : 'Guide 12 states payback for the full three-zone build only') + '</dd>' +
+      '</dl>';
+    document.getElementById('calc-out').innerHTML = html;
+  }
+  selSys.addEventListener('change', function () { fillTiers(); calc(); });
+  selTier.addEventListener('change', calc);
+  ['z-a', 'z-b', 'z-c'].forEach(function (zid) {
+    document.getElementById(zid).addEventListener('change', calc);
+  });
+  fillTiers();
+  calc();
+
+  /* ---------- compare table ---------- */
+  function renderCompare() {
+    var h = '<thead><tr><th scope="col">System</th><th scope="col">Tier</th><th scope="col" class="num">Full build</th><th scope="col" class="num">Season running</th><th scope="col">Payback</th></tr></thead><tbody>';
+    ORDER.forEach(function (id) {
+      var s = SYSTEMS[id];
+      [0, 1, 2].forEach(function (t) {
+        h += '<tr>' + (t === 0 ? '<th scope="rowgroup" rowspan="3">' + esc(s.name) + '</th>' : '') +
+          '<td>' + esc(s.tiers[t]) + '</td>' +
+          '<td class="num">' + money(fullTotal(id, t)) + '</td>' +
+          '<td class="num">' + money(s.run[t]) + '</td>' +
+          '<td>' + esc(s.payback[t]) + '</td></tr>';
+      });
+    });
+    h += '</tbody>';
+    var table = document.getElementById('compare-table');
+    var cap = table.querySelector('caption');
+    table.innerHTML = h;
+    table.insertBefore(cap, table.firstChild);
+    document.getElementById('cost-notes').textContent =
+      'Payback methods differ per guide (each uses its own conservative grocery savings), so compare them as rough guides, not as a ranking. The Dutch bucket totals exclude the optional fall cover and the Tier 2 node from its Guide 13 (about $90, R1,620). Source: Guide 12 of each set.';
+  }
+  renderCompare();
+
+  /* ---------- facts table ---------- */
+  function renderFacts() {
+    var h = '<thead><tr><th scope="col">System</th><th scope="col">Footprint</th><th scope="col">Reservoir</th><th scope="col">Pump and power</th><th scope="col">Required safety</th><th scope="col">Main risk</th></tr></thead><tbody>';
+    FACTS.forEach(function (f) {
+      h += '<tr><th scope="row"><a href="' + SYSTEMS[f.id].link + '">' + esc(f.name) + '</a></th><td>' + esc(f.footprint) + '</td><td>' + esc(f.reservoir) +
+        '</td><td>' + esc(f.power) + '</td><td>' + esc(f.safety) + '</td><td>' + esc(f.risk) + '</td></tr>';
+    });
+    document.getElementById('facts-table').innerHTML = h + '</tbody>';
+  }
+  renderFacts();
+  renderWeights();
+})();
+</script>
+</body>
+</html>
